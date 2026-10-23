@@ -9,9 +9,13 @@
 # ~~~
 
 
+import os
+
 from bpy.types import Context
 
 from ..native import NATIVE_AVAILABLE
+from ..config.prediction_files import CONFIG_CUSTOM_NAME
+from ..predict.predictions_config_file import get_config_path
 from ...common.polling import (
     Check, get_mode, ACTIVE_EDIT_MESH_EDGES, ACTIVE_EDIT_MESH_FACES, ACTIVE_EDIT_MESH_VERTICES,
     ctx_has_active_object_outside_object_mode,
@@ -29,6 +33,10 @@ def ctx_is_selection_toggle_mode(context: Context) -> bool:
     return get_mode(context) in SELECTION_TOGGLE_MODES
 
 
+def ctx_custom_config_is_missing(context: Context) -> bool:
+    return not os.path.exists(get_config_path(CONFIG_CUSTOM_NAME))
+
+
 NATIVE: tuple[Check, ...] = ((ctx_native_available, "Select Pro native module is not available"),)
 
 NATIVE_EDIT_MESH_VERTICES: tuple[Check, ...] = (*NATIVE, *ACTIVE_EDIT_MESH_VERTICES)
@@ -39,3 +47,5 @@ SELECTION_TOGGLE: tuple[Check, ...] = (
     (ctx_is_selection_toggle_mode, "Not available in this mode"),
     (ctx_has_active_object_outside_object_mode, "No active object"),
 )
+
+CUSTOM_CONFIG_MISSING: tuple[Check, ...] = ((ctx_custom_config_is_missing, "The custom config file already exists"),)

@@ -553,11 +553,91 @@
       ],
       "properties": {}
     },
+    "VIEW3D_PT_select_pro_config": {
+      "bl_category": "HugeMenace",
+      "bl_label": "Config \u2014 Select Pro v2.0.0",
+      "bl_region_type": "UI",
+      "bl_space_type": "VIEW_3D",
+      "properties": {}
+    },
     "VIEW3D_PT_select_pro_operator": {
       "bl_category": "HugeMenace",
       "bl_label": "Operators \u2014 Select Pro v2.0.0",
       "bl_region_type": "UI",
       "bl_space_type": "VIEW_3D",
+      "properties": {}
+    },
+    "VIEW3D_UL_select_pro_config_paths": {
+      "properties": {}
+    },
+    "WM_OT_select_pro_add_config_path": {
+      "bl_description": "Add a JSON file to the list",
+      "bl_idname": "wm.select_pro_add_config_path",
+      "bl_label": "Add JSON File",
+      "properties": {
+        "filepath": {
+          "default": "",
+          "name": "filepath",
+          "type": "STRING"
+        },
+        "filter_glob": {
+          "default": "*.json",
+          "name": "filter_glob",
+          "type": "STRING"
+        }
+      }
+    },
+    "WM_OT_select_pro_edit_config_path": {
+      "bl_description": "Edit the selected file path",
+      "bl_idname": "wm.select_pro_edit_config_path",
+      "bl_label": "Edit JSON File",
+      "properties": {
+        "filepath": {
+          "default": "",
+          "name": "filepath",
+          "type": "STRING"
+        },
+        "filter_glob": {
+          "default": "*.json",
+          "name": "filter_glob",
+          "type": "STRING"
+        }
+      }
+    },
+    "WM_OT_select_pro_generate_custom_config": {
+      "bl_description": "Generate a custom config file using the default prediction set",
+      "bl_idname": "wm.select_pro_generate_custom_config",
+      "bl_label": "Generate Custom Config",
+      "properties": {}
+    },
+    "WM_OT_select_pro_move_config_path_down": {
+      "bl_description": "Move the selected item down in the list",
+      "bl_idname": "wm.select_pro_move_config_path_down",
+      "bl_label": "Move Down",
+      "properties": {}
+    },
+    "WM_OT_select_pro_move_config_path_up": {
+      "bl_description": "Move the selected item up in the list",
+      "bl_idname": "wm.select_pro_move_config_path_up",
+      "bl_label": "Move Up",
+      "properties": {}
+    },
+    "WM_OT_select_pro_open_config_folder": {
+      "bl_description": "Open the configuration folder in file explorer",
+      "bl_idname": "wm.select_pro_open_config_folder",
+      "bl_label": "Open Config Folder",
+      "properties": {}
+    },
+    "WM_OT_select_pro_reload_predictions": {
+      "bl_description": "Reload all predictions",
+      "bl_idname": "wm.select_pro_reload_predictions",
+      "bl_label": "Reload Predictions",
+      "properties": {}
+    },
+    "WM_OT_select_pro_remove_config_path": {
+      "bl_description": "Remove the selected file path from the list",
+      "bl_idname": "wm.select_pro_remove_config_path",
+      "bl_label": "Remove File Path",
       "properties": {}
     },
     "WM_OT_select_pro_reset_double_click_defaults": {
@@ -593,6 +673,9 @@
       "common.caches.handler",
       "common.caches.handler",
       "modules.predict.depsgraph_watcher._on_depsgraph_update"
+    ],
+    "load_post": [
+      "modules.ui.config_panel.on_load_post"
     ]
   },
   "keymap items": [
@@ -852,6 +935,11 @@
     "enable_predictions": {
       "default": true,
       "name": "Enable context-aware predictions",
+      "type": "BOOLEAN"
+    },
+    "enable_sidebar_configuration": {
+      "default": true,
+      "name": "Enable the sidebar configuration panel (requires reload)",
       "type": "BOOLEAN"
     },
     "enable_sidebar_integration": {
@@ -3294,7 +3382,47 @@
   },
   "types": {
     "Object": {},
-    "Scene": {},
+    "Scene": {
+      "select_pro": {
+        "name": "select_pro",
+        "properties": {
+          "config_path_index": {
+            "default": 0,
+            "name": "config_path_index",
+            "range": [
+              -2147483648,
+              2147483647
+            ],
+            "subtype": "NONE",
+            "type": "INT"
+          },
+          "config_paths": {
+            "name": "config_paths",
+            "properties": {
+              "display_name": {
+                "default": "",
+                "name": "Display Name",
+                "type": "STRING"
+              },
+              "enabled": {
+                "default": true,
+                "name": "Enabled",
+                "type": "BOOLEAN"
+              },
+              "filepath": {
+                "default": "",
+                "name": "File Path",
+                "type": "STRING"
+              }
+            },
+            "target": "SelectProConfigPath",
+            "type": "COLLECTION"
+          }
+        },
+        "target": "SelectProSceneProperties",
+        "type": "POINTER"
+      }
+    },
     "WindowManager": {
       "select_pro": {
         "name": "select_pro",

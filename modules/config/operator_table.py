@@ -9,6 +9,7 @@
 # ~~~
 
 
+from .prediction_files import CONFIG_VERSION, PREFERENCES_NAME
 from .operator_table_object import OBJECT_OPERATORS, OBJECT_PATCHES
 from .operator_table_edit_mesh import EDIT_MESH_OPERATORS, EDIT_MESH_PATCHES
 from ..predict.operator_tables import Patches, ModePatch, PatchVersion, OperatorTable, build_operators
@@ -40,4 +41,4 @@ def _patches_by_version() -> Patches:
 
 PATCHES = _patches_by_version()
 
-OPERATORS = build_operators(BASE_OPERATORS, PATCHES, (5, 0))
+OPERATORS = build_operators(BASE_OPERATORS, PATCHES, PREFERENCES_NAME, CONFIG_VERSION, (5, 0))

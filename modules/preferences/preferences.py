@@ -157,6 +157,13 @@ class SelectProPreferences(AddonPreferences):
         update=ui.require_reload,
     )
 
+    enable_sidebar_configuration: BoolProperty(
+        name="Enable the sidebar configuration panel (requires reload)",
+        description="Enable the configuration panel in the sidebar / N-panel",
+        default=True,
+        update=ui.require_reload,
+    )
+
     show_predictions_skipped_notice: BoolProperty(
         name="Show predictions skipped notice",
         description="Show a notice in the main menu when predictions have been skipped",

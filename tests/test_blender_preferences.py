@@ -33,10 +33,11 @@ def active_bindings():
 """
 
 
-# Earlier versions saved the pie slots and the double-click operators in their own sections
-# of the preferences file. A slot set to an item that no longer exists keeps its default.
+# Earlier versions saved the pie slots and the double-click operators in their own sections of the preferences
+# file, beside the paths of custom prediction files. A slot set to an item that no longer exists keeps its default.
 def test_preferences_saved_by_earlier_versions_are_restored(blender: Session, tmp_path: Path) -> None:
     earlier = {
+        "filepaths": [{"filepath": "/predictions/custom.json", "enabled": True}],
         "pie_slots": {"pie_object_slot_1": "MAIN_MENU", "pie_object_slot_2": "NOT_AN_ITEM"},
         "double_click": {"double_click_object_operator": "SELECT_SIMILAR_NAME"},
     }
@@ -49,6 +50,7 @@ scenes.record("restored", [getattr(preferences, name) for name in names])
     saved = json.loads((blender.profile / "config" / PREFERENCES_FILE).read_text(encoding="utf-8"))
 
     assert outcome.results["restored"] == ["MAIN_MENU", "SP_SIMILAR_SIZE__DIMENSIONS", "SELECT_SIMILAR_NAME"]
+    assert saved["filepaths"] == earlier["filepaths"]
     assert saved["preferences"]["pie_object_slot_1"] == "MAIN_MENU"
     assert saved["preferences"]["double_click_object_operator"] == "SELECT_SIMILAR_NAME"
 

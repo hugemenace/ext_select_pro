@@ -111,6 +111,7 @@ def _draw_menu_settings(layout: UILayout, preferences: AddonPreferences) -> None
     col.prop(preferences, "show_options_menu")
     col.prop(preferences, "enable_context_menu")
     col.prop(preferences, "enable_sidebar_integration")
+    col.prop(preferences, "enable_sidebar_configuration")
 
 
 def _draw_predictions_settings(layout: UILayout, preferences: AddonPreferences) -> None:

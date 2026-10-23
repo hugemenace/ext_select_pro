@@ -14,6 +14,7 @@ import bpy
 from typing import Any, TypedDict, cast
 
 from ...common.host import Icon
+from . import predictions_config_file
 
 
 # A token, or a list or tuple of tokens that must all be present.
@@ -58,7 +59,7 @@ class OperatorChanges(TypedDict, total=False):
     pie_menu_option: bool
 
 
-# Each mode's operators, by operator set and then by variant. `None` is an operator removed by a patch.
+# Each mode's operators, by operator set and then by variant. `None` is an operator removed by a patch or a custom file.
 ModeOperators = dict[str, dict[str, OperatorEntry | None]]
 OperatorTable = dict[str, ModeOperators]
 
@@ -99,6 +100,8 @@ def make_operator_entry(
 def build_operators(
     base_operators: OperatorTable,
     patches: Patches,
+    preferences_name: str,
+    config_version: int,
     base_version: tuple[int, ...],
 ) -> OperatorTable:
     running = tuple(bpy.app.version)
@@ -142,4 +145,8 @@ def build_operators(
                     else:
                         base_operators[mode][operator_set][operator_id] = None
 
-    return base_operators
+    preferences_filename = predictions_config_file.get_config_path(preferences_name)
+
+    return predictions_config_file.load(
+        base_operators, preferences_filename=preferences_filename, version=config_version,
+    )
