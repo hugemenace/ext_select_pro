@@ -1,0 +1,1077 @@
+{
+  "appended": {
+    "VIEW3D_MT_object_context_menu": []
+  },
+  "classes": {
+    "OBJECT_OT_select_pro_double_click": {
+      "bl_description": "Internal dispatch operator for object mode double click",
+      "bl_idname": "object.select_pro_double_click",
+      "bl_label": "Object Mode Double Click Dispatch (Internal)",
+      "bl_options": [
+        "INTERNAL",
+        "MACRO"
+      ],
+      "properties": {}
+    },
+    "OBJECT_OT_select_pro_select_hierarchy": {
+      "bl_description": "Select related objects in the hierarchy based on the active selection\nSHIFT \u2014 Use all selected objects instead of just the active object",
+      "bl_idname": "object.select_pro_select_hierarchy",
+      "bl_label": "Select Hierarchy",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "direction": {
+          "default": "CHILDREN",
+          "items": [
+            "CHILDREN",
+            "SIBLINGS",
+            "DESCENDANTS",
+            "PARENT",
+            "ANCESTORS",
+            "ROOT",
+            "FAMILY"
+          ],
+          "name": "Direction",
+          "type": "ENUM"
+        },
+        "extend": {
+          "default": true,
+          "name": "Extend Selection",
+          "type": "BOOLEAN"
+        },
+        "invoked_via_double_click": {
+          "default": false,
+          "name": "Invoked via Double Click",
+          "type": "BOOLEAN"
+        },
+        "only_active_object": {
+          "default": true,
+          "name": "Only Active Object",
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "OBJECT_OT_select_pro_select_similar_name": {
+      "bl_description": "Select objects with similar names\nSHIFT \u2014 Use all selected objects instead of just the active object",
+      "bl_idname": "object.select_pro_select_similar_name",
+      "bl_label": "Select Similar Name",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "ignore_common_affixes": {
+          "default": true,
+          "name": "Ignore Common Affixes",
+          "type": "BOOLEAN"
+        },
+        "invoked_via_double_click": {
+          "default": false,
+          "name": "Invoked via Double Click",
+          "type": "BOOLEAN"
+        },
+        "only_active_object": {
+          "default": true,
+          "name": "Only Active Object",
+          "type": "BOOLEAN"
+        },
+        "similarity_score": {
+          "default": 0,
+          "name": "Similarity Score",
+          "range": [
+            0,
+            2147483647
+          ],
+          "subtype": "NONE",
+          "type": "INT"
+        }
+      }
+    },
+    "OBJECT_OT_select_pro_select_similar_size": {
+      "bl_description": "Select objects with similar sizes\nSHIFT \u2014 Use all selected objects instead of just the active object",
+      "bl_idname": "object.select_pro_select_similar_size",
+      "bl_label": "Select Similar Size",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "compare_x": {
+          "default": true,
+          "name": "Compare X",
+          "type": "BOOLEAN"
+        },
+        "compare_y": {
+          "default": true,
+          "name": "Compare Y",
+          "type": "BOOLEAN"
+        },
+        "compare_z": {
+          "default": true,
+          "name": "Compare Z",
+          "type": "BOOLEAN"
+        },
+        "ignore_scale": {
+          "default": false,
+          "name": "Ignore Unapplied Scale",
+          "type": "BOOLEAN"
+        },
+        "invoked_via_double_click": {
+          "default": false,
+          "name": "Invoked via Double Click",
+          "type": "BOOLEAN"
+        },
+        "only_active_object": {
+          "default": true,
+          "name": "Only Active Object",
+          "type": "BOOLEAN"
+        },
+        "size_method": {
+          "default": "VOLUME",
+          "items": [
+            "VOLUME",
+            "DIMENSIONS"
+          ],
+          "name": "Size Method",
+          "type": "ENUM"
+        },
+        "tolerance": {
+          "default": 25.0,
+          "name": "Tolerance",
+          "range": [
+            0.0,
+            3.4028234663852886e+38
+          ],
+          "subtype": "PERCENTAGE",
+          "type": "FLOAT"
+        }
+      }
+    },
+    "SELECT_PRO_MT_blender_obj": {
+      "bl_idname": "SELECT_PRO_MT_blender_obj",
+      "bl_label": "Object Select Menu",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_blender_obj_select_all_by_type": {
+      "bl_idname": "SELECT_PRO_MT_blender_obj_select_all_by_type",
+      "bl_label": "Select All by Type",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_blender_obj_select_grouped": {
+      "bl_idname": "SELECT_PRO_MT_blender_obj_select_grouped",
+      "bl_label": "Select Grouped",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_blender_obj_select_linked": {
+      "bl_idname": "SELECT_PRO_MT_blender_obj_select_linked",
+      "bl_label": "Select Linked",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_blender_obj_select_more_less": {
+      "bl_idname": "SELECT_PRO_MT_blender_obj_select_more_less",
+      "bl_label": "More/Less",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_obj_hierarchy": {
+      "bl_idname": "SELECT_PRO_MT_obj_hierarchy",
+      "bl_label": "Hierarchy",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_obj_select_similar": {
+      "bl_idname": "SELECT_PRO_MT_obj_select_similar",
+      "bl_label": "Select Similar",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_options": {
+      "bl_idname": "SELECT_PRO_MT_options",
+      "bl_label": "Options",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_pie": {
+      "bl_idname": "SELECT_PRO_MT_pie",
+      "bl_label": "Select Pro \u2014 v2.0.0",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_predict": {
+      "bl_idname": "SELECT_PRO_MT_predict",
+      "bl_label": "Select Pro \u2014 v2.0.0",
+      "properties": {}
+    },
+    "VIEW3D_OT_select_pro_toggle_selection": {
+      "bl_description": "Select all if not all selected, deselect all if all selected",
+      "bl_idname": "view3d.select_pro_toggle_selection",
+      "bl_label": "Smart Select Toggle",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "VIEW3D_PT_select_pro_operator": {
+      "bl_category": "HugeMenace",
+      "bl_label": "Operators \u2014 Select Pro v2.0.0",
+      "bl_region_type": "UI",
+      "bl_space_type": "VIEW_3D",
+      "properties": {}
+    },
+    "WM_OT_select_pro_reset_double_click_defaults": {
+      "bl_description": "Restore all double-click operator properties to their default values",
+      "bl_idname": "wm.select_pro_reset_double_click_defaults",
+      "bl_label": "Reset Double-Click Defaults",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "invoked_via_double_click": {
+          "default": false,
+          "name": "Invoked via Double Click",
+          "type": "BOOLEAN"
+        }
+      }
+    },
+    "WM_OT_select_pro_reset_prediction_cache": {
+      "bl_description": "Clear the automatic thresholds and cached predictions",
+      "bl_idname": "wm.select_pro_reset_prediction_cache",
+      "bl_label": "Reset Prediction Cache",
+      "bl_options": [
+        "REGISTER"
+      ],
+      "properties": {}
+    }
+  },
+  "handlers": {
+    "depsgraph_update_post": [
+      "modules.predict.depsgraph_watcher._on_depsgraph_update"
+    ]
+  },
+  "keymap items": [
+    [
+      "Object Mode",
+      "object.select_pro_double_click",
+      "",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Object Mode",
+      "object.select_pro_double_click",
+      "",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK",
+      1,
+      true
+    ],
+    [
+      "Object Mode",
+      "object.select_pro_double_click",
+      "",
+      "RIGHTMOUSE",
+      "DOUBLE_CLICK",
+      0,
+      false
+    ],
+    [
+      "Object Mode",
+      "object.select_pro_double_click",
+      "",
+      "RIGHTMOUSE",
+      "DOUBLE_CLICK",
+      1,
+      false
+    ],
+    [
+      "Object Mode",
+      "wm.call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Object Mode",
+      "wm.call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "PRESS",
+      0,
+      true
+    ],
+    [
+      "Object Mode",
+      "wm.call_menu_pie",
+      "SELECT_PRO_MT_pie",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      false
+    ],
+    [
+      "Object Mode",
+      "wm.call_menu_pie",
+      "SELECT_PRO_MT_pie",
+      "A",
+      "PRESS",
+      0,
+      false
+    ]
+  ],
+  "preferences": {
+    "auto_prediction_max_time": {
+      "default": 250,
+      "name": "Max prediction time (ms)",
+      "range": [
+        50,
+        2147483647
+      ],
+      "subtype": "NONE",
+      "type": "INT"
+    },
+    "collapse_mode_submenu": {
+      "default": true,
+      "name": "Keep all mode specific selection tools in a submenu",
+      "type": "BOOLEAN"
+    },
+    "double_click_object_operator": {
+      "default": "SELECT_SIMILAR_DIMENSION",
+      "items": [
+        "NOTHING",
+        "SELECT_SIMILAR_DIMENSION",
+        "SELECT_SIMILAR_VOLUME",
+        "SELECT_SIMILAR_NAME",
+        "SELECT_SIMILAR_TYPE",
+        "SELECT_SIMILAR_MATERIAL",
+        "SELECT_SHARED_DATA"
+      ],
+      "name": "Object",
+      "type": "ENUM"
+    },
+    "enable_auto_prediction_threshold": {
+      "default": true,
+      "name": "Enable automatic prediction skipping",
+      "type": "BOOLEAN"
+    },
+    "enable_context_menu": {
+      "default": false,
+      "name": "Enable right-click context menu integration (requires reload)",
+      "type": "BOOLEAN"
+    },
+    "enable_double_click_object_operator": {
+      "default": true,
+      "name": "Enable Double-Click in Object Mode",
+      "type": "BOOLEAN"
+    },
+    "enable_global_pinned_items": {
+      "default": true,
+      "name": "Enable global pinned items",
+      "type": "BOOLEAN"
+    },
+    "enable_menu_prediction_grouping": {
+      "default": true,
+      "name": "Enable menu prediction grouping",
+      "type": "BOOLEAN"
+    },
+    "enable_pie_menu": {
+      "default": false,
+      "name": "Enable pie menu",
+      "type": "BOOLEAN"
+    },
+    "enable_predictions": {
+      "default": true,
+      "name": "Enable context-aware predictions",
+      "type": "BOOLEAN"
+    },
+    "enable_sidebar_integration": {
+      "default": true,
+      "name": "Enable the sidebar / N-panel (requires reload)",
+      "type": "BOOLEAN"
+    },
+    "enable_smart_select_toggle": {
+      "default": true,
+      "name": "Enable Smart Select Toggle (requires reload)",
+      "type": "BOOLEAN"
+    },
+    "force_mode_submenu_expansion_on_predictions_skip": {
+      "default": true,
+      "name": "Force mode submenu expansion on predictions skip",
+      "type": "BOOLEAN"
+    },
+    "pie_object_slot_1": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "CAMERA__DEFAULT",
+        "SELECT_ALL__ALL",
+        "GROUPED__LIGHT_TYPE_AREA",
+        "BY_TYPE__ARMATURE",
+        "BY_TYPE__CAMERA",
+        "BY_TYPE__CURVE",
+        "BY_TYPE__EMPTY",
+        "BY_TYPE__GREASEPENCIL",
+        "BY_TYPE__CURVES",
+        "PATTERN__HIGH",
+        "BY_TYPE__LATTICE",
+        "BY_TYPE__LIGHT_PROBE",
+        "BY_TYPE__LIGHT",
+        "PATTERN__LOW",
+        "BY_TYPE__MESH",
+        "BY_TYPE__META",
+        "BY_TYPE__POINTCLOUD",
+        "GROUPED__LIGHT_TYPE_POINT",
+        "BY_TYPE__SPEAKER",
+        "GROUPED__LIGHT_TYPE_SPOT",
+        "GROUPED__LIGHT_TYPE_SUN",
+        "BY_TYPE__SURFACE",
+        "BY_TYPE__FONT",
+        "BY_TYPE__VOLUME",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_HIERARCHY__ANCESTORS",
+        "SP_HIERARCHY__CHILDREN",
+        "GROUPED__COLOR",
+        "SP_HIERARCHY__DESCENDANTS",
+        "SP_HIERARCHY__FAMILY",
+        "GROUPED__HOOK",
+        "LINKED__DUPGROUP",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "MIRROR__DEFAULT",
+        "LESS__DEFAULT",
+        "LINKED__LIBRARY",
+        "LINKED__LIBRARY_OBDATA",
+        "GROUPED__LIGHT_TYPE",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SP_HIERARCHY__PARENT",
+        "LINKED__PARTICLE",
+        "GROUPED__PASS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "SP_HIERARCHY__ROOT",
+        "LINKED__MATERIAL",
+        "PATTERN__DEFAULT",
+        "SP_SIMILAR_SIZE__DEFAULT",
+        "LINKED__OBDATA",
+        "SP_HIERARCHY__SIBLINGS",
+        "SP_SIMILAR_SIZE__DIMENSIONS",
+        "SP_SIMILAR_NAME__DEFAULT",
+        "SP_SIMILAR_SIZE__VOLUME",
+        "GROUPED__TYPE"
+      ],
+      "name": "West",
+      "type": "ENUM"
+    },
+    "pie_object_slot_2": {
+      "default": "SP_SIMILAR_SIZE__DIMENSIONS",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "CAMERA__DEFAULT",
+        "SELECT_ALL__ALL",
+        "GROUPED__LIGHT_TYPE_AREA",
+        "BY_TYPE__ARMATURE",
+        "BY_TYPE__CAMERA",
+        "BY_TYPE__CURVE",
+        "BY_TYPE__EMPTY",
+        "BY_TYPE__GREASEPENCIL",
+        "BY_TYPE__CURVES",
+        "PATTERN__HIGH",
+        "BY_TYPE__LATTICE",
+        "BY_TYPE__LIGHT_PROBE",
+        "BY_TYPE__LIGHT",
+        "PATTERN__LOW",
+        "BY_TYPE__MESH",
+        "BY_TYPE__META",
+        "BY_TYPE__POINTCLOUD",
+        "GROUPED__LIGHT_TYPE_POINT",
+        "BY_TYPE__SPEAKER",
+        "GROUPED__LIGHT_TYPE_SPOT",
+        "GROUPED__LIGHT_TYPE_SUN",
+        "BY_TYPE__SURFACE",
+        "BY_TYPE__FONT",
+        "BY_TYPE__VOLUME",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_HIERARCHY__ANCESTORS",
+        "SP_HIERARCHY__CHILDREN",
+        "GROUPED__COLOR",
+        "SP_HIERARCHY__DESCENDANTS",
+        "SP_HIERARCHY__FAMILY",
+        "GROUPED__HOOK",
+        "LINKED__DUPGROUP",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "MIRROR__DEFAULT",
+        "LESS__DEFAULT",
+        "LINKED__LIBRARY",
+        "LINKED__LIBRARY_OBDATA",
+        "GROUPED__LIGHT_TYPE",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SP_HIERARCHY__PARENT",
+        "LINKED__PARTICLE",
+        "GROUPED__PASS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "SP_HIERARCHY__ROOT",
+        "LINKED__MATERIAL",
+        "PATTERN__DEFAULT",
+        "SP_SIMILAR_SIZE__DEFAULT",
+        "LINKED__OBDATA",
+        "SP_HIERARCHY__SIBLINGS",
+        "SP_SIMILAR_SIZE__DIMENSIONS",
+        "SP_SIMILAR_NAME__DEFAULT",
+        "SP_SIMILAR_SIZE__VOLUME",
+        "GROUPED__TYPE"
+      ],
+      "name": "East",
+      "type": "ENUM"
+    },
+    "pie_object_slot_3": {
+      "default": "SP_SMART_SELECT_TOGGLE__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "CAMERA__DEFAULT",
+        "SELECT_ALL__ALL",
+        "GROUPED__LIGHT_TYPE_AREA",
+        "BY_TYPE__ARMATURE",
+        "BY_TYPE__CAMERA",
+        "BY_TYPE__CURVE",
+        "BY_TYPE__EMPTY",
+        "BY_TYPE__GREASEPENCIL",
+        "BY_TYPE__CURVES",
+        "PATTERN__HIGH",
+        "BY_TYPE__LATTICE",
+        "BY_TYPE__LIGHT_PROBE",
+        "BY_TYPE__LIGHT",
+        "PATTERN__LOW",
+        "BY_TYPE__MESH",
+        "BY_TYPE__META",
+        "BY_TYPE__POINTCLOUD",
+        "GROUPED__LIGHT_TYPE_POINT",
+        "BY_TYPE__SPEAKER",
+        "GROUPED__LIGHT_TYPE_SPOT",
+        "GROUPED__LIGHT_TYPE_SUN",
+        "BY_TYPE__SURFACE",
+        "BY_TYPE__FONT",
+        "BY_TYPE__VOLUME",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_HIERARCHY__ANCESTORS",
+        "SP_HIERARCHY__CHILDREN",
+        "GROUPED__COLOR",
+        "SP_HIERARCHY__DESCENDANTS",
+        "SP_HIERARCHY__FAMILY",
+        "GROUPED__HOOK",
+        "LINKED__DUPGROUP",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "MIRROR__DEFAULT",
+        "LESS__DEFAULT",
+        "LINKED__LIBRARY",
+        "LINKED__LIBRARY_OBDATA",
+        "GROUPED__LIGHT_TYPE",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SP_HIERARCHY__PARENT",
+        "LINKED__PARTICLE",
+        "GROUPED__PASS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "SP_HIERARCHY__ROOT",
+        "LINKED__MATERIAL",
+        "PATTERN__DEFAULT",
+        "SP_SIMILAR_SIZE__DEFAULT",
+        "LINKED__OBDATA",
+        "SP_HIERARCHY__SIBLINGS",
+        "SP_SIMILAR_SIZE__DIMENSIONS",
+        "SP_SIMILAR_NAME__DEFAULT",
+        "SP_SIMILAR_SIZE__VOLUME",
+        "GROUPED__TYPE"
+      ],
+      "name": "South",
+      "type": "ENUM"
+    },
+    "pie_object_slot_4": {
+      "default": "PREDICT_LIST",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "CAMERA__DEFAULT",
+        "SELECT_ALL__ALL",
+        "GROUPED__LIGHT_TYPE_AREA",
+        "BY_TYPE__ARMATURE",
+        "BY_TYPE__CAMERA",
+        "BY_TYPE__CURVE",
+        "BY_TYPE__EMPTY",
+        "BY_TYPE__GREASEPENCIL",
+        "BY_TYPE__CURVES",
+        "PATTERN__HIGH",
+        "BY_TYPE__LATTICE",
+        "BY_TYPE__LIGHT_PROBE",
+        "BY_TYPE__LIGHT",
+        "PATTERN__LOW",
+        "BY_TYPE__MESH",
+        "BY_TYPE__META",
+        "BY_TYPE__POINTCLOUD",
+        "GROUPED__LIGHT_TYPE_POINT",
+        "BY_TYPE__SPEAKER",
+        "GROUPED__LIGHT_TYPE_SPOT",
+        "GROUPED__LIGHT_TYPE_SUN",
+        "BY_TYPE__SURFACE",
+        "BY_TYPE__FONT",
+        "BY_TYPE__VOLUME",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_HIERARCHY__ANCESTORS",
+        "SP_HIERARCHY__CHILDREN",
+        "GROUPED__COLOR",
+        "SP_HIERARCHY__DESCENDANTS",
+        "SP_HIERARCHY__FAMILY",
+        "GROUPED__HOOK",
+        "LINKED__DUPGROUP",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "MIRROR__DEFAULT",
+        "LESS__DEFAULT",
+        "LINKED__LIBRARY",
+        "LINKED__LIBRARY_OBDATA",
+        "GROUPED__LIGHT_TYPE",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SP_HIERARCHY__PARENT",
+        "LINKED__PARTICLE",
+        "GROUPED__PASS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "SP_HIERARCHY__ROOT",
+        "LINKED__MATERIAL",
+        "PATTERN__DEFAULT",
+        "SP_SIMILAR_SIZE__DEFAULT",
+        "LINKED__OBDATA",
+        "SP_HIERARCHY__SIBLINGS",
+        "SP_SIMILAR_SIZE__DIMENSIONS",
+        "SP_SIMILAR_NAME__DEFAULT",
+        "SP_SIMILAR_SIZE__VOLUME",
+        "GROUPED__TYPE"
+      ],
+      "name": "North",
+      "type": "ENUM"
+    },
+    "pie_object_slot_5": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "CAMERA__DEFAULT",
+        "SELECT_ALL__ALL",
+        "GROUPED__LIGHT_TYPE_AREA",
+        "BY_TYPE__ARMATURE",
+        "BY_TYPE__CAMERA",
+        "BY_TYPE__CURVE",
+        "BY_TYPE__EMPTY",
+        "BY_TYPE__GREASEPENCIL",
+        "BY_TYPE__CURVES",
+        "PATTERN__HIGH",
+        "BY_TYPE__LATTICE",
+        "BY_TYPE__LIGHT_PROBE",
+        "BY_TYPE__LIGHT",
+        "PATTERN__LOW",
+        "BY_TYPE__MESH",
+        "BY_TYPE__META",
+        "BY_TYPE__POINTCLOUD",
+        "GROUPED__LIGHT_TYPE_POINT",
+        "BY_TYPE__SPEAKER",
+        "GROUPED__LIGHT_TYPE_SPOT",
+        "GROUPED__LIGHT_TYPE_SUN",
+        "BY_TYPE__SURFACE",
+        "BY_TYPE__FONT",
+        "BY_TYPE__VOLUME",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_HIERARCHY__ANCESTORS",
+        "SP_HIERARCHY__CHILDREN",
+        "GROUPED__COLOR",
+        "SP_HIERARCHY__DESCENDANTS",
+        "SP_HIERARCHY__FAMILY",
+        "GROUPED__HOOK",
+        "LINKED__DUPGROUP",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "MIRROR__DEFAULT",
+        "LESS__DEFAULT",
+        "LINKED__LIBRARY",
+        "LINKED__LIBRARY_OBDATA",
+        "GROUPED__LIGHT_TYPE",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SP_HIERARCHY__PARENT",
+        "LINKED__PARTICLE",
+        "GROUPED__PASS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "SP_HIERARCHY__ROOT",
+        "LINKED__MATERIAL",
+        "PATTERN__DEFAULT",
+        "SP_SIMILAR_SIZE__DEFAULT",
+        "LINKED__OBDATA",
+        "SP_HIERARCHY__SIBLINGS",
+        "SP_SIMILAR_SIZE__DIMENSIONS",
+        "SP_SIMILAR_NAME__DEFAULT",
+        "SP_SIMILAR_SIZE__VOLUME",
+        "GROUPED__TYPE"
+      ],
+      "name": "Northwest",
+      "type": "ENUM"
+    },
+    "pie_object_slot_6": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "CAMERA__DEFAULT",
+        "SELECT_ALL__ALL",
+        "GROUPED__LIGHT_TYPE_AREA",
+        "BY_TYPE__ARMATURE",
+        "BY_TYPE__CAMERA",
+        "BY_TYPE__CURVE",
+        "BY_TYPE__EMPTY",
+        "BY_TYPE__GREASEPENCIL",
+        "BY_TYPE__CURVES",
+        "PATTERN__HIGH",
+        "BY_TYPE__LATTICE",
+        "BY_TYPE__LIGHT_PROBE",
+        "BY_TYPE__LIGHT",
+        "PATTERN__LOW",
+        "BY_TYPE__MESH",
+        "BY_TYPE__META",
+        "BY_TYPE__POINTCLOUD",
+        "GROUPED__LIGHT_TYPE_POINT",
+        "BY_TYPE__SPEAKER",
+        "GROUPED__LIGHT_TYPE_SPOT",
+        "GROUPED__LIGHT_TYPE_SUN",
+        "BY_TYPE__SURFACE",
+        "BY_TYPE__FONT",
+        "BY_TYPE__VOLUME",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_HIERARCHY__ANCESTORS",
+        "SP_HIERARCHY__CHILDREN",
+        "GROUPED__COLOR",
+        "SP_HIERARCHY__DESCENDANTS",
+        "SP_HIERARCHY__FAMILY",
+        "GROUPED__HOOK",
+        "LINKED__DUPGROUP",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "MIRROR__DEFAULT",
+        "LESS__DEFAULT",
+        "LINKED__LIBRARY",
+        "LINKED__LIBRARY_OBDATA",
+        "GROUPED__LIGHT_TYPE",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SP_HIERARCHY__PARENT",
+        "LINKED__PARTICLE",
+        "GROUPED__PASS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "SP_HIERARCHY__ROOT",
+        "LINKED__MATERIAL",
+        "PATTERN__DEFAULT",
+        "SP_SIMILAR_SIZE__DEFAULT",
+        "LINKED__OBDATA",
+        "SP_HIERARCHY__SIBLINGS",
+        "SP_SIMILAR_SIZE__DIMENSIONS",
+        "SP_SIMILAR_NAME__DEFAULT",
+        "SP_SIMILAR_SIZE__VOLUME",
+        "GROUPED__TYPE"
+      ],
+      "name": "Northeast",
+      "type": "ENUM"
+    },
+    "pie_object_slot_7": {
+      "default": "MAIN_MENU",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "CAMERA__DEFAULT",
+        "SELECT_ALL__ALL",
+        "GROUPED__LIGHT_TYPE_AREA",
+        "BY_TYPE__ARMATURE",
+        "BY_TYPE__CAMERA",
+        "BY_TYPE__CURVE",
+        "BY_TYPE__EMPTY",
+        "BY_TYPE__GREASEPENCIL",
+        "BY_TYPE__CURVES",
+        "PATTERN__HIGH",
+        "BY_TYPE__LATTICE",
+        "BY_TYPE__LIGHT_PROBE",
+        "BY_TYPE__LIGHT",
+        "PATTERN__LOW",
+        "BY_TYPE__MESH",
+        "BY_TYPE__META",
+        "BY_TYPE__POINTCLOUD",
+        "GROUPED__LIGHT_TYPE_POINT",
+        "BY_TYPE__SPEAKER",
+        "GROUPED__LIGHT_TYPE_SPOT",
+        "GROUPED__LIGHT_TYPE_SUN",
+        "BY_TYPE__SURFACE",
+        "BY_TYPE__FONT",
+        "BY_TYPE__VOLUME",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_HIERARCHY__ANCESTORS",
+        "SP_HIERARCHY__CHILDREN",
+        "GROUPED__COLOR",
+        "SP_HIERARCHY__DESCENDANTS",
+        "SP_HIERARCHY__FAMILY",
+        "GROUPED__HOOK",
+        "LINKED__DUPGROUP",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "MIRROR__DEFAULT",
+        "LESS__DEFAULT",
+        "LINKED__LIBRARY",
+        "LINKED__LIBRARY_OBDATA",
+        "GROUPED__LIGHT_TYPE",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SP_HIERARCHY__PARENT",
+        "LINKED__PARTICLE",
+        "GROUPED__PASS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "SP_HIERARCHY__ROOT",
+        "LINKED__MATERIAL",
+        "PATTERN__DEFAULT",
+        "SP_SIMILAR_SIZE__DEFAULT",
+        "LINKED__OBDATA",
+        "SP_HIERARCHY__SIBLINGS",
+        "SP_SIMILAR_SIZE__DIMENSIONS",
+        "SP_SIMILAR_NAME__DEFAULT",
+        "SP_SIMILAR_SIZE__VOLUME",
+        "GROUPED__TYPE"
+      ],
+      "name": "Southwest",
+      "type": "ENUM"
+    },
+    "pie_object_slot_8": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "CAMERA__DEFAULT",
+        "SELECT_ALL__ALL",
+        "GROUPED__LIGHT_TYPE_AREA",
+        "BY_TYPE__ARMATURE",
+        "BY_TYPE__CAMERA",
+        "BY_TYPE__CURVE",
+        "BY_TYPE__EMPTY",
+        "BY_TYPE__GREASEPENCIL",
+        "BY_TYPE__CURVES",
+        "PATTERN__HIGH",
+        "BY_TYPE__LATTICE",
+        "BY_TYPE__LIGHT_PROBE",
+        "BY_TYPE__LIGHT",
+        "PATTERN__LOW",
+        "BY_TYPE__MESH",
+        "BY_TYPE__META",
+        "BY_TYPE__POINTCLOUD",
+        "GROUPED__LIGHT_TYPE_POINT",
+        "BY_TYPE__SPEAKER",
+        "GROUPED__LIGHT_TYPE_SPOT",
+        "GROUPED__LIGHT_TYPE_SUN",
+        "BY_TYPE__SURFACE",
+        "BY_TYPE__FONT",
+        "BY_TYPE__VOLUME",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_HIERARCHY__ANCESTORS",
+        "SP_HIERARCHY__CHILDREN",
+        "GROUPED__COLOR",
+        "SP_HIERARCHY__DESCENDANTS",
+        "SP_HIERARCHY__FAMILY",
+        "GROUPED__HOOK",
+        "LINKED__DUPGROUP",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "MIRROR__DEFAULT",
+        "LESS__DEFAULT",
+        "LINKED__LIBRARY",
+        "LINKED__LIBRARY_OBDATA",
+        "GROUPED__LIGHT_TYPE",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SP_HIERARCHY__PARENT",
+        "LINKED__PARTICLE",
+        "GROUPED__PASS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "SP_HIERARCHY__ROOT",
+        "LINKED__MATERIAL",
+        "PATTERN__DEFAULT",
+        "SP_SIMILAR_SIZE__DEFAULT",
+        "LINKED__OBDATA",
+        "SP_HIERARCHY__SIBLINGS",
+        "SP_SIMILAR_SIZE__DIMENSIONS",
+        "SP_SIMILAR_NAME__DEFAULT",
+        "SP_SIMILAR_SIZE__VOLUME",
+        "GROUPED__TYPE"
+      ],
+      "name": "Southeast",
+      "type": "ENUM"
+    },
+    "pie_predict_list_limit": {
+      "default": 12,
+      "name": "Predictions List Limit",
+      "range": [
+        1,
+        12
+      ],
+      "subtype": "NONE",
+      "type": "INT"
+    },
+    "pie_show_object": {
+      "default": false,
+      "name": "Object Mode",
+      "type": "BOOLEAN"
+    },
+    "predict_max_objects": {
+      "default": 10000,
+      "name": "Max objects before skipping predictions",
+      "range": [
+        1,
+        2147483647
+      ],
+      "subtype": "NONE",
+      "type": "INT"
+    },
+    "remember_double_click_operator_settings": {
+      "default": true,
+      "name": "Remember Double-Click operator settings",
+      "type": "BOOLEAN"
+    },
+    "right_click_select": {
+      "default": false,
+      "name": "Use Right Mouse Double-Click Select",
+      "type": "BOOLEAN"
+    },
+    "show_options_menu": {
+      "default": true,
+      "name": "Show options menu",
+      "type": "BOOLEAN"
+    },
+    "show_predictions_skipped_notice": {
+      "default": true,
+      "name": "Show predictions skipped notice",
+      "type": "BOOLEAN"
+    },
+    "tab": {
+      "default": "GENERAL",
+      "items": [
+        "GENERAL",
+        "PIE_MENU",
+        "KEYMAP",
+        "ABOUT"
+      ],
+      "name": "Tab",
+      "type": "ENUM"
+    }
+  },
+  "types": {
+    "Object": {},
+    "Scene": {},
+    "WindowManager": {
+      "select_pro": {
+        "name": "select_pro",
+        "properties": {
+          "select_hierarchy_direction": {
+            "default": "",
+            "name": "select_hierarchy_direction",
+            "type": "STRING"
+          },
+          "select_hierarchy_extend": {
+            "default": false,
+            "name": "select_hierarchy_extend",
+            "type": "BOOLEAN"
+          },
+          "select_hierarchy_initialized": {
+            "default": false,
+            "name": "select_hierarchy_initialized",
+            "type": "BOOLEAN"
+          },
+          "select_similar_name_ignore_common_affixes": {
+            "default": false,
+            "name": "select_similar_name_ignore_common_affixes",
+            "type": "BOOLEAN"
+          },
+          "select_similar_name_initialized": {
+            "default": false,
+            "name": "select_similar_name_initialized",
+            "type": "BOOLEAN"
+          },
+          "select_similar_name_similarity_score": {
+            "default": 0,
+            "name": "select_similar_name_similarity_score",
+            "range": [
+              -2147483648,
+              2147483647
+            ],
+            "subtype": "NONE",
+            "type": "INT"
+          },
+          "select_similar_size_compare_x": {
+            "default": false,
+            "name": "select_similar_size_compare_x",
+            "type": "BOOLEAN"
+          },
+          "select_similar_size_compare_y": {
+            "default": false,
+            "name": "select_similar_size_compare_y",
+            "type": "BOOLEAN"
+          },
+          "select_similar_size_compare_z": {
+            "default": false,
+            "name": "select_similar_size_compare_z",
+            "type": "BOOLEAN"
+          },
+          "select_similar_size_ignore_scale": {
+            "default": false,
+            "name": "select_similar_size_ignore_scale",
+            "type": "BOOLEAN"
+          },
+          "select_similar_size_initialized": {
+            "default": false,
+            "name": "select_similar_size_initialized",
+            "type": "BOOLEAN"
+          },
+          "select_similar_size_size_method": {
+            "default": "",
+            "name": "select_similar_size_size_method",
+            "type": "STRING"
+          },
+          "select_similar_size_tolerance": {
+            "default": 0.0,
+            "name": "select_similar_size_tolerance",
+            "range": [
+              -3.4028234663852886e+38,
+              3.4028234663852886e+38
+            ],
+            "subtype": "NONE",
+            "type": "FLOAT"
+          }
+        },
+        "target": "SelectProWindowManagerProperties",
+        "type": "POINTER"
+      }
+    }
+  }
+}

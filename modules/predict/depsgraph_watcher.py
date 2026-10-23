@@ -1,0 +1,49 @@
+# ███████╗███████╗██╗     ███████╗ ██████╗████████╗    ██████╗ ██████╗  ██████╗
+# ██╔════╝██╔════╝██║     ██╔════╝██╔════╝╚══██╔══╝    ██╔══██╗██╔══██╗██╔═══██╗
+# ███████╗█████╗  ██║     █████╗  ██║        ██║       ██████╔╝██████╔╝██║   ██║
+# ╚════██║██╔══╝  ██║     ██╔══╝  ██║        ██║       ██╔═══╝ ██╔══██╗██║   ██║
+# ███████║███████╗███████╗███████╗╚██████╗   ██║       ██║     ██║  ██║╚██████╔╝
+# ╚══════╝╚══════╝╚══════╝╚══════╝ ╚═════╝   ╚═╝       ╚═╝     ╚═╝  ╚═╝ ╚═════╝
+# Select Pro: Every selection tool in one menu, with smart predictions
+# Copyright (C) 2026 Tristan S. & Ian J. (Huge Menace)
+# ~~~
+
+
+import bpy
+
+from bpy.types import Scene, Depsgraph
+
+from . import prediction_cache
+
+
+# In object mode, an update to any object or to the scene marks the predictions stale.
+_RELEVANT_TYPES = {
+    "OBJECT":        (bpy.types.Object, bpy.types.Scene),
+}
+
+
+@bpy.app.handlers.persistent
+def _on_depsgraph_update(scene: Scene, depsgraph: Depsgraph) -> None:
+    context = bpy.context
+    mode = getattr(context, "mode", None)
+
+    if mode not in _RELEVANT_TYPES:
+        return
+
+    relevant_types = _RELEVANT_TYPES[mode]
+
+    for update in depsgraph.updates:
+        if isinstance(update.id, relevant_types):
+            prediction_cache.mark_stale(mode)
+
+            return
+
+
+def register() -> None:
+    if _on_depsgraph_update not in bpy.app.handlers.depsgraph_update_post:
+        bpy.app.handlers.depsgraph_update_post.append(_on_depsgraph_update)
+
+
+def unregister() -> None:
+    if _on_depsgraph_update in bpy.app.handlers.depsgraph_update_post:
+        bpy.app.handlers.depsgraph_update_post.remove(_on_depsgraph_update)

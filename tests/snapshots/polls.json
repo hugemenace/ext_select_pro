@@ -1,0 +1,29 @@
+{
+  "object mode, a child": {
+    "object.select_pro_double_click": null,
+    "object.select_pro_select_hierarchy": null,
+    "object.select_pro_select_similar_name": null,
+    "object.select_pro_select_similar_size": null,
+    "view3d.select_pro_toggle_selection": null,
+    "wm.select_pro_reset_double_click_defaults": null,
+    "wm.select_pro_reset_prediction_cache": null
+  },
+  "object mode, nothing selected": {
+    "object.select_pro_double_click": null,
+    "object.select_pro_select_hierarchy": "The active object must be selected",
+    "object.select_pro_select_similar_name": "The active object must be selected",
+    "object.select_pro_select_similar_size": "The active object must be selected",
+    "view3d.select_pro_toggle_selection": null,
+    "wm.select_pro_reset_double_click_defaults": null,
+    "wm.select_pro_reset_prediction_cache": null
+  },
+  "object mode, one object with a child": {
+    "object.select_pro_double_click": null,
+    "object.select_pro_select_hierarchy": null,
+    "object.select_pro_select_similar_name": null,
+    "object.select_pro_select_similar_size": null,
+    "view3d.select_pro_toggle_selection": null,
+    "wm.select_pro_reset_double_click_defaults": null,
+    "wm.select_pro_reset_prediction_cache": null
+  }
+}

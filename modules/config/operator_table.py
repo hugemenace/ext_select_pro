@@ -1,0 +1,40 @@
+# ███████╗███████╗██╗     ███████╗ ██████╗████████╗    ██████╗ ██████╗  ██████╗
+# ██╔════╝██╔════╝██║     ██╔════╝██╔════╝╚══██╔══╝    ██╔══██╗██╔══██╗██╔═══██╗
+# ███████╗█████╗  ██║     █████╗  ██║        ██║       ██████╔╝██████╔╝██║   ██║
+# ╚════██║██╔══╝  ██║     ██╔══╝  ██║        ██║       ██╔═══╝ ██╔══██╗██║   ██║
+# ███████║███████╗███████╗███████╗╚██████╗   ██║       ██║     ██║  ██║╚██████╔╝
+# ╚══════╝╚══════╝╚══════╝╚══════╝ ╚═════╝   ╚═╝       ╚═╝     ╚═╝  ╚═╝ ╚═════╝
+# Select Pro: Every selection tool in one menu, with smart predictions
+# Copyright (C) 2026 Tristan S. & Ian J. (Huge Menace)
+# ~~~
+
+
+from .operator_table_object import OBJECT_OPERATORS, OBJECT_PATCHES
+from ..predict.operator_tables import Patches, ModePatch, PatchVersion, OperatorTable, build_operators
+
+
+BASE_OPERATORS: OperatorTable = {
+    "OBJECT": OBJECT_OPERATORS,
+}
+
+# The operator table is written for Blender 5.0. A patch for an earlier version also applies to every version before
+# it, and a patch for a later version also applies to every version after it. So each change is patched once, at the
+# version nearest to 5.0 where it applies. A patch for a later version can also add an operator that 5.0 does not have.
+MODE_PATCHES: dict[str, dict[PatchVersion, ModePatch]] = {
+    "OBJECT": OBJECT_PATCHES,
+}
+
+
+def _patches_by_version() -> Patches:
+    patches: Patches = {}
+
+    for mode, mode_patches in MODE_PATCHES.items():
+        for version, changes in mode_patches.items():
+            patches.setdefault(version, {})[mode] = changes
+
+    return patches
+
+
+PATCHES = _patches_by_version()
+
+OPERATORS = build_operators(BASE_OPERATORS, PATCHES, (5, 0))
