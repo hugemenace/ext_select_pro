@@ -75,6 +75,13 @@ save_and_recall(rig, lambda: scene.selected_pose_bones(rig), lambda: scene.selec
     lambda: scene.select_pose_bones(rig, ["A", "B"]))
 """
 
+LATTICE = """
+lattice = scene.lattice("Lattice", 3)
+scenes.edit([lattice])
+save_and_recall(lattice, lambda: scene.selected_lattice_points(lattice),
+    lambda: scene.select_lattice_points(lattice, [0, 1]), lambda: scene.select_lattice_points(lattice, [1, 2]))
+"""
+
 
 # The first selection is saved, and the second is current when each boolean is recalled.
 def booleans(first: set[Any], second: set[Any]) -> dict[str, list[Any]]:
@@ -118,8 +125,10 @@ save_and_recall(grid, lambda: scene.selection(grid, {domain!r}), lambda: scene.s
             "saved": ["Selection (2 Bones)", "EDIT_ARMATURE", "", "A", ["Root", "A"]]}),
         (POSE, {**booleans({"Root", "A"}, {"A", "B"}),
             "saved": ["Selection (2 Bones)", "POSE", "", "A", ["Root", "A"]]}),
+        (LATTICE, {**booleans({0, 1}, {1, 2}),
+            "saved": ["Selection (2 Points)", "EDIT_LATTICE", "", "", ["0", "1"]]}),
     ],
-    ids=["object", "vertices", "edges", "faces", "curve", "armature", "pose"],
+    ids=["object", "vertices", "edges", "faces", "curve", "armature", "pose", "lattice"],
 )
 def test_a_saved_selection_is_recalled_with_each_boolean(
     blender: Session, tmp_path: Path, scene: str, expected: dict[str, object]

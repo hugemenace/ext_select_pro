@@ -23,6 +23,7 @@ _RELEVANT_TYPES = {
     "EDIT_MESH":     (bpy.types.Mesh,),
     "EDIT_CURVE":    (bpy.types.Curve,),
     "EDIT_ARMATURE": (bpy.types.Armature,),
+    "EDIT_LATTICE":  (bpy.types.Lattice,),
     "POSE":          (bpy.types.Armature,),
 }
 

@@ -20,8 +20,9 @@ from ...common import meshes
 from ...common.errors import report_error
 from ..lib.polling import SELECTION_TOGGLE
 from ...common.operators import OperatorResult
-from ...common.polling import get_mode, get_mesh_select_mode, poll_with_message
+from ...common.lattices import get_object_lattice
 from ...common.curves import get_object_curve, control_points, is_control_point_selected
+from ...common.polling import get_mode, get_mesh_select_mode, ctx_object, poll_with_message
 from ...common.bones import get_object_pose, get_object_armature, is_pose_bone_selected, set_pose_bone_selected
 
 
@@ -50,6 +51,9 @@ class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
 
             if mode == "EDIT_CURVE":
                 return self._execute_edit_curve(context)
+
+            if mode == "EDIT_LATTICE":
+                return self._execute_edit_lattice(context)
 
             if mode == "POSE":
                 return self._execute_pose(context)
@@ -127,6 +131,20 @@ class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
                 point.select_right_handle = not all_selected
             else:
                 point.select = not all_selected
+
+        return {"FINISHED"}
+
+    def _execute_edit_lattice(self, context: Context) -> OperatorResult:
+        lattice = get_object_lattice(ctx_object(context))
+        points = list(lattice.points)
+        all_selected = all(point.select for point in points)
+
+        for point in points:
+            point.select = not all_selected
+
+        lattice.update_tag()
+        assert context.area is not None
+        context.area.tag_redraw()
 
         return {"FINISHED"}
 

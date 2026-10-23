@@ -27,6 +27,7 @@ OPERATOR_BUTTON_SCALE = 1.2
 OBJ_OPERATORS = operator_table.OPERATORS["OBJECT"]
 MESH_OPERATORS = operator_table.OPERATORS["EDIT_MESH"]
 ARMATURE_OPERATORS = operator_table.OPERATORS["EDIT_ARMATURE"]
+LATTICE_OPERATORS = operator_table.OPERATORS["EDIT_LATTICE"]
 
 
 class Subgroup(TypedDict):
@@ -121,6 +122,17 @@ GROUPS: list[Group] = [
                 "label": "General",
                 "operators": [
                     ARMATURE_OPERATORS["SP_SELECT_PARENT_CHILD"]["DEFAULT"],
+                ],
+            },
+        ],
+    },
+    {
+        "label": "Edit Lattice Mode",
+        "subgroups": [
+            {
+                "label": "General",
+                "operators": [
+                    LATTICE_OPERATORS["SP_SELECT_ALONG_AXIS"]["DEFAULT"],
                 ],
             },
         ],

@@ -10,6 +10,7 @@
 
 pub mod bone_analysis;
 pub mod curve_analysis;
+pub mod lattice_analysis;
 pub mod mesh_analysis;
 pub mod obj_analysis;
 pub mod tokens;

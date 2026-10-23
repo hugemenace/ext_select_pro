@@ -17,7 +17,7 @@ from typing import Any
 from mathutils import Vector
 from bmesh.types import BMesh
 from collections.abc import Callable, Sequence
-from bpy.types import Pose, Curve, Object, Armature
+from bpy.types import Pose, Curve, Lattice, Object, Armature
 
 
 Vector3 = tuple[float, float, float]
@@ -91,6 +91,15 @@ def armature(name: str, bones: Sequence[tuple[str, Vector3, Vector3, str | None,
             bone.use_connect = connected
 
     scenes.leave_edit()
+
+    return obj
+
+
+def lattice(name: str, points: int) -> Object:
+    data = bpy.data.lattices.new(name)
+    data.points_u = data.points_v = data.points_w = points
+    obj = bpy.data.objects.new(name, data)
+    scenes.CONTEXT.scene.collection.objects.link(obj)
 
     return obj
 
@@ -271,6 +280,22 @@ def _pose(obj: Object) -> Pose:
 def _armature(obj: Object) -> Armature:
     data = obj.data
     assert isinstance(data, Armature)
+
+    return data
+
+
+def select_lattice_points(obj: Object, indices: Sequence[int]) -> None:
+    for index, point in enumerate(_lattice(obj).points):
+        point.select = index in indices
+
+
+def selected_lattice_points(obj: Object) -> list[int]:
+    return [index for index, point in enumerate(_lattice(obj).points) if point.select]
+
+
+def _lattice(obj: Object) -> Lattice:
+    data = obj.data
+    assert isinstance(data, Lattice)
 
     return data
 

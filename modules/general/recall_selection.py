@@ -21,6 +21,7 @@ from ...common import meshes
 from ...common.errors import report_error
 from ..lib.polling import SAVED_SELECTION_MODE
 from ...common.operators import OperatorResult
+from ...common.lattices import get_object_lattice
 from ...common.polling import ctx_active_object, poll_with_message
 from ..properties.saved_selections import SelectProSavedSelection, saved_selections, selection_attribute_name
 from ...common.bones import get_object_pose, get_object_armature, is_pose_bone_selected, set_pose_bone_selected
@@ -105,6 +106,8 @@ SHIFT — Add to current selection (Union)"""
                 self._recall_edit_armature(context, saved)
             elif mode == "EDIT_CURVE":
                 self._recall_edit_curve(context, saved)
+            elif mode == "EDIT_LATTICE":
+                self._recall_edit_lattice(context, saved)
             elif mode == "POSE":
                 self._recall_pose(context, saved)
 
@@ -249,6 +252,33 @@ SHIFT — Add to current selection (Union)"""
 
         if available_count < len(saved_keys):
             self.report({"WARNING"}, f"Partial recall: {available_count}/{len(saved_keys)} points available")
+
+    def _recall_edit_lattice(self, context: Context, saved: SelectProSavedSelection) -> None:
+        lattice = get_object_lattice(ctx_active_object(context))
+        points = lattice.points
+        saved_indices = {int(item.value) for item in saved.items}
+        available_count = sum(1 for index in saved_indices if index < len(points))
+
+        if self.boolean_operation in {"NONE", "UNION"}:
+            if self.boolean_operation == "NONE":
+                for point in points:
+                    point.select = False
+            for index in saved_indices:
+                if index < len(points):
+                    points[index].select = True
+
+        else:
+            current_indices = {point_index for point_index, point in enumerate(points) if point.select}
+            result = _combine(self.boolean_operation, current_indices, saved_indices)
+            for point_index, point in enumerate(points):
+                point.select = point_index in result
+
+        lattice.update_tag()
+        assert context.area is not None
+        context.area.tag_redraw()
+
+        if available_count < len(saved_indices):
+            self.report({"WARNING"}, f"Partial recall: {available_count}/{len(saved_indices)} points available")
 
     def _recall_pose(self, context: Context, saved: SelectProSavedSelection) -> None:
         pose = get_object_pose(ctx_active_object(context))

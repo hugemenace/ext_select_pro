@@ -63,6 +63,12 @@ scene.select_curve_points(curve, ["0:0"])
 toggle_twice("curve points", lambda: scene.selected_curve_points(curve))
 scenes.leave_edit()
 
+lattice = scene.lattice("Lattice", 2)
+scenes.edit([lattice])
+scene.select_lattice_points(lattice, [0])
+toggle_twice("lattice points", lambda: scene.selected_lattice_points(lattice))
+scenes.leave_edit()
+
 scenes.record("cases", cases)
 """
 
@@ -77,6 +83,7 @@ def test_smart_select_toggle_selects_everything_then_nothing_in_each_mode(blende
         "edit bones": [[["Root", "Tip"], False], [[], True]],
         "pose bones": [[["Root", "Tip"], False], [[], True]],
         "curve points": [["0:0", "0:1", "1:0", "1:1"], []],
+        "lattice points": [list(range(8)), []],
     }
 
 

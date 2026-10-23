@@ -85,6 +85,11 @@ DOUBLE_CLICK_EDIT_ARMATURE_ITEMS = [
     ("SELECT_PARENT_CHILD", "Select Parent/Child", "Run parent/child operator"),
 ]
 
+DOUBLE_CLICK_EDIT_LATTICE_ITEMS = [
+    ("NOTHING", "Do Nothing", "Do nothing on double-click"),
+    ("SELECT_ALONG_AXIS", "Select Along Axis", "Run select along axis operator"),
+]
+
 DOUBLE_CLICK_POSE_ITEMS = [
     ("NOTHING", "Do Nothing", "Do nothing on double-click"),
     ("SELECT_LINKED", "Select Linked Bones (Chain)", "Run select linked operator"),
@@ -135,6 +140,7 @@ PIE_EDIT_MESH_EDGE_SLOT_ITEMS = _build_pie_slot_items("EDIT_MESH", "EDGE")
 PIE_EDIT_MESH_FACE_SLOT_ITEMS = _build_pie_slot_items("EDIT_MESH", "FACE")
 PIE_EDIT_CURVE_SLOT_ITEMS = _build_pie_slot_items("EDIT_CURVE")
 PIE_EDIT_ARMATURE_SLOT_ITEMS = _build_pie_slot_items("EDIT_ARMATURE")
+PIE_EDIT_LATTICE_SLOT_ITEMS = _build_pie_slot_items("EDIT_LATTICE")
 PIE_POSE_SLOT_ITEMS = _build_pie_slot_items("POSE")
 
 
@@ -320,6 +326,7 @@ class SelectProPreferences(AddonPreferences):
     pie_show_edit_mesh_face: BoolProperty(name="Edit Mesh Mode — Face", default=False, options={"SKIP_SAVE"})
     pie_show_edit_curve: BoolProperty(name="Edit Curve Mode", default=False, options={"SKIP_SAVE"})
     pie_show_edit_armature: BoolProperty(name="Edit Armature Mode", default=False, options={"SKIP_SAVE"})
+    pie_show_edit_lattice: BoolProperty(name="Edit Lattice Mode", default=False, options={"SKIP_SAVE"})
     pie_show_pose: BoolProperty(name="Pose Mode", default=False, options={"SKIP_SAVE"})
 
     pie_object_slot_1: EnumProperty(name="West", items=PIE_OBJECT_SLOT_ITEMS, default="SP_COLLECTION__DEFAULT")
@@ -414,6 +421,19 @@ class SelectProPreferences(AddonPreferences):
         name="Southeast", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="MANAGE_SELECTIONS",
     )
 
+    pie_edit_lattice_slot_1: EnumProperty(name="West", items=PIE_EDIT_LATTICE_SLOT_ITEMS, default="MIRROR__DEFAULT")
+    pie_edit_lattice_slot_2: EnumProperty(name="East", items=PIE_EDIT_LATTICE_SLOT_ITEMS, default="MORE__DEFAULT")
+    pie_edit_lattice_slot_3: EnumProperty(
+        name="South", items=PIE_EDIT_LATTICE_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT",
+    )
+    pie_edit_lattice_slot_4: EnumProperty(name="North", items=PIE_EDIT_LATTICE_SLOT_ITEMS, default="PREDICT_LIST")
+    pie_edit_lattice_slot_5: EnumProperty(name="Northwest", items=PIE_EDIT_LATTICE_SLOT_ITEMS, default="NONE")
+    pie_edit_lattice_slot_6: EnumProperty(name="Northeast", items=PIE_EDIT_LATTICE_SLOT_ITEMS, default="NONE")
+    pie_edit_lattice_slot_7: EnumProperty(name="Southwest", items=PIE_EDIT_LATTICE_SLOT_ITEMS, default="MAIN_MENU")
+    pie_edit_lattice_slot_8: EnumProperty(
+        name="Southeast", items=PIE_EDIT_LATTICE_SLOT_ITEMS, default="MANAGE_SELECTIONS",
+    )
+
     pie_pose_slot_1: EnumProperty(name="West", items=PIE_POSE_SLOT_ITEMS, default="CONSTRAINT_TARGET__DEFAULT")
     pie_pose_slot_2: EnumProperty(name="East", items=PIE_POSE_SLOT_ITEMS, default="SP_SELECT_PARENT_CHILD__DEFAULT")
     pie_pose_slot_3: EnumProperty(name="South", items=PIE_POSE_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT")
@@ -445,6 +465,12 @@ class SelectProPreferences(AddonPreferences):
 
     enable_double_click_edit_armature_operator: BoolProperty(
         name="Enable Double-Click in Edit Armature Mode",
+        default=True,
+        update=_keymaps_update,
+    )
+
+    enable_double_click_edit_lattice_operator: BoolProperty(
+        name="Enable Double-Click in Edit Lattice Mode",
         default=True,
         update=_keymaps_update,
     )
@@ -501,6 +527,13 @@ class SelectProPreferences(AddonPreferences):
         description="Operator to execute when double-clicking a bone in edit armature mode",
         items=DOUBLE_CLICK_EDIT_ARMATURE_ITEMS,
         default="SELECT_LINKED",
+    )
+
+    double_click_edit_lattice_operator: EnumProperty(
+        name="Lattice",
+        description="Operator to execute when double-clicking a point in edit lattice mode",
+        items=DOUBLE_CLICK_EDIT_LATTICE_ITEMS,
+        default="NOTHING",
     )
 
     double_click_pose_operator: EnumProperty(

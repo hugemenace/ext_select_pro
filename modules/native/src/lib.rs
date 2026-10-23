@@ -50,5 +50,6 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<predict::curve_analysis::EditCurveAnalyser>()?;
     module.add_class::<predict::bone_analysis::EditArmatureAnalyser>()?;
     module.add_class::<predict::bone_analysis::PoseArmatureAnalyser>()?;
+    module.add_class::<predict::lattice_analysis::EditLatticeAnalyser>()?;
     Ok(())
 }

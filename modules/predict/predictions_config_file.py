@@ -28,6 +28,7 @@ if TYPE_CHECKING:
 # of every operator in the table, so the earlier idnames are mapped to the current ones when the file is merged.
 RENAMED_OPERATORS = {
     "armature.sp_select_parent_child": "armature.select_pro_select_parent_child",
+    "lattice.sp_select_along_axis": "lattice.select_pro_select_along_axis",
     "mesh.sp_edge_select_boundary": "mesh.select_pro_select_edge_boundary",
     "mesh.sp_edge_select_connected_similar": "mesh.select_pro_select_connected_similar_edges",
     "mesh.sp_edge_select_contiguous_path": "mesh.select_pro_select_contiguous_edge_path",
@@ -52,6 +53,7 @@ RENAMED_OPERATORS = {
 RENAMED_TOKENS = {
     "BONES::HAS_MULTI_BONES": "BONES::HAS_MULTIPLE_BONES",
     "CURVES::HAS_MULTI_POINTS": "CURVES::HAS_MULTIPLE_POINTS",
+    "LATTICE::HAS_MULTI_POINTS": "LATTICE::HAS_MULTIPLE_POINTS",
     "MESH::HAS_MULTI_EDGES": "MESH::HAS_MULTIPLE_EDGES",
     "MESH::HAS_MULTI_FACES": "MESH::HAS_MULTIPLE_FACES",
     "MESH::HAS_MULTI_VERTICES": "MESH::HAS_MULTIPLE_VERTICES",

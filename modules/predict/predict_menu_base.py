@@ -24,6 +24,7 @@ from ...common import meshes
 from . import prediction_cache
 from ...common.host import Icon
 from ..native import NATIVE_AVAILABLE
+from ...common.lattices import get_object_lattice
 from ...common.curves import get_object_curve, control_points
 from .predictor_base import PredictorBase, PredictionMetadata
 from ...common.bones import get_object_pose, get_object_armature
@@ -49,6 +50,7 @@ _MODE_TOKENS = {
     "EDIT_MESH": GLOBAL.IS_EDIT_MESH_MODE,
     "EDIT_CURVE": GLOBAL.IS_EDIT_CURVE_MODE,
     "EDIT_ARMATURE": GLOBAL.IS_EDIT_ARMATURE_MODE,
+    "EDIT_LATTICE": GLOBAL.IS_EDIT_LATTICE_MODE,
     "POSE": GLOBAL.IS_POSE_MODE,
 }
 
@@ -63,6 +65,7 @@ def _execute_predictions(context: Context, predictor: PredictorBase) -> None:
         "bmesh_object": None,
         "curve_data": None,
         "armature_data": None,
+        "lattice_data": None,
         "pose_data": None,
     }
 
@@ -77,6 +80,8 @@ def _execute_predictions(context: Context, predictor: PredictorBase) -> None:
             metadata["curve_data"] = get_object_curve(ctx_object(context))
         elif mode == "EDIT_ARMATURE":
             metadata["armature_data"] = get_object_armature(ctx_object(context))
+        elif mode == "EDIT_LATTICE":
+            metadata["lattice_data"] = get_object_lattice(ctx_object(context))
         elif mode == "POSE":
             metadata["pose_data"] = get_object_pose(ctx_object(context))
 
@@ -163,6 +168,9 @@ def _get_mode_count(context: Context) -> int:
     if mode == "POSE" and context.object:
         return len(get_object_pose(context.object).bones)
 
+    if mode == "EDIT_LATTICE" and context.object:
+        return len(get_object_lattice(ctx_object(context)).points)
+
     return 0
 
 
@@ -174,6 +182,7 @@ def _preferences() -> SelectProPreferences:
     return select_pro_preferences()
 
 
+# Lattices have no limit of their own, so they use the bone limit.
 def _preference_limit(preferences: SelectProPreferences, mode: str) -> int | None:
     limits = {
         "OBJECT": preferences.predict_max_objects,
@@ -181,6 +190,7 @@ def _preference_limit(preferences: SelectProPreferences, mode: str) -> int | Non
         "EDIT_CURVE": preferences.predict_max_curve_points,
         "EDIT_ARMATURE": preferences.predict_max_bones,
         "POSE": preferences.predict_max_bones,
+        "EDIT_LATTICE": preferences.predict_max_bones,
     }
 
     return limits.get(mode)

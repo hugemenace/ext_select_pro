@@ -21,6 +21,7 @@ from ...common import meshes
 from ...common.errors import report_error
 from ..lib.polling import SAVED_SELECTIONS
 from ...common.operators import OperatorResult
+from ...common.lattices import get_object_lattice
 from ..properties.saved_selections import saved_selections, selection_attribute_name
 from ...common.bones import get_object_pose, get_object_armature, is_pose_bone_selected
 from ...common.curves import get_object_curve, control_points, is_control_point_selected
@@ -35,6 +36,7 @@ ITEM_NAMES = {
     "FACE": ("Face", "Faces"),
     "EDIT_ARMATURE": ("Bone", "Bones"),
     "EDIT_CURVE": ("Point", "Points"),
+    "EDIT_LATTICE": ("Point", "Points"),
     "POSE": ("Bone", "Bones"),
 }
 
@@ -72,6 +74,11 @@ def _collect_items(context: Context) -> list[str]:
             for spline_index, point_index, point in control_points(get_object_curve(ctx_active_object(context)))
             if is_control_point_selected(point)
         ]
+
+    if mode == "EDIT_LATTICE":
+        points = get_object_lattice(ctx_active_object(context)).points
+
+        return [str(index) for index, point in enumerate(points) if point.select]
 
     if mode == "POSE":
         return [bone.name for bone in get_object_pose(ctx_active_object(context)).bones if is_pose_bone_selected(bone)]
@@ -132,6 +139,9 @@ def _missing_selection(context: Context) -> str | None:
         points = control_points(get_object_curve(active))
 
         return None if any(is_control_point_selected(point) for *_, point in points) else "No points selected"
+
+    if context.mode == "EDIT_LATTICE":
+        return None if any(point.select for point in get_object_lattice(active).points) else "No points selected"
 
     if context.mode == "POSE":
         pose_bones = get_object_pose(active).bones

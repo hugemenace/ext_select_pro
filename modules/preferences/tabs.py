@@ -24,6 +24,7 @@ PIE_MODE_SECTIONS = (
     ("Edit Mesh Mode — Face", "edit_mesh_face", "pie_show_edit_mesh_face"),
     ("Edit Curve Mode", "edit_curve", "pie_show_edit_curve"),
     ("Edit Armature Mode", "edit_armature", "pie_show_edit_armature"),
+    ("Edit Lattice Mode", "edit_lattice", "pie_show_edit_lattice"),
     ("Pose Mode", "pose", "pie_show_pose"),
 )
 
@@ -155,6 +156,9 @@ def _draw_double_click_settings(layout: UILayout, preferences: AddonPreferences)
     left.prop(preferences, "double_click_edit_mesh_vertex_operator")
     left.prop(preferences, "double_click_edit_mesh_edge_operator")
     left.prop(preferences, "double_click_edit_mesh_face_operator")
+    left.separator()
+    left.prop(preferences, "enable_double_click_edit_lattice_operator")
+    left.prop(preferences, "double_click_edit_lattice_operator")
 
     right = split.column(align=True)
     right.use_property_split = True

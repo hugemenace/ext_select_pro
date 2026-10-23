@@ -67,6 +67,57 @@
       ],
       "properties": {}
     },
+    "LATTICE_OT_select_pro_double_click": {
+      "bl_description": "Internal dispatch operator for edit lattice mode double click",
+      "bl_idname": "lattice.select_pro_double_click",
+      "bl_label": "Edit Lattice Mode Double Click Dispatch (Internal)",
+      "bl_options": [
+        "INTERNAL",
+        "MACRO"
+      ],
+      "properties": {}
+    },
+    "LATTICE_OT_select_pro_select_along_axis": {
+      "bl_description": "Select all connected lattice points along the given axes from the current selection",
+      "bl_idname": "lattice.select_pro_select_along_axis",
+      "bl_label": "Select Along Axis",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "axis_x": {
+          "default": false,
+          "name": "X",
+          "type": "BOOLEAN"
+        },
+        "axis_y": {
+          "default": false,
+          "name": "Y",
+          "type": "BOOLEAN"
+        },
+        "axis_z": {
+          "default": true,
+          "name": "Z",
+          "type": "BOOLEAN"
+        },
+        "direction": {
+          "default": "BOTH",
+          "items": [
+            "POSITIVE",
+            "NEGATIVE",
+            "BOTH"
+          ],
+          "name": "Direction",
+          "type": "ENUM"
+        },
+        "invoked_via_double_click": {
+          "default": false,
+          "name": "Invoked via Double Click",
+          "type": "BOOLEAN"
+        }
+      }
+    },
     "MESH_OT_select_pro_double_click": {
       "bl_description": "Internal dispatch operator for edit mode double click",
       "bl_idname": "mesh.select_pro_double_click",
@@ -829,6 +880,11 @@
       "bl_label": "Select Similar",
       "properties": {}
     },
+    "SELECT_PRO_MT_blender_edit_lattice": {
+      "bl_idname": "SELECT_PRO_MT_blender_edit_lattice",
+      "bl_label": "Edit Lattice Select Menu",
+      "properties": {}
+    },
     "SELECT_PRO_MT_blender_edit_mesh": {
       "bl_idname": "SELECT_PRO_MT_blender_edit_mesh",
       "bl_label": "Edit Mesh Select Menu",
@@ -1285,6 +1341,78 @@
       false
     ],
     [
+      "Lattice",
+      "lattice.select_pro_double_click",
+      "",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Lattice",
+      "lattice.select_pro_double_click",
+      "",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK",
+      1,
+      true
+    ],
+    [
+      "Lattice",
+      "lattice.select_pro_double_click",
+      "",
+      "RIGHTMOUSE",
+      "DOUBLE_CLICK",
+      0,
+      false
+    ],
+    [
+      "Lattice",
+      "lattice.select_pro_double_click",
+      "",
+      "RIGHTMOUSE",
+      "DOUBLE_CLICK",
+      1,
+      false
+    ],
+    [
+      "Lattice",
+      "wm.call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Lattice",
+      "wm.call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "PRESS",
+      0,
+      true
+    ],
+    [
+      "Lattice",
+      "wm.call_menu_pie",
+      "SELECT_PRO_MT_pie",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      false
+    ],
+    [
+      "Lattice",
+      "wm.call_menu_pie",
+      "SELECT_PRO_MT_pie",
+      "A",
+      "PRESS",
+      0,
+      false
+    ],
+    [
       "Mesh",
       "mesh.select_pro_double_click",
       "",
@@ -1549,6 +1677,15 @@
       "name": "Curve",
       "type": "ENUM"
     },
+    "double_click_edit_lattice_operator": {
+      "default": "NOTHING",
+      "items": [
+        "NOTHING",
+        "SELECT_ALONG_AXIS"
+      ],
+      "name": "Lattice",
+      "type": "ENUM"
+    },
     "double_click_edit_mesh_edge_operator": {
       "default": "SMART_EDGE_SELECT",
       "items": [
@@ -1638,6 +1775,11 @@
     "enable_double_click_edit_curve_operator": {
       "default": true,
       "name": "Enable Double-Click in Edit Curve Mode",
+      "type": "BOOLEAN"
+    },
+    "enable_double_click_edit_lattice_operator": {
+      "default": true,
+      "name": "Enable Double-Click in Edit Lattice Mode",
       "type": "BOOLEAN"
     },
     "enable_double_click_edit_mesh_operator": {
@@ -2237,6 +2379,206 @@
         "PREVIOUS__DEFAULT",
         "SIMILAR__TYPE",
         "SIMILAR__WEIGHT"
+      ],
+      "name": "Southeast",
+      "type": "ENUM"
+    },
+    "pie_edit_lattice_slot_1": {
+      "default": "MIRROR__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__X_AXIS",
+        "SP_SELECT_ALONG_AXIS__Y_AXIS",
+        "SP_SELECT_ALONG_AXIS__Z_AXIS",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MIRROR__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "UNGROUPED__DEFAULT"
+      ],
+      "name": "West",
+      "type": "ENUM"
+    },
+    "pie_edit_lattice_slot_2": {
+      "default": "MORE__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__X_AXIS",
+        "SP_SELECT_ALONG_AXIS__Y_AXIS",
+        "SP_SELECT_ALONG_AXIS__Z_AXIS",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MIRROR__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "UNGROUPED__DEFAULT"
+      ],
+      "name": "East",
+      "type": "ENUM"
+    },
+    "pie_edit_lattice_slot_3": {
+      "default": "SP_SMART_SELECT_TOGGLE__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__X_AXIS",
+        "SP_SELECT_ALONG_AXIS__Y_AXIS",
+        "SP_SELECT_ALONG_AXIS__Z_AXIS",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MIRROR__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "UNGROUPED__DEFAULT"
+      ],
+      "name": "South",
+      "type": "ENUM"
+    },
+    "pie_edit_lattice_slot_4": {
+      "default": "PREDICT_LIST",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__X_AXIS",
+        "SP_SELECT_ALONG_AXIS__Y_AXIS",
+        "SP_SELECT_ALONG_AXIS__Z_AXIS",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MIRROR__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "UNGROUPED__DEFAULT"
+      ],
+      "name": "North",
+      "type": "ENUM"
+    },
+    "pie_edit_lattice_slot_5": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__X_AXIS",
+        "SP_SELECT_ALONG_AXIS__Y_AXIS",
+        "SP_SELECT_ALONG_AXIS__Z_AXIS",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MIRROR__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "UNGROUPED__DEFAULT"
+      ],
+      "name": "Northwest",
+      "type": "ENUM"
+    },
+    "pie_edit_lattice_slot_6": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__X_AXIS",
+        "SP_SELECT_ALONG_AXIS__Y_AXIS",
+        "SP_SELECT_ALONG_AXIS__Z_AXIS",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MIRROR__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "UNGROUPED__DEFAULT"
+      ],
+      "name": "Northeast",
+      "type": "ENUM"
+    },
+    "pie_edit_lattice_slot_7": {
+      "default": "MAIN_MENU",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__X_AXIS",
+        "SP_SELECT_ALONG_AXIS__Y_AXIS",
+        "SP_SELECT_ALONG_AXIS__Z_AXIS",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MIRROR__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "UNGROUPED__DEFAULT"
+      ],
+      "name": "Southwest",
+      "type": "ENUM"
+    },
+    "pie_edit_lattice_slot_8": {
+      "default": "MANAGE_SELECTIONS",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__DEFAULT",
+        "SP_SELECT_ALONG_AXIS__X_AXIS",
+        "SP_SELECT_ALONG_AXIS__Y_AXIS",
+        "SP_SELECT_ALONG_AXIS__Z_AXIS",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MIRROR__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "UNGROUPED__DEFAULT"
       ],
       "name": "Southeast",
       "type": "ENUM"
@@ -5275,6 +5617,11 @@
     "pie_show_edit_curve": {
       "default": false,
       "name": "Edit Curve Mode",
+      "type": "BOOLEAN"
+    },
+    "pie_show_edit_lattice": {
+      "default": false,
+      "name": "Edit Lattice Mode",
       "type": "BOOLEAN"
     },
     "pie_show_edit_mesh_edge": {

@@ -17,7 +17,7 @@ from tooling.lib.blender_session import Session, run
 
 PREFERENCES_FILE = "select_pro_preferences.json"
 
-KEYMAPS = ["Object Mode", "Mesh", "Curve", "Armature", "Pose"]
+KEYMAPS = ["Object Mode", "Mesh", "Curve", "Armature", "Lattice", "Pose"]
 
 # Only the add-on's own items are listed: the ones that call its menus or its double-click operators.
 ACTIVE_BINDINGS = """
@@ -94,7 +94,8 @@ scenes.record("switched", active_bindings())
 
 
 def bindings(menu_operator: str, menu: str, button: str, double_click_keymaps: list[str]) -> list[list[str | bool]]:
-    dispatches = {"Object Mode": "object", "Mesh": "mesh", "Curve": "curve", "Armature": "armature", "Pose": "pose"}
+    dispatches = {"Object Mode": "object", "Mesh": "mesh", "Curve": "curve", "Armature": "armature"}
+    dispatches |= {"Lattice": "lattice", "Pose": "pose"}
     menus = [
         [keymap, menu_operator, menu, "A", value, False] for keymap in KEYMAPS for value in ("PRESS", "DOUBLE_CLICK")
     ]
