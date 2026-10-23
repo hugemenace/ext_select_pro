@@ -31,7 +31,8 @@ from ...common.bones import get_object_pose, get_object_armature
 from .simple_menu_base import MenuItem, SimpleMenuBase, set_operator_properties
 from .operator_tables import TokenMatch, OperatorEntry, OperatorTable, ModeOperators
 from ...common.polling import (
-    ctx_object, get_mode, ctx_is_edit_mesh_vertex_mode, ctx_is_edit_mesh_edge_mode, ctx_is_edit_mesh_face_mode,
+    ctx_object, get_mode, get_uv_select_mode, ctx_is_edit_mesh_vertex_mode, ctx_is_edit_mesh_edge_mode,
+    ctx_is_edit_mesh_face_mode,
 )
 
 if TYPE_CHECKING:
@@ -51,8 +52,28 @@ _MODE_TOKENS = {
     "EDIT_CURVE": GLOBAL.IS_EDIT_CURVE_MODE,
     "EDIT_ARMATURE": GLOBAL.IS_EDIT_ARMATURE_MODE,
     "EDIT_LATTICE": GLOBAL.IS_EDIT_LATTICE_MODE,
+    "EDIT_UV": GLOBAL.IS_EDIT_UV_MODE,
     "POSE": GLOBAL.IS_POSE_MODE,
 }
+
+_UV_SELECT_MODE_TOKENS = {
+    "VERTEX": GLOBAL.IS_EDIT_UV_VERTEX_MODE,
+    "EDGE": GLOBAL.IS_EDIT_UV_EDGE_MODE,
+    "FACE": GLOBAL.IS_EDIT_UV_FACE_MODE,
+    "ISLAND": GLOBAL.IS_EDIT_UV_ISLAND_MODE,
+}
+
+
+# UV editor selection without sync never reaches the depsgraph, so
+# the latest registered operator is used to detect changes instead.
+def _get_cache_marker(context: Context) -> int | None:
+    if get_mode(context) != "EDIT_UV":
+        return None
+
+    assert context.window_manager is not None
+    operators = context.window_manager.operators
+
+    return operators[-1].as_pointer() if len(operators) else None
 
 
 def _execute_predictions(context: Context, predictor: PredictorBase) -> None:
@@ -73,7 +94,7 @@ def _execute_predictions(context: Context, predictor: PredictorBase) -> None:
     mode = get_mode(context)
 
     if NATIVE_AVAILABLE:
-        if mode == "EDIT_MESH":
+        if mode in ("EDIT_MESH", "EDIT_UV"):
             bm = meshes.edit_bmesh(ctx_object(context))
             metadata["bmesh_object"] = bm
         elif mode == "EDIT_CURVE":
@@ -101,7 +122,7 @@ def _execute_predictions(context: Context, predictor: PredictorBase) -> None:
     else:
         tokens.append(GLOBAL.PREDICTIONS_UNAVAILABLE)
 
-    prediction_cache.update(mode, tokens, context.object)
+    prediction_cache.update(mode, tokens, context.object, _get_cache_marker(context))
 
 
 # The tokens that every prediction in the mode starts from, whether the predictions run or are skipped.
@@ -119,6 +140,11 @@ def _mode_tokens(context: Context, mode: str) -> list[str]:
             tokens.append(GLOBAL.IS_EDIT_MESH_EDGE_MODE)
         if ctx_is_edit_mesh_face_mode(context):
             tokens.append(GLOBAL.IS_EDIT_MESH_FACE_MODE)
+
+    if mode == "EDIT_UV":
+        uv_select_mode = get_uv_select_mode(context)
+        assert uv_select_mode is not None
+        tokens.append(_UV_SELECT_MODE_TOKENS[uv_select_mode])
 
     return tokens
 
@@ -156,7 +182,7 @@ def _get_mode_count(context: Context) -> int:
 
         return len(context.view_layer.objects)
 
-    if mode == "EDIT_MESH" and context.object:
+    if mode in ("EDIT_MESH", "EDIT_UV") and context.object:
         return _element_count(context.object)
 
     if mode == "EDIT_CURVE" and context.object:
@@ -187,6 +213,7 @@ def _preference_limit(preferences: SelectProPreferences, mode: str) -> int | Non
     limits = {
         "OBJECT": preferences.predict_max_objects,
         "EDIT_MESH": preferences.predict_max_polygons,
+        "EDIT_UV": preferences.predict_max_polygons,
         "EDIT_CURVE": preferences.predict_max_curve_points,
         "EDIT_ARMATURE": preferences.predict_max_bones,
         "POSE": preferences.predict_max_bones,
@@ -217,7 +244,7 @@ def _cache_skipped_tokens(context: Context) -> None:
     mode = get_mode(context)
     tokens = [*_mode_tokens(context, mode), GLOBAL.PREDICTIONS_AVAILABLE, GLOBAL.PREDICTIONS_SKIPPED]
 
-    prediction_cache.update(mode, tokens, context.object)
+    prediction_cache.update(mode, tokens, context.object, _get_cache_marker(context))
 
 
 class _PredictionRun(NamedTuple):
@@ -234,7 +261,7 @@ def _update_predictions(context: Context, predictor: PredictorBase) -> _Predicti
 
     if skipped:
         _cache_skipped_tokens(context)
-    elif prediction_cache.is_stale(get_mode(context), context.object):
+    elif prediction_cache.is_stale(get_mode(context), context.object, _get_cache_marker(context)):
         try:
             if NATIVE_AVAILABLE and preferences.enable_auto_prediction_threshold:
                 start = time.perf_counter()

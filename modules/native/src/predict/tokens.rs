@@ -323,3 +323,44 @@ pub const LATTICE_HAS_MULTIPLE_POINTS: &str = "LATTICE::HAS_MULTIPLE_POINTS";
 pub const LATTICE_HAS_DEPTH_U: &str = "LATTICE::HAS_DEPTH_U";
 pub const LATTICE_HAS_DEPTH_V: &str = "LATTICE::HAS_DEPTH_V";
 pub const LATTICE_HAS_DEPTH_W: &str = "LATTICE::HAS_DEPTH_W";
+
+// With sync selection, these follow the mesh select mode. From Blender 5.0, island selection overrides both.
+pub const UV_IS_VERTEX_MODE: &str = "UV::IS_VERTEX_MODE";
+pub const UV_IS_EDGE_MODE: &str = "UV::IS_EDGE_MODE";
+pub const UV_IS_FACE_MODE: &str = "UV::IS_FACE_MODE";
+pub const UV_IS_ISLAND_MODE: &str = "UV::IS_ISLAND_MODE";
+
+// More than one UV island is shown in the UV Editor.
+pub const UV_HAS_MULTIPLE_ISLANDS: &str = "UV::HAS_MULTIPLE_ISLANDS";
+// An island has some, but not all, of its elements of the current select mode selected. It is not given in island mode.
+pub const UV_SELECTION_HAS_PARTIAL_ISLANDS: &str = "UV::SELECTION_HAS_PARTIAL_ISLANDS";
+// Exactly two elements are selected, in the same island and not next to
+// each other, as a shortest path needs. It is not given in island mode.
+pub const UV_SELECTION_IS_ISOLATED_PAIR: &str = "UV::SELECTION_IS_ISOLATED_PAIR";
+// Sync selection is off, one face has every UV vertex selected, and
+// another has only some, so a split would change the selection.
+pub const UV_SELECTION_IS_SPLITTABLE: &str = "UV::SELECTION_IS_SPLITTABLE";
+
+// Each of these is given if a selected element has the same measure as an unselected one,
+// so Select Similar would add to the selection. In edge mode, this is the UV length.
+pub const UV_SELECTION_HAS_SIMILAR_LENGTH: &str = "UV::SELECTION_HAS_SIMILAR_LENGTH";
+// In edge mode, the 3D length.
+pub const UV_SELECTION_HAS_SIMILAR_LENGTH_3D: &str = "UV::SELECTION_HAS_SIMILAR_LENGTH_3D";
+// In face mode, the UV area, and in island mode, the island's UV area.
+pub const UV_SELECTION_HAS_SIMILAR_AREA: &str = "UV::SELECTION_HAS_SIMILAR_AREA";
+// In face mode, the 3D area, and in island mode, the island's 3D area.
+pub const UV_SELECTION_HAS_SIMILAR_AREA_3D: &str = "UV::SELECTION_HAS_SIMILAR_AREA_3D";
+// In island mode, the number of faces.
+pub const UV_SELECTION_HAS_SIMILAR_ISLAND_FACE_COUNT: &str = "UV::SELECTION_HAS_SIMILAR_ISLAND_FACE_COUNT";
+
+// A pinned UV vertex is not selected.
+pub const UV_HAS_UNSELECTED_PINS: &str = "UV::HAS_UNSELECTED_PINS";
+// In vertex mode, a selected UV vertex is pinned. In edge mode, a selected UV edge has both ends pinned.
+pub const UV_SELECTION_HAS_PINNED: &str = "UV::SELECTION_HAS_PINNED";
+// A face is wound clockwise in UV space.
+pub const UV_HAS_FLIPPED_FACES: &str = "UV::HAS_FLIPPED_FACES";
+// The faces' UV centres are in more than one UDIM tile.
+pub const UV_HAS_MULTIPLE_TILES: &str = "UV::HAS_MULTIPLE_TILES";
+// Two faces overlap in UV space, in the same island or not. Faces
+// that only touch along an edge or at a vertex do not count.
+pub const UV_HAS_OVERLAPPING_FACES: &str = "UV::HAS_OVERLAPPING_FACES";

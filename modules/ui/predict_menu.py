@@ -20,7 +20,9 @@ from .object_menu import MENU_ITEMS as OBJ_MENU_ITEMS
 from ..predict.predictor_obj import NativeObjPredictor
 from ..predict.predict_menu_base import PredictMenuBase
 from ..predict.predictor_pose import NativePosePredictor
+from .edit_uv_menu import MENU_ITEMS as EDIT_UV_MENU_ITEMS
 from ..preferences.preferences import select_pro_preferences
+from ..predict.predictor_edit_uv import NativeEditUvPredictor
 from .edit_mesh_menu import MENU_ITEMS as EDIT_MESH_MENU_ITEMS
 from .edit_curve_menu import MENU_ITEMS as EDIT_CURVE_MENU_ITEMS
 from ..predict.predictor_edit_mesh import NativeEditMeshPredictor
@@ -36,6 +38,7 @@ edit_mesh_mode_predictor = NativeEditMeshPredictor()
 edit_curve_mode_predictor = NativeEditCurvePredictor()
 edit_armature_mode_predictor = NativeEditArmaturePredictor()
 edit_lattice_mode_predictor = NativeEditLatticePredictor()
+edit_uv_mode_predictor = NativeEditUvPredictor()
 pose_mode_predictor = NativePosePredictor()
 
 
@@ -99,6 +102,12 @@ class SELECT_PRO_MT_predict(PredictMenuBase):
                     "idname": "SELECT_PRO_MT_blender_edit_lattice", "label": "Lattice Selection...",
                     "items": EDIT_LATTICE_MENU_ITEMS,
                 },
+            ],
+        },
+        "EDIT_UV": {
+            "predictor": edit_uv_mode_predictor,
+            "submenus": [
+                {"idname": "SELECT_PRO_MT_blender_edit_uv", "label": "UV Selection...", "items": EDIT_UV_MENU_ITEMS},
             ],
         },
         "POSE": {

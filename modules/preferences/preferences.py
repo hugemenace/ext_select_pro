@@ -90,6 +90,33 @@ DOUBLE_CLICK_EDIT_LATTICE_ITEMS = [
     ("SELECT_ALONG_AXIS", "Select Along Axis", "Run select along axis operator"),
 ]
 
+DOUBLE_CLICK_EDIT_UV_VERTEX_ITEMS = [
+    ("NOTHING", "Do Nothing", "Do nothing on double-click"),
+    ("SELECT_LINKED", "Select Linked", "Run select linked operator"),
+]
+
+DOUBLE_CLICK_EDIT_UV_EDGE_ITEMS = [
+    ("NOTHING", "Do Nothing", "Do nothing on double-click"),
+    ("SELECT_LINKED", "Select Linked", "Run select linked operator"),
+    ("SELECT_SIMILAR_LENGTH", "Select Similar Length", "Run select similar operator"),
+    ("SELECT_SIMILAR_LENGTH_3D", "Select Similar Length 3D", "Run select similar operator"),
+]
+
+DOUBLE_CLICK_EDIT_UV_FACE_ITEMS = [
+    ("NOTHING", "Do Nothing", "Do nothing on double-click"),
+    ("SELECT_LINKED", "Select Linked", "Run select linked operator"),
+    ("SELECT_SIMILAR_AREA", "Select Similar Area", "Run select similar operator"),
+    ("SELECT_SIMILAR_AREA_3D", "Select Similar Area 3D", "Run select similar operator"),
+    ("SELECT_SIMILAR_MATERIAL", "Select Similar Material", "Run select similar operator"),
+    ("SELECT_SIMILAR_OBJECT", "Select Similar Object", "Run select similar operator"),
+    ("SELECT_SIMILAR_SIDES", "Select Similar Polygon Sides", "Run select similar operator"),
+]
+
+DOUBLE_CLICK_EDIT_UV_ISLAND_ITEMS = [
+    ("NOTHING", "Do Nothing", "Do nothing on double-click"),
+    ("SELECT_SIMILAR_ISLAND_SHAPE", "Select Similar Island Shape", "Run select similar island shape operator"),
+]
+
 DOUBLE_CLICK_POSE_ITEMS = [
     ("NOTHING", "Do Nothing", "Do nothing on double-click"),
     ("SELECT_LINKED", "Select Linked Bones (Chain)", "Run select linked operator"),
@@ -141,6 +168,10 @@ PIE_EDIT_MESH_FACE_SLOT_ITEMS = _build_pie_slot_items("EDIT_MESH", "FACE")
 PIE_EDIT_CURVE_SLOT_ITEMS = _build_pie_slot_items("EDIT_CURVE")
 PIE_EDIT_ARMATURE_SLOT_ITEMS = _build_pie_slot_items("EDIT_ARMATURE")
 PIE_EDIT_LATTICE_SLOT_ITEMS = _build_pie_slot_items("EDIT_LATTICE")
+PIE_EDIT_UV_VERTEX_SLOT_ITEMS = _build_pie_slot_items("EDIT_UV", "VERTEX")
+PIE_EDIT_UV_EDGE_SLOT_ITEMS = _build_pie_slot_items("EDIT_UV", "EDGE")
+PIE_EDIT_UV_FACE_SLOT_ITEMS = _build_pie_slot_items("EDIT_UV", "FACE")
+PIE_EDIT_UV_ISLAND_SLOT_ITEMS = _build_pie_slot_items("EDIT_UV", "ISLAND")
 PIE_POSE_SLOT_ITEMS = _build_pie_slot_items("POSE")
 
 
@@ -327,6 +358,10 @@ class SelectProPreferences(AddonPreferences):
     pie_show_edit_curve: BoolProperty(name="Edit Curve Mode", default=False, options={"SKIP_SAVE"})
     pie_show_edit_armature: BoolProperty(name="Edit Armature Mode", default=False, options={"SKIP_SAVE"})
     pie_show_edit_lattice: BoolProperty(name="Edit Lattice Mode", default=False, options={"SKIP_SAVE"})
+    pie_show_edit_uv_vertex: BoolProperty(name="Edit UV Mode — Vertex", default=False, options={"SKIP_SAVE"})
+    pie_show_edit_uv_edge: BoolProperty(name="Edit UV Mode — Edge", default=False, options={"SKIP_SAVE"})
+    pie_show_edit_uv_face: BoolProperty(name="Edit UV Mode — Face", default=False, options={"SKIP_SAVE"})
+    pie_show_edit_uv_island: BoolProperty(name="Edit UV Mode — Island", default=False, options={"SKIP_SAVE"})
     pie_show_pose: BoolProperty(name="Pose Mode", default=False, options={"SKIP_SAVE"})
 
     pie_object_slot_1: EnumProperty(name="West", items=PIE_OBJECT_SLOT_ITEMS, default="SP_COLLECTION__DEFAULT")
@@ -434,6 +469,52 @@ class SelectProPreferences(AddonPreferences):
         name="Southeast", items=PIE_EDIT_LATTICE_SLOT_ITEMS, default="MANAGE_SELECTIONS",
     )
 
+    pie_edit_uv_vertex_slot_1: EnumProperty(name="West", items=PIE_EDIT_UV_VERTEX_SLOT_ITEMS, default="LINKED__DEFAULT")
+    pie_edit_uv_vertex_slot_2: EnumProperty(name="East", items=PIE_EDIT_UV_VERTEX_SLOT_ITEMS, default="MORE__DEFAULT")
+    pie_edit_uv_vertex_slot_3: EnumProperty(
+        name="South", items=PIE_EDIT_UV_VERTEX_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT",
+    )
+    pie_edit_uv_vertex_slot_4: EnumProperty(name="North", items=PIE_EDIT_UV_VERTEX_SLOT_ITEMS, default="PREDICT_LIST")
+    pie_edit_uv_vertex_slot_5: EnumProperty(name="Northwest", items=PIE_EDIT_UV_VERTEX_SLOT_ITEMS, default="NONE")
+    pie_edit_uv_vertex_slot_6: EnumProperty(name="Northeast", items=PIE_EDIT_UV_VERTEX_SLOT_ITEMS, default="NONE")
+    pie_edit_uv_vertex_slot_7: EnumProperty(name="Southwest", items=PIE_EDIT_UV_VERTEX_SLOT_ITEMS, default="MAIN_MENU")
+    pie_edit_uv_vertex_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_UV_VERTEX_SLOT_ITEMS, default="NONE")
+
+    pie_edit_uv_edge_slot_1: EnumProperty(name="West", items=PIE_EDIT_UV_EDGE_SLOT_ITEMS, default="LINKED__DEFAULT")
+    pie_edit_uv_edge_slot_2: EnumProperty(name="East", items=PIE_EDIT_UV_EDGE_SLOT_ITEMS, default="MORE__DEFAULT")
+    pie_edit_uv_edge_slot_3: EnumProperty(
+        name="South", items=PIE_EDIT_UV_EDGE_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT",
+    )
+    pie_edit_uv_edge_slot_4: EnumProperty(name="North", items=PIE_EDIT_UV_EDGE_SLOT_ITEMS, default="PREDICT_LIST")
+    pie_edit_uv_edge_slot_5: EnumProperty(name="Northwest", items=PIE_EDIT_UV_EDGE_SLOT_ITEMS, default="NONE")
+    pie_edit_uv_edge_slot_6: EnumProperty(name="Northeast", items=PIE_EDIT_UV_EDGE_SLOT_ITEMS, default="NONE")
+    pie_edit_uv_edge_slot_7: EnumProperty(name="Southwest", items=PIE_EDIT_UV_EDGE_SLOT_ITEMS, default="MAIN_MENU")
+    pie_edit_uv_edge_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_UV_EDGE_SLOT_ITEMS, default="NONE")
+
+    pie_edit_uv_face_slot_1: EnumProperty(name="West", items=PIE_EDIT_UV_FACE_SLOT_ITEMS, default="LINKED__DEFAULT")
+    pie_edit_uv_face_slot_2: EnumProperty(name="East", items=PIE_EDIT_UV_FACE_SLOT_ITEMS, default="SIMILAR__AREA")
+    pie_edit_uv_face_slot_3: EnumProperty(
+        name="South", items=PIE_EDIT_UV_FACE_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT",
+    )
+    pie_edit_uv_face_slot_4: EnumProperty(name="North", items=PIE_EDIT_UV_FACE_SLOT_ITEMS, default="PREDICT_LIST")
+    pie_edit_uv_face_slot_5: EnumProperty(name="Northwest", items=PIE_EDIT_UV_FACE_SLOT_ITEMS, default="NONE")
+    pie_edit_uv_face_slot_6: EnumProperty(name="Northeast", items=PIE_EDIT_UV_FACE_SLOT_ITEMS, default="NONE")
+    pie_edit_uv_face_slot_7: EnumProperty(name="Southwest", items=PIE_EDIT_UV_FACE_SLOT_ITEMS, default="MAIN_MENU")
+    pie_edit_uv_face_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_UV_FACE_SLOT_ITEMS, default="NONE")
+
+    pie_edit_uv_island_slot_1: EnumProperty(
+        name="West", items=PIE_EDIT_UV_ISLAND_SLOT_ITEMS, default="SIMILAR__ISLAND_FACES",
+    )
+    pie_edit_uv_island_slot_2: EnumProperty(name="East", items=PIE_EDIT_UV_ISLAND_SLOT_ITEMS, default="SIMILAR__AREA")
+    pie_edit_uv_island_slot_3: EnumProperty(
+        name="South", items=PIE_EDIT_UV_ISLAND_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT",
+    )
+    pie_edit_uv_island_slot_4: EnumProperty(name="North", items=PIE_EDIT_UV_ISLAND_SLOT_ITEMS, default="PREDICT_LIST")
+    pie_edit_uv_island_slot_5: EnumProperty(name="Northwest", items=PIE_EDIT_UV_ISLAND_SLOT_ITEMS, default="NONE")
+    pie_edit_uv_island_slot_6: EnumProperty(name="Northeast", items=PIE_EDIT_UV_ISLAND_SLOT_ITEMS, default="NONE")
+    pie_edit_uv_island_slot_7: EnumProperty(name="Southwest", items=PIE_EDIT_UV_ISLAND_SLOT_ITEMS, default="MAIN_MENU")
+    pie_edit_uv_island_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_UV_ISLAND_SLOT_ITEMS, default="NONE")
+
     pie_pose_slot_1: EnumProperty(name="West", items=PIE_POSE_SLOT_ITEMS, default="CONSTRAINT_TARGET__DEFAULT")
     pie_pose_slot_2: EnumProperty(name="East", items=PIE_POSE_SLOT_ITEMS, default="SP_SELECT_PARENT_CHILD__DEFAULT")
     pie_pose_slot_3: EnumProperty(name="South", items=PIE_POSE_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT")
@@ -471,6 +552,12 @@ class SelectProPreferences(AddonPreferences):
 
     enable_double_click_edit_lattice_operator: BoolProperty(
         name="Enable Double-Click in Edit Lattice Mode",
+        default=True,
+        update=_keymaps_update,
+    )
+
+    enable_double_click_edit_uv_operator: BoolProperty(
+        name="Enable Double-Click in Edit UV Mode",
         default=True,
         update=_keymaps_update,
     )
@@ -534,6 +621,34 @@ class SelectProPreferences(AddonPreferences):
         description="Operator to execute when double-clicking a point in edit lattice mode",
         items=DOUBLE_CLICK_EDIT_LATTICE_ITEMS,
         default="NOTHING",
+    )
+
+    double_click_edit_uv_vertex_operator: EnumProperty(
+        name="UV Vertex",
+        description="Operator to execute when double-clicking a UV vertex in edit UV mode",
+        items=DOUBLE_CLICK_EDIT_UV_VERTEX_ITEMS,
+        default="SELECT_LINKED",
+    )
+
+    double_click_edit_uv_edge_operator: EnumProperty(
+        name="UV Edge",
+        description="Operator to execute when double-clicking a UV edge in edit UV mode",
+        items=DOUBLE_CLICK_EDIT_UV_EDGE_ITEMS,
+        default="SELECT_LINKED",
+    )
+
+    double_click_edit_uv_face_operator: EnumProperty(
+        name="UV Face",
+        description="Operator to execute when double-clicking a UV face in edit UV mode",
+        items=DOUBLE_CLICK_EDIT_UV_FACE_ITEMS,
+        default="SELECT_LINKED",
+    )
+
+    double_click_edit_uv_island_operator: EnumProperty(
+        name="UV Island",
+        description="Operator to execute when double-clicking a UV island in edit UV mode",
+        items=DOUBLE_CLICK_EDIT_UV_ISLAND_ITEMS,
+        default="SELECT_SIMILAR_ISLAND_SHAPE",
     )
 
     double_click_pose_operator: EnumProperty(

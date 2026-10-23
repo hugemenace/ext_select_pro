@@ -21,6 +21,7 @@ MODES = (
     Mode("Curve", "Edit Curve Mode", "CURVE_DATA"),
     Mode("Armature", "Edit Armature Mode", "ARMATURE_DATA"),
     Mode("Lattice", "Edit Lattice Mode", "LATTICE_DATA"),
+    Mode("UV Editor", "Edit UV Mode", "UV"),
     Mode("Pose", "Pose Mode", "POSE_HLT"),
 )
 
@@ -31,6 +32,7 @@ DOUBLE_CLICK_OPERATORS = (
     ("Curve", "curve.select_pro_double_click", "enable_double_click_edit_curve_operator"),
     ("Armature", "armature.select_pro_double_click", "enable_double_click_edit_armature_operator"),
     ("Lattice", "lattice.select_pro_double_click", "enable_double_click_edit_lattice_operator"),
+    ("UV Editor", "uv.select_pro_double_click", "enable_double_click_edit_uv_operator"),
     ("Pose", "pose.select_pro_double_click", "enable_double_click_pose_operator"),
 )
 

@@ -915,6 +915,26 @@
       "bl_label": "Select Similar",
       "properties": {}
     },
+    "SELECT_PRO_MT_blender_edit_uv": {
+      "bl_idname": "SELECT_PRO_MT_blender_edit_uv",
+      "bl_label": "Edit UV Select Menu",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_blender_edit_uv_select_all_by_trait": {
+      "bl_idname": "SELECT_PRO_MT_blender_edit_uv_select_all_by_trait",
+      "bl_label": "Select All by Trait",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_blender_edit_uv_select_linked": {
+      "bl_idname": "SELECT_PRO_MT_blender_edit_uv_select_linked",
+      "bl_label": "Select Linked",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_blender_edit_uv_select_similar": {
+      "bl_idname": "SELECT_PRO_MT_blender_edit_uv_select_similar",
+      "bl_label": "Select Similar",
+      "properties": {}
+    },
     "SELECT_PRO_MT_blender_obj": {
       "bl_idname": "SELECT_PRO_MT_blender_obj",
       "bl_label": "Object Select Menu",
@@ -994,6 +1014,62 @@
       "bl_idname": "SELECT_PRO_MT_predict",
       "bl_label": "Select Pro \u2014 v2.0.0",
       "properties": {}
+    },
+    "UV_OT_select_pro_double_click": {
+      "bl_description": "Internal dispatch operator for edit UV mode double click",
+      "bl_idname": "uv.select_pro_double_click",
+      "bl_label": "Edit UV Mode Double Click Dispatch (Internal)",
+      "bl_options": [
+        "INTERNAL",
+        "MACRO"
+      ],
+      "properties": {}
+    },
+    "UV_OT_select_pro_select_similar_island_shape": {
+      "bl_description": "Select UV islands with the same shape as the active island\nSHIFT \u2014 Use all selected islands instead of just the active island",
+      "bl_idname": "uv.select_pro_select_similar_island_shape",
+      "bl_label": "Select Similar Island Shape",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "include_mirrored": {
+          "default": false,
+          "name": "Include Mirrored Islands",
+          "type": "BOOLEAN"
+        },
+        "invoked_via_double_click": {
+          "default": false,
+          "name": "Invoked via Double Click",
+          "type": "BOOLEAN"
+        },
+        "only_active_island": {
+          "default": true,
+          "name": "Only Active Island",
+          "type": "BOOLEAN"
+        },
+        "outline_only": {
+          "default": false,
+          "name": "Outline Only",
+          "type": "BOOLEAN"
+        },
+        "tolerance": {
+          "default": 0.001,
+          "name": "Tolerance",
+          "range": [
+            0.001,
+            1.0
+          ],
+          "subtype": "NONE",
+          "type": "FLOAT"
+        },
+        "use_scale": {
+          "default": false,
+          "name": "Use Scale",
+          "type": "BOOLEAN"
+        }
+      }
     },
     "VIEW3D_OT_select_pro_clear_saved_selections": {
       "bl_description": "Clear all saved selections for the current mode",
@@ -1627,6 +1703,78 @@
       "PRESS",
       0,
       false
+    ],
+    [
+      "UV Editor",
+      "uv.select_pro_double_click",
+      "",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "UV Editor",
+      "uv.select_pro_double_click",
+      "",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK",
+      1,
+      true
+    ],
+    [
+      "UV Editor",
+      "uv.select_pro_double_click",
+      "",
+      "RIGHTMOUSE",
+      "DOUBLE_CLICK",
+      0,
+      false
+    ],
+    [
+      "UV Editor",
+      "uv.select_pro_double_click",
+      "",
+      "RIGHTMOUSE",
+      "DOUBLE_CLICK",
+      1,
+      false
+    ],
+    [
+      "UV Editor",
+      "wm.call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "UV Editor",
+      "wm.call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "PRESS",
+      0,
+      true
+    ],
+    [
+      "UV Editor",
+      "wm.call_menu_pie",
+      "SELECT_PRO_MT_pie",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      false
+    ],
+    [
+      "UV Editor",
+      "wm.call_menu_pie",
+      "SELECT_PRO_MT_pie",
+      "A",
+      "PRESS",
+      0,
+      false
     ]
   ],
   "preferences": {
@@ -1731,6 +1879,49 @@
       "name": "Vertex",
       "type": "ENUM"
     },
+    "double_click_edit_uv_edge_operator": {
+      "default": "SELECT_LINKED",
+      "items": [
+        "NOTHING",
+        "SELECT_LINKED",
+        "SELECT_SIMILAR_LENGTH",
+        "SELECT_SIMILAR_LENGTH_3D"
+      ],
+      "name": "UV Edge",
+      "type": "ENUM"
+    },
+    "double_click_edit_uv_face_operator": {
+      "default": "SELECT_LINKED",
+      "items": [
+        "NOTHING",
+        "SELECT_LINKED",
+        "SELECT_SIMILAR_AREA",
+        "SELECT_SIMILAR_AREA_3D",
+        "SELECT_SIMILAR_MATERIAL",
+        "SELECT_SIMILAR_OBJECT",
+        "SELECT_SIMILAR_SIDES"
+      ],
+      "name": "UV Face",
+      "type": "ENUM"
+    },
+    "double_click_edit_uv_island_operator": {
+      "default": "SELECT_SIMILAR_ISLAND_SHAPE",
+      "items": [
+        "NOTHING",
+        "SELECT_SIMILAR_ISLAND_SHAPE"
+      ],
+      "name": "UV Island",
+      "type": "ENUM"
+    },
+    "double_click_edit_uv_vertex_operator": {
+      "default": "SELECT_LINKED",
+      "items": [
+        "NOTHING",
+        "SELECT_LINKED"
+      ],
+      "name": "UV Vertex",
+      "type": "ENUM"
+    },
     "double_click_object_operator": {
       "default": "SELECT_SIMILAR_DIMENSION",
       "items": [
@@ -1785,6 +1976,11 @@
     "enable_double_click_edit_mesh_operator": {
       "default": true,
       "name": "Enable Double-Click in Edit Mesh Mode",
+      "type": "BOOLEAN"
+    },
+    "enable_double_click_edit_uv_operator": {
+      "default": true,
+      "name": "Enable Double-Click in Edit UV Mode",
       "type": "BOOLEAN"
     },
     "enable_double_click_object_operator": {
@@ -4487,6 +4683,846 @@
       "name": "Southeast",
       "type": "ENUM"
     },
+    "pie_edit_uv_edge_slot_1": {
+      "default": "LINKED__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__LENGTH",
+        "SIMILAR__LENGTH_3D",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "West",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_edge_slot_2": {
+      "default": "MORE__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__LENGTH",
+        "SIMILAR__LENGTH_3D",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "East",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_edge_slot_3": {
+      "default": "SP_SMART_SELECT_TOGGLE__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__LENGTH",
+        "SIMILAR__LENGTH_3D",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "South",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_edge_slot_4": {
+      "default": "PREDICT_LIST",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__LENGTH",
+        "SIMILAR__LENGTH_3D",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "North",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_edge_slot_5": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__LENGTH",
+        "SIMILAR__LENGTH_3D",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "Northwest",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_edge_slot_6": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__LENGTH",
+        "SIMILAR__LENGTH_3D",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "Northeast",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_edge_slot_7": {
+      "default": "MAIN_MENU",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__LENGTH",
+        "SIMILAR__LENGTH_3D",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "Southwest",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_edge_slot_8": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__LENGTH",
+        "SIMILAR__LENGTH_3D",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "Southeast",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_face_slot_1": {
+      "default": "LINKED__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "SIMILAR__MATERIAL",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__OBJECT",
+        "SIMILAR__SIDES",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT",
+        "SIMILAR__WINDING"
+      ],
+      "name": "West",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_face_slot_2": {
+      "default": "SIMILAR__AREA",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "SIMILAR__MATERIAL",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__OBJECT",
+        "SIMILAR__SIDES",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT",
+        "SIMILAR__WINDING"
+      ],
+      "name": "East",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_face_slot_3": {
+      "default": "SP_SMART_SELECT_TOGGLE__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "SIMILAR__MATERIAL",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__OBJECT",
+        "SIMILAR__SIDES",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT",
+        "SIMILAR__WINDING"
+      ],
+      "name": "South",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_face_slot_4": {
+      "default": "PREDICT_LIST",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "SIMILAR__MATERIAL",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__OBJECT",
+        "SIMILAR__SIDES",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT",
+        "SIMILAR__WINDING"
+      ],
+      "name": "North",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_face_slot_5": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "SIMILAR__MATERIAL",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__OBJECT",
+        "SIMILAR__SIDES",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT",
+        "SIMILAR__WINDING"
+      ],
+      "name": "Northwest",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_face_slot_6": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "SIMILAR__MATERIAL",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__OBJECT",
+        "SIMILAR__SIDES",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT",
+        "SIMILAR__WINDING"
+      ],
+      "name": "Northeast",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_face_slot_7": {
+      "default": "MAIN_MENU",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "SIMILAR__MATERIAL",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__OBJECT",
+        "SIMILAR__SIDES",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT",
+        "SIMILAR__WINDING"
+      ],
+      "name": "Southwest",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_face_slot_8": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "SIMILAR__MATERIAL",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__OBJECT",
+        "SIMILAR__SIDES",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT",
+        "SIMILAR__WINDING"
+      ],
+      "name": "Southeast",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_island_slot_1": {
+      "default": "SIMILAR__ISLAND_FACES",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SIMILAR__ISLAND_FACES",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "West",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_island_slot_2": {
+      "default": "SIMILAR__AREA",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SIMILAR__ISLAND_FACES",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "East",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_island_slot_3": {
+      "default": "SP_SMART_SELECT_TOGGLE__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SIMILAR__ISLAND_FACES",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "South",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_island_slot_4": {
+      "default": "PREDICT_LIST",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SIMILAR__ISLAND_FACES",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "North",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_island_slot_5": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SIMILAR__ISLAND_FACES",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "Northwest",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_island_slot_6": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SIMILAR__ISLAND_FACES",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "Northeast",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_island_slot_7": {
+      "default": "MAIN_MENU",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SIMILAR__ISLAND_FACES",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "Southwest",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_island_slot_8": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SIMILAR__AREA",
+        "SIMILAR__AREA_3D",
+        "SIMILAR__ISLAND_FACES",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "Southeast",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_vertex_slot_1": {
+      "default": "LINKED__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "West",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_vertex_slot_2": {
+      "default": "MORE__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "East",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_vertex_slot_3": {
+      "default": "SP_SMART_SELECT_TOGGLE__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "South",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_vertex_slot_4": {
+      "default": "PREDICT_LIST",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "North",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_vertex_slot_5": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "Northwest",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_vertex_slot_6": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "Northeast",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_vertex_slot_7": {
+      "default": "MAIN_MENU",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "Southwest",
+      "type": "ENUM"
+    },
+    "pie_edit_uv_vertex_slot_8": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "MANAGE_SELECTIONS",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "TRAIT__OVERLAP",
+        "TRAIT__PINNED",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "LINKED__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "LINKED__SHORTEST_PATH",
+        "SP_SIMILAR_ISLAND_SHAPE__DEFAULT",
+        "SIMILAR__PIN",
+        "SPLIT__DEFAULT"
+      ],
+      "name": "Southeast",
+      "type": "ENUM"
+    },
     "pie_object_slot_1": {
       "default": "SP_COLLECTION__DEFAULT",
       "items": [
@@ -5631,6 +6667,26 @@
       "name": "Edit Mesh Mode \u2014 Vertex",
       "type": "BOOLEAN"
     },
+    "pie_show_edit_uv_edge": {
+      "default": false,
+      "name": "Edit UV Mode \u2014 Edge",
+      "type": "BOOLEAN"
+    },
+    "pie_show_edit_uv_face": {
+      "default": false,
+      "name": "Edit UV Mode \u2014 Face",
+      "type": "BOOLEAN"
+    },
+    "pie_show_edit_uv_island": {
+      "default": false,
+      "name": "Edit UV Mode \u2014 Island",
+      "type": "BOOLEAN"
+    },
+    "pie_show_edit_uv_vertex": {
+      "default": false,
+      "name": "Edit UV Mode \u2014 Vertex",
+      "type": "BOOLEAN"
+    },
     "pie_show_object": {
       "default": false,
       "name": "Object Mode",
@@ -6165,6 +7221,36 @@
             ],
             "subtype": "NONE",
             "type": "FLOAT"
+          },
+          "select_similar_island_shape_include_mirrored": {
+            "default": false,
+            "name": "select_similar_island_shape_include_mirrored",
+            "type": "BOOLEAN"
+          },
+          "select_similar_island_shape_initialized": {
+            "default": false,
+            "name": "select_similar_island_shape_initialized",
+            "type": "BOOLEAN"
+          },
+          "select_similar_island_shape_outline_only": {
+            "default": false,
+            "name": "select_similar_island_shape_outline_only",
+            "type": "BOOLEAN"
+          },
+          "select_similar_island_shape_tolerance": {
+            "default": 0.0,
+            "name": "select_similar_island_shape_tolerance",
+            "range": [
+              -3.4028234663852886e+38,
+              3.4028234663852886e+38
+            ],
+            "subtype": "NONE",
+            "type": "FLOAT"
+          },
+          "select_similar_island_shape_use_scale": {
+            "default": false,
+            "name": "select_similar_island_shape_use_scale",
+            "type": "BOOLEAN"
           },
           "select_similar_name_ignore_common_affixes": {
             "default": false,

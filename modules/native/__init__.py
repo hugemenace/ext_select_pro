@@ -215,6 +215,23 @@ if TYPE_CHECKING:
             self, seed_indices: Sequence[int], tolerance: float, check_connected: int, use_orientation: bool
         ) -> tuple[list[int], bool] | None: ...
 
+    class UvIslandShape:
+        def __init__(
+            self,
+            loop_verts: Sequence[int],
+            loop_uvs: Sequence[Sequence[float]],
+            face_loop_offsets: Sequence[int],
+        ) -> None: ...
+
+        def compute(
+            self,
+            seed_faces: Sequence[int],
+            tolerance: float,
+            use_scale: bool,
+            outline_only: bool,
+            include_mirrored: bool,
+        ) -> list[int]: ...
+
     def strip_common_affixes(name: str) -> str: ...
 
     def levenshtein_distance(first: str, second: str) -> int: ...
@@ -347,6 +364,28 @@ if TYPE_CHECKING:
     class EditLatticeAnalyser:
         def set_points(self, select: Any) -> None: ...
         def set_dimensions(self, u: int, v: int, w: int) -> None: ...
+        def analyse(self) -> list[str]: ...
+
+    class EditUvAnalyser:
+        MODE_VERTEX: int
+        MODE_EDGE: int
+        MODE_FACE: int
+        MODE_ISLAND: int
+        MODE_SYNC: int
+
+        def set_loops(
+            self,
+            vert_indices: Any,
+            edge_indices: Any,
+            uvs: Any,
+            positions: Any,
+            vert_select: Any,
+            edge_select: Any,
+            pins: Any,
+        ) -> None: ...
+
+        def set_faces(self, select: Any, loop_offsets: Any) -> None: ...
+        def set_mode(self, flags: int) -> None: ...
         def analyse(self) -> list[str]: ...
 
 ORDER = -90

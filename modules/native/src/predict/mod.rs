@@ -14,3 +14,4 @@ pub mod lattice_analysis;
 pub mod mesh_analysis;
 pub mod obj_analysis;
 pub mod tokens;
+pub mod uv_analysis;

@@ -17,7 +17,7 @@ from tooling.lib.blender_session import Session, run
 
 PREFERENCES_FILE = "select_pro_preferences.json"
 
-KEYMAPS = ["Object Mode", "Mesh", "Curve", "Armature", "Lattice", "Pose"]
+KEYMAPS = ["Object Mode", "Mesh", "Curve", "Armature", "Lattice", "UV Editor", "Pose"]
 
 # Only the add-on's own items are listed: the ones that call its menus or its double-click operators.
 ACTIVE_BINDINGS = """
@@ -62,6 +62,8 @@ def test_a_slot_saved_with_an_item_its_select_mode_does_not_offer_keeps_its_defa
     saved = {
         "pie_edit_mesh_vertex_slot_2": "SIMILAR__FACE_AREA",
         "pie_edit_mesh_face_slot_4": "SIMILAR__FACE_AREA",
+        "pie_edit_uv_face_slot_1": "SIMILAR__ISLAND_FACES",
+        "pie_edit_uv_island_slot_4": "SIMILAR__ISLAND_FACES",
     }
     script = f"""
 scenes.record("slots", {{name: getattr(scenes.preferences(), name) for name in {list(saved)}}})
@@ -71,6 +73,8 @@ scenes.record("slots", {{name: getattr(scenes.preferences(), name) for name in {
     assert outcome.results["slots"] == {
         "pie_edit_mesh_vertex_slot_2": "SP_VERTEX_PROXIMITY__ALL",
         "pie_edit_mesh_face_slot_4": "SIMILAR__FACE_AREA",
+        "pie_edit_uv_face_slot_1": "LINKED__DEFAULT",
+        "pie_edit_uv_island_slot_4": "SIMILAR__ISLAND_FACES",
     }
 
 
@@ -95,7 +99,7 @@ scenes.record("switched", active_bindings())
 
 def bindings(menu_operator: str, menu: str, button: str, double_click_keymaps: list[str]) -> list[list[str | bool]]:
     dispatches = {"Object Mode": "object", "Mesh": "mesh", "Curve": "curve", "Armature": "armature"}
-    dispatches |= {"Lattice": "lattice", "Pose": "pose"}
+    dispatches |= {"Lattice": "lattice", "UV Editor": "uv", "Pose": "pose"}
     menus = [
         [keymap, menu_operator, menu, "A", value, False] for keymap in KEYMAPS for value in ("PRESS", "DOUBLE_CLICK")
     ]

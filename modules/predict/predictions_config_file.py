@@ -45,6 +45,7 @@ RENAMED_OPERATORS = {
     "object.sp_select_modifier_object": "object.select_pro_select_modifier_object",
     "object.sp_select_similar_name": "object.select_pro_select_similar_name",
     "object.sp_select_similar_size": "object.select_pro_select_similar_size",
+    "uv.sp_select_similar_island_shape": "uv.select_pro_select_similar_island_shape",
     "view3d.sp_smart_select_toggle": "view3d.select_pro_toggle_selection",
 }
 
@@ -79,6 +80,7 @@ RENAMED_TOKENS = {
     "OBJECTS::TARGET_HAS_CON_STRETCH_TO_TARGET": "OBJECTS::TARGET_HAS_CONSTRAINT_STRETCH_TO_TARGET",
     "OBJECTS::TARGET_HAS_CON_TRACK_TO_TARGET": "OBJECTS::TARGET_HAS_CONSTRAINT_TRACK_TO_TARGET",
     "OBJECTS::TARGET_HAS_CON_TRANSFORM_TARGET": "OBJECTS::TARGET_HAS_CONSTRAINT_TRANSFORM_TARGET",
+    "UV::HAS_MULTI_ISLANDS": "UV::HAS_MULTIPLE_ISLANDS",
     "VERTICES::TARGET_IN_VGROUP": "VERTICES::TARGET_IN_VERTEX_GROUP",
 }
 

@@ -41,6 +41,10 @@ def _on_depsgraph_update(scene: Scene, depsgraph: Depsgraph) -> None:
     for update in depsgraph.updates:
         if isinstance(update.id, relevant_types):
             prediction_cache.mark_stale(mode)
+            # The UV Editor is also in edit mesh mode, and the handler's context cannot
+            # tell which editor is in use, so the UV predictions are marked stale too.
+            if mode == "EDIT_MESH":
+                prediction_cache.mark_stale("EDIT_UV")
 
             return
 

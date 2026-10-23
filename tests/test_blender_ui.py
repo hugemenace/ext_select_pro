@@ -30,11 +30,15 @@ draw("object mode, nothing selected")
 scenes.make_active(boxes)
 draw("object mode")
 
-grid = scene.grid("Grid", 2, 1)
+grid = scene.uv_quads("Grid", [(0, 0, 0.2, 0.2), (0.5, 0, 0.7, 0.2)])
 scenes.edit([grid])
 for domain in scene.DOMAINS:
     scene.select(grid, domain, [(0, 1)] if domain == "EDGE" else [0])
     draw(f"edit mesh, {domain.lower()} mode")
+scenes.CONTEXT.tool_settings.use_uv_select_sync = False
+scene.select_uvs(grid, [0])
+with scenes.uv_editor():
+    draw("uv editor", "IMAGE_EDITOR")
 scenes.leave_edit()
 
 curve = scene.curve("Path", 3)
@@ -83,6 +87,7 @@ SELECT_MODES_SCRIPT = """
 pie_menu = scenes.addon("modules.ui.pie_menu")
 preferences = scenes.preferences()
 tool_settings = scenes.CONTEXT.tool_settings
+island_toggle = hasattr(tool_settings, "use_uv_select_island")
 
 
 class Layout:
@@ -106,14 +111,22 @@ def set_mesh_mode(select_mode):
     tool_settings.mesh_select_mode = [select_mode == name for name in select_pro_scenes.DOMAINS]
 
 
+def set_uv_mode(select_mode):
+    if island_toggle:
+        tool_settings.use_uv_select_island = select_mode == "ISLAND"
+    tool_settings.uv_select_mode = "VERTEX" if island_toggle and select_mode == "ISLAND" else select_mode
+
+
 def items(name):
     return [item.identifier for item in preferences.bl_rna.properties[name].enum_items if "__" in item.identifier]
 
 
 scenes.edit([select_pro_scenes.grid("Grid", 2, 1)])
+tool_settings.use_uv_select_sync = False
 results = {}
 editors = (
     ("EDIT_MESH", "edit_mesh", select_pro_scenes.DOMAINS, set_mesh_mode),
+    ("EDIT_UV", "edit_uv", ("VERTEX", "EDGE", "FACE", "ISLAND"), set_uv_mode),
 )
 for mode, prefix, select_modes, set_mode in editors:
     names = [f"pie_{prefix}_{select_mode.lower()}_slot_1" for select_mode in select_modes]
@@ -142,7 +155,7 @@ def test_each_select_mode_offers_and_draws_only_the_items_it_accepts(blender: Se
     results = outcome.results["select modes"]
 
     assert outcome.errors == []
-    assert len(results) == 3
+    assert len(results) == 7
     assert {name: result["failed"] for name, result in results.items() if result["failed"]} == {}
     assert all(result["not offered"] for result in results.values())
     assert {name: result["disabled"] for name, result in results.items()} == {

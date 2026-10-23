@@ -22,6 +22,7 @@ mod quad_loop;
 mod similar_element;
 #[cfg(test)]
 mod test_meshes;
+mod uv_island_shape;
 mod vector;
 mod vertex_proximity;
 mod vertex_similar_element;
@@ -43,6 +44,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<vertex_proximity::VertexProximity>()?;
     module.add_class::<face_direction::FaceDirection>()?;
     module.add_class::<vertex_similar_element::VertexSimilarElement>()?;
+    module.add_class::<uv_island_shape::UvIslandShape>()?;
     module.add_class::<predict::obj_analysis::ObjectAnalyser>()?;
     module.add_function(wrap_pyfunction!(predict::obj_analysis::strip_common_affixes, module)?)?;
     module.add_function(wrap_pyfunction!(predict::obj_analysis::levenshtein_distance, module)?)?;
@@ -51,5 +53,6 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<predict::bone_analysis::EditArmatureAnalyser>()?;
     module.add_class::<predict::bone_analysis::PoseArmatureAnalyser>()?;
     module.add_class::<predict::lattice_analysis::EditLatticeAnalyser>()?;
+    module.add_class::<predict::uv_analysis::EditUvAnalyser>()?;
     Ok(())
 }

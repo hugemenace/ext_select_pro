@@ -23,6 +23,7 @@ import bpy
 import contextlib
 scenes.clear_scene()
 scene = select_pro_scenes
+tool_settings = scenes.CONTEXT.tool_settings
 states = {}
 disagreements = []
 
@@ -54,7 +55,7 @@ capture("object mode, one object with a child")
 scenes.make_active([child])
 capture("object mode, a child")
 
-grid = scene.grid("Grid", 2, 1)
+grid = scene.uv_quads("Grid", [(0, 0, 0.2, 0.2), (0.5, 0, 0.7, 0.2)])
 scenes.edit([grid])
 for domain in scene.DOMAINS:
     scene.select(grid, domain, [(0, 1)] if domain == "EDGE" else [0])
@@ -64,6 +65,9 @@ with scenes.view_3d():
 capture("edit mesh, a saved selection")
 with patched("NATIVE_AVAILABLE", False):
     capture("edit mesh, no native module")
+tool_settings.use_uv_select_sync = False
+scene.select_uvs(grid, [0])
+capture("uv editor", scenes.uv_editor)
 scenes.leave_edit()
 
 curve = scene.curve("Path", 3)

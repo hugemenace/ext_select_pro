@@ -26,29 +26,30 @@ def test_every_mode_starts_stale_and_empty(cache: ModuleType) -> None:
         assert cache.get_tokens(mode) is None
 
 
-def test_updated_tokens_are_fresh_for_the_same_object(cache: ModuleType) -> None:
+def test_updated_tokens_are_fresh_for_the_same_object_and_marker(cache: ModuleType) -> None:
     obj = object()
-    cache.update("EDIT_MESH", ["MESH::IS_VERTEX_MODE"], obj)
+    cache.update("EDIT_MESH", ["MESH::IS_VERTEX_MODE"], obj, marker=3)
 
-    assert not cache.is_stale("EDIT_MESH", obj)
+    assert not cache.is_stale("EDIT_MESH", obj, marker=3)
     assert cache.get_tokens("EDIT_MESH") == ["MESH::IS_VERTEX_MODE"]
     assert cache.is_stale("OBJECT")
 
 
 # The identity of the object is compared, not its name or its value.
-def test_tokens_are_stale_for_another_object(cache: ModuleType) -> None:
+def test_tokens_are_stale_for_another_object_or_marker(cache: ModuleType) -> None:
     obj = object()
-    cache.update("EDIT_MESH", ["MESH::IS_VERTEX_MODE"], obj)
+    cache.update("EDIT_MESH", ["MESH::IS_VERTEX_MODE"], obj, marker=3)
 
-    assert cache.is_stale("EDIT_MESH", object())
-    assert not cache.is_stale("EDIT_MESH", None)
+    assert cache.is_stale("EDIT_MESH", object(), marker=3)
+    assert cache.is_stale("EDIT_MESH", obj, marker=4)
+    assert not cache.is_stale("EDIT_MESH", None, marker=3)
 
 
 def test_marking_a_mode_stale_keeps_its_tokens_until_the_next_update(cache: ModuleType) -> None:
-    cache.update("POSE", ["BONES::HAS_MIRROR"])
+    cache.update("POSE", ["BONES::HAS_MIRROR"], marker=1)
     cache.mark_stale("POSE")
 
-    assert cache.is_stale("POSE")
+    assert cache.is_stale("POSE", marker=1)
     assert cache.get_tokens("POSE") == ["BONES::HAS_MIRROR"]
 
 

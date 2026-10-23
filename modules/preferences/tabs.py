@@ -25,6 +25,10 @@ PIE_MODE_SECTIONS = (
     ("Edit Curve Mode", "edit_curve", "pie_show_edit_curve"),
     ("Edit Armature Mode", "edit_armature", "pie_show_edit_armature"),
     ("Edit Lattice Mode", "edit_lattice", "pie_show_edit_lattice"),
+    ("Edit UV Mode — Vertex", "edit_uv_vertex", "pie_show_edit_uv_vertex"),
+    ("Edit UV Mode — Edge", "edit_uv_edge", "pie_show_edit_uv_edge"),
+    ("Edit UV Mode — Face", "edit_uv_face", "pie_show_edit_uv_face"),
+    ("Edit UV Mode — Island", "edit_uv_island", "pie_show_edit_uv_island"),
     ("Pose Mode", "pose", "pie_show_pose"),
 )
 
@@ -171,6 +175,12 @@ def _draw_double_click_settings(layout: UILayout, preferences: AddonPreferences)
     right.separator()
     right.prop(preferences, "enable_double_click_pose_operator")
     right.prop(preferences, "double_click_pose_operator")
+    right.separator()
+    right.prop(preferences, "enable_double_click_edit_uv_operator")
+    right.prop(preferences, "double_click_edit_uv_vertex_operator")
+    right.prop(preferences, "double_click_edit_uv_edge_operator")
+    right.prop(preferences, "double_click_edit_uv_face_operator")
+    right.prop(preferences, "double_click_edit_uv_island_operator")
 
     col.separator()
     col.prop(preferences, "remember_double_click_operator_settings")

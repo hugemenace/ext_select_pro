@@ -21,6 +21,7 @@ SCRIPT = """
 import bpy
 scenes.clear_scene()
 scene = select_pro_scenes
+tool_settings = scenes.CONTEXT.tool_settings
 preferences = scenes.preferences()
 choices = {}
 
@@ -57,12 +58,22 @@ boxes = [scene.cube(f"Box{index}") for index in range(2)]
 scenes.make_active(boxes)
 dispatch("object", "object", "object.select_pro_double_click", "double_click_object_operator")
 
-grid = scene.grid("Grid", 2, 1)
+grid = scene.uv_quads("Grid", [(0, 0, 0.2, 0.2), (0.5, 0, 0.7, 0.2)])
 scenes.edit([grid])
 for domain in scene.DOMAINS:
     scene.select(grid, domain, [(0, 1)] if domain == "EDGE" else [0])
     preference = f"double_click_edit_mesh_{domain.lower()}_operator"
     dispatch(f"mesh {domain}", "edit_mesh", "mesh.select_pro_double_click", preference)
+tool_settings.use_uv_select_sync = False
+scene.select_uvs(grid, [0])
+for mode in ("VERTEX", "EDGE", "FACE", "ISLAND"):
+    if bpy.app.version >= (5, 0, 0):
+        tool_settings.use_uv_select_island = mode == "ISLAND"
+        tool_settings.uv_select_mode = "FACE" if mode == "ISLAND" else mode
+    else:
+        tool_settings.uv_select_mode = mode
+    dispatch(f"uv {mode}", "edit_uv", "uv.select_pro_double_click", f"double_click_edit_uv_{mode.lower()}_operator",
+        scenes.uv_editor)
 scenes.leave_edit()
 
 curve = scene.curve("Path", 3)
@@ -99,6 +110,7 @@ def test_every_double_click_choice_calls_an_operator_that_accepts_its_properties
     outcome = run(blender, SCRIPT, tmp_path)
     choices = outcome.results["choices"]
     modes = ["object", "mesh VERTEX", "mesh EDGE", "mesh FACE", "curve", "lattice", "armature", "pose"]
+    modes += ["uv VERTEX", "uv EDGE", "uv FACE", "uv ISLAND"]
 
     assert outcome.errors == []
     assert {name: choice for name, choice in choices.items() if not is_expected(name, choice)} == {}

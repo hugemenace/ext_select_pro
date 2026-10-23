@@ -20,7 +20,9 @@ from ...common.bootstrap import version_string
 from ..preferences.preferences import select_pro_preferences
 from ..predict.predict_menu_base import draw_predictions_into
 from ..predict.simple_menu_base import set_operator_properties
-from ...common.polling import get_mode, select_similar_types, ctx_is_edit_mesh_edge_mode, ctx_is_edit_mesh_face_mode
+from ...common.polling import (
+    get_mode, get_uv_select_mode, select_similar_types, ctx_is_edit_mesh_edge_mode, ctx_is_edit_mesh_face_mode,
+)
 
 
 PIE_SLOTS = 8
@@ -41,6 +43,12 @@ def _slot_properties_for_mode(mode: str, context: Context) -> list[str]:
             prefix = "pie_edit_mesh_edge_slot_"
         else:
             prefix = "pie_edit_mesh_vertex_slot_"
+
+        return [f"{prefix}{index}" for index in range(1, PIE_SLOTS + 1)]
+
+    uv_select_mode = get_uv_select_mode(context)
+    if mode == "EDIT_UV" and uv_select_mode is not None:
+        prefix = f"pie_edit_uv_{uv_select_mode.lower()}_slot_"
 
         return [f"{prefix}{index}" for index in range(1, PIE_SLOTS + 1)]
 

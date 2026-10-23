@@ -22,8 +22,11 @@ from ..lib.polling import SELECTION_TOGGLE
 from ...common.operators import OperatorResult
 from ...common.lattices import get_object_lattice
 from ...common.curves import get_object_curve, control_points, is_control_point_selected
-from ...common.polling import get_mode, get_mesh_select_mode, ctx_object, poll_with_message
+from ...common.polling import get_mode, get_uv_select_mode, get_mesh_select_mode, ctx_object, poll_with_message
 from ...common.bones import get_object_pose, get_object_armature, is_pose_bone_selected, set_pose_bone_selected
+from ...common.uv_selection import (
+    active_uv_layer, visible_uv_faces, is_uv_vertex_selected, is_uv_edge_selected, is_uv_face_selected,
+)
 
 
 class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
@@ -54,6 +57,9 @@ class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
 
             if mode == "EDIT_LATTICE":
                 return self._execute_edit_lattice(context)
+
+            if mode == "EDIT_UV":
+                return self._execute_edit_uv(context)
 
             if mode == "POSE":
                 return self._execute_pose(context)
@@ -145,6 +151,34 @@ class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
         lattice.update_tag()
         assert context.area is not None
         context.area.tag_redraw()
+
+        return {"FINISHED"}
+
+    def _execute_edit_uv(self, context: Context) -> OperatorResult:
+        assert context.tool_settings is not None
+        sync = context.tool_settings.use_uv_select_sync
+        uv_select_mode = get_uv_select_mode(context)
+        all_selected = True
+
+        for obj in context.objects_in_mode:
+            bm = meshes.edit_bmesh(obj, update_normals=False, ensure_lookup_tables=False)
+            uv_layer = active_uv_layer(bm)
+            if uv_layer is None:
+                continue
+
+            faces = visible_uv_faces(bm, sync)
+            if uv_select_mode == "VERTEX":
+                selected = all(is_uv_vertex_selected(loop, uv_layer, sync) for face in faces for loop in face.loops)
+            elif uv_select_mode == "EDGE":
+                selected = all(is_uv_edge_selected(loop, uv_layer, sync) for face in faces for loop in face.loops)
+            else:
+                selected = all(is_uv_face_selected(face, uv_layer, sync) for face in faces)
+
+            if not selected:
+                all_selected = False
+                break
+
+        bpy.ops.uv.select_all(action="DESELECT" if all_selected else "SELECT")
 
         return {"FINISHED"}
 

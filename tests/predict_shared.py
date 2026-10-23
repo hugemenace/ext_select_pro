@@ -18,6 +18,7 @@ EditMeshAnalyser = _native.EditMeshAnalyser
 EditCurveAnalyser = _native.EditCurveAnalyser
 EditArmatureAnalyser = _native.EditArmatureAnalyser
 EditLatticeAnalyser = _native.EditLatticeAnalyser
+EditUvAnalyser = _native.EditUvAnalyser
 PoseArmatureAnalyser = _native.PoseArmatureAnalyser
 strip_common_affixes = _native.strip_common_affixes
 levenshtein_distance = _native.levenshtein_distance
@@ -33,6 +34,7 @@ EDGES = _tokens.EDGES
 FACES = _tokens.FACES
 CURVES = _tokens.CURVES
 LATTICE = _tokens.LATTICE
+UV = _tokens.UV
 BONES = _tokens.BONES
 
 MODE_VERT = 1

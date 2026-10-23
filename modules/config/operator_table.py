@@ -12,6 +12,7 @@
 from .operator_table_pose import POSE_OPERATORS, POSE_PATCHES
 from .prediction_files import CONFIG_VERSION, PREFERENCES_NAME
 from .operator_table_object import OBJECT_OPERATORS, OBJECT_PATCHES
+from .operator_table_edit_uv import EDIT_UV_OPERATORS, EDIT_UV_PATCHES
 from .operator_table_edit_mesh import EDIT_MESH_OPERATORS, EDIT_MESH_PATCHES
 from .operator_table_edit_curve import EDIT_CURVE_OPERATORS, EDIT_CURVE_PATCHES
 from .operator_table_edit_lattice import EDIT_LATTICE_OPERATORS, EDIT_LATTICE_PATCHES
@@ -25,6 +26,7 @@ BASE_OPERATORS: OperatorTable = {
     "EDIT_CURVE": EDIT_CURVE_OPERATORS,
     "EDIT_ARMATURE": EDIT_ARMATURE_OPERATORS,
     "EDIT_LATTICE": EDIT_LATTICE_OPERATORS,
+    "EDIT_UV": EDIT_UV_OPERATORS,
     "POSE": POSE_OPERATORS,
 }
 
@@ -37,6 +39,7 @@ MODE_PATCHES: dict[str, dict[PatchVersion, ModePatch]] = {
     "EDIT_CURVE": EDIT_CURVE_PATCHES,
     "EDIT_ARMATURE": EDIT_ARMATURE_PATCHES,
     "EDIT_LATTICE": EDIT_LATTICE_PATCHES,
+    "EDIT_UV": EDIT_UV_PATCHES,
     "POSE": POSE_PATCHES,
 }
 

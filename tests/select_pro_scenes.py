@@ -27,6 +27,10 @@ DOMAINS = ("VERTEX", "EDGE", "FACE")
 
 EDGE_ATTRIBUTES = {"CREASE": "crease_edge", "BEVEL": "bevel_weight_edge"}
 
+# From Blender 5.0, the UV selection is stored on the BMesh loops and faces. Before
+# that, it is stored on the UV layer. The 4.5 stubs do not have the 5.0 attributes.
+UV_SELECTION_ON_ELEMENTS = bpy.app.version >= (5, 0, 0)
+
 
 def mesh_object(name: str, vertices: Sequence[Vector3], faces: Sequence[Sequence[int]]) -> Object:
     mesh = bpy.data.meshes.new(name)
@@ -70,6 +74,24 @@ def cube(name: str, size: float = 1.0, parent: Object | None = None) -> Object:
     half = size / 2
     obj = cuboids(name, [((-half, -half, -half), (half, half, half))])
     obj.parent = parent
+
+    return obj
+
+
+# Each rectangle is a separate quad in the mesh, and its UVs span (x0, y0) to (x1, y1).
+def uv_quads(name: str, rectangles: Sequence[tuple[float, float, float, float]]) -> Object:
+    vertices: list[Vector3] = []
+
+    for index in range(len(rectangles)):
+        x = index * 2.0
+        vertices += [(x, 0.0, 0.0), (x + 1.0, 0.0, 0.0), (x + 1.0, 1.0, 0.0), (x, 1.0, 0.0)]
+
+    obj = mesh_object(name, vertices, [range(index * 4, index * 4 + 4) for index in range(len(rectangles))])
+    layer = scenes.mesh_of(obj).uv_layers.new(name="UVMap")
+
+    for index, (x0, y0, x1, y1) in enumerate(rectangles):
+        for corner, uv in enumerate(((x0, y0), (x1, y0), (x1, y1), (x0, y1))):
+            layer.data[index * 4 + corner].uv = uv
 
     return obj
 
@@ -240,6 +262,37 @@ def mark_seams(edges: Sequence[Sequence[int]]) -> Callable[[BMesh], None]:
             bm.edges[_index(bm, "EDGE", vertices)].seam = True
 
     return change
+
+
+# This runs in edit mode only, without sync selection. Every face is selected in the mesh,
+# so the UV Editor shows it, and only the given faces are selected in the UV Editor.
+def select_uvs(obj: Object, faces: Sequence[int]) -> None:
+    uv_selection = scenes.addon("common.uv_selection")
+    bm = edit_bmesh(obj)
+    layer = bm.loops.layers.uv.active
+
+    for face in bm.faces:
+        face.select = True
+
+        if UV_SELECTION_ON_ELEMENTS:
+            face.uv_select = False  # pyright: ignore[reportAttributeAccessIssue]
+
+        for loop in face.loops:
+            if UV_SELECTION_ON_ELEMENTS:
+                loop.uv_select_vert = loop.uv_select_edge = False  # pyright: ignore[reportAttributeAccessIssue]
+            else:
+                loop[layer].select = loop[layer].select_edge = False
+
+    uv_selection.select_uv_faces(bm, [bm.faces[index] for index in faces], layer, False)
+    bmesh.update_edit_mesh(scenes.mesh_of(obj))
+
+
+def uv_selection(obj: Object, sync: bool) -> list[int]:
+    uv_selection = scenes.addon("common.uv_selection")
+    bm = edit_bmesh(obj)
+    layer = bm.loops.layers.uv.active
+
+    return [face.index for face in bm.faces if uv_selection.is_uv_face_selected(face, layer, sync)]
 
 
 def select_edit_bones(obj: Object, names: Sequence[str]) -> None:

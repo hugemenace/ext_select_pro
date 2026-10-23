@@ -69,6 +69,13 @@ scene.select_lattice_points(lattice, [0])
 toggle_twice("lattice points", lambda: scene.selected_lattice_points(lattice))
 scenes.leave_edit()
 
+quads = scene.uv_quads("Quads", [(0, 0, 0.2, 0.2), (0.5, 0, 0.7, 0.2)])
+scenes.edit([quads])
+scenes.CONTEXT.tool_settings.use_uv_select_sync = False
+scene.select_uvs(quads, [0])
+toggle_twice("uv faces", lambda: scene.uv_selection(quads, False), scenes.uv_editor)
+scenes.leave_edit()
+
 scenes.record("cases", cases)
 """
 
@@ -84,6 +91,7 @@ def test_smart_select_toggle_selects_everything_then_nothing_in_each_mode(blende
         "pose bones": [[["Root", "Tip"], False], [[], True]],
         "curve points": [["0:0", "0:1", "1:0", "1:1"], []],
         "lattice points": [list(range(8)), []],
+        "uv faces": [[0, 1], []],
     }
 
 
