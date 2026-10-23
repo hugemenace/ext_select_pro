@@ -10,11 +10,13 @@
 
 
 from .operator_table_object import OBJECT_OPERATORS, OBJECT_PATCHES
+from .operator_table_edit_mesh import EDIT_MESH_OPERATORS, EDIT_MESH_PATCHES
 from ..predict.operator_tables import Patches, ModePatch, PatchVersion, OperatorTable, build_operators
 
 
 BASE_OPERATORS: OperatorTable = {
     "OBJECT": OBJECT_OPERATORS,
+    "EDIT_MESH": EDIT_MESH_OPERATORS,
 }
 
 # The operator table is written for Blender 5.0. A patch for an earlier version also applies to every version before
@@ -22,6 +24,7 @@ BASE_OPERATORS: OperatorTable = {
 # version nearest to 5.0 where it applies. A patch for a later version can also add an operator that 5.0 does not have.
 MODE_PATCHES: dict[str, dict[PatchVersion, ModePatch]] = {
     "OBJECT": OBJECT_PATCHES,
+    "EDIT_MESH": EDIT_MESH_PATCHES,
 }
 
 

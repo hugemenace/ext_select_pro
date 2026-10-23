@@ -57,6 +57,14 @@ boxes = [scene.cube(f"Box{index}") for index in range(2)]
 scenes.make_active(boxes)
 dispatch("object", "object", "object.select_pro_double_click", "double_click_object_operator")
 
+grid = scene.grid("Grid", 2, 1)
+scenes.edit([grid])
+for domain in scene.DOMAINS:
+    scene.select(grid, domain, [(0, 1)] if domain == "EDGE" else [0])
+    preference = f"double_click_edit_mesh_{domain.lower()}_operator"
+    dispatch(f"mesh {domain}", "edit_mesh", "mesh.select_pro_double_click", preference)
+scenes.leave_edit()
+
 scenes.record("choices", choices)
 """
 
@@ -67,7 +75,7 @@ def test_every_double_click_choice_calls_an_operator_that_accepts_its_properties
 ) -> None:
     outcome = run(blender, SCRIPT, tmp_path)
     choices = outcome.results["choices"]
-    modes = ["object"]
+    modes = ["object", "mesh VERTEX", "mesh EDGE", "mesh FACE"]
 
     assert outcome.errors == []
     assert {name: choice for name, choice in choices.items() if not is_expected(name, choice)} == {}

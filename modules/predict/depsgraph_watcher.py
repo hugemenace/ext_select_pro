@@ -16,9 +16,11 @@ from bpy.types import Scene, Depsgraph
 from . import prediction_cache
 
 
-# In object mode, an update to any object or to the scene marks the predictions stale.
+# In object mode, an update to any object or to the scene marks the predictions stale. In the other modes, only
+# an update to the type of data being edited does, so that an unrelated change such as a moving light keeps them.
 _RELEVANT_TYPES = {
     "OBJECT":        (bpy.types.Object, bpy.types.Scene),
+    "EDIT_MESH":     (bpy.types.Mesh,),
 }
 
 

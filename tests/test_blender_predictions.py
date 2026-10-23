@@ -37,6 +37,28 @@ scenes.make_active([child])
 predict("a child", "OBJECT")
 scenes.make_active([loose])
 predict("a loose object", "OBJECT")
+scenes.clear_scene()
+
+grid = scene.grid("Grid", 4, 4)
+scene.mark_edges(grid, "SEAM", [(10, 11), (11, 12)])
+scenes.edit([grid])
+scene.select(grid, "EDGE", [(10, 11)])
+predict("a seam", "EDIT_MESH")
+scene.select(grid, "EDGE", [(0, 1)])
+predict("an open edge", "EDIT_MESH")
+scenes.leave_edit()
+
+plain = scene.grid("Plain", 2, 2)
+triangles = scene.mesh_object("Triangles", [(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0)], [(0, 1, 2), (1, 3, 2)])
+scenes.edit([plain])
+scene.select(plain, "FACE", [0])
+predict("a quad without marks", "EDIT_MESH")
+scenes.leave_edit()
+scenes.edit([triangles])
+scene.select(triangles, "FACE", [0, 1])
+predict("triangles", "EDIT_MESH")
+scenes.leave_edit()
+
 scenes.record("predictions", predictions)
 """
 
@@ -51,3 +73,10 @@ def test_predictions_follow_the_scene(blender: Session, tmp_path: Path) -> None:
     assert outcome.errors == []
     assert {"GLOBAL::PREDICTIONS_EXECUTED", "HIERARCHY::TARGET_HAS_PARENT"} <= tokens("a child")
     assert "HIERARCHY::TARGET_HAS_PARENT" not in tokens("a loose object")
+    assert {"MESH::HAS_EDGE_SEAMS", "EDGES::TARGET_HAS_SEAM", "GLOBAL::IS_EDIT_MESH_EDGE_MODE"} <= tokens("a seam")
+    assert "mesh.select_pro_select_connected_similar_edges" in predictions["a seam"]["operators"]
+    assert "EDGES::TARGET_IS_BOUNDARY_EDGE" in tokens("an open edge")
+    assert "EDGES::TARGET_HAS_SEAM" not in tokens("an open edge")
+    assert "MESH::HAS_EDGE_SEAMS" not in tokens("a quad without marks")
+    assert "FACES::SELECTION_HAS_TRIANGLES" in tokens("triangles")
+    assert "FACES::SELECTION_HAS_TRIANGLES" not in tokens("a quad without marks")

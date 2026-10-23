@@ -29,6 +29,13 @@ draw("object mode, nothing selected")
 scenes.make_active(boxes)
 draw("object mode")
 
+grid = scene.grid("Grid", 2, 1)
+scenes.edit([grid])
+for domain in scene.DOMAINS:
+    scene.select(grid, domain, [(0, 1)] if domain == "EDGE" else [0])
+    draw(f"edit mesh, {domain.lower()} mode")
+scenes.leave_edit()
+
 scenes.record("drawn", drawn)
 """
 
@@ -46,3 +53,76 @@ def test_everything_draws_in_every_mode(blender: Session, tmp_path: Path) -> Non
     assert outcome.errors == []
     assert {mode: result["problems"] for mode, result in drawn.items() if result["problems"]} == {}
     assert failures == {}
+
+
+# Blender raises if `type` is set to a value the select mode does not accept. The pie's stand-in
+# layout returns the properties of the operator's last run, so Blender checks each value the pie sets.
+SELECT_MODES_SCRIPT = """
+pie_menu = scenes.addon("modules.ui.pie_menu")
+preferences = scenes.preferences()
+tool_settings = scenes.CONTEXT.tool_settings
+
+
+class Layout:
+    def __init__(self, drawn, enabled=True):
+        self.drawn = drawn
+        self.enabled = enabled
+
+    def row(self):
+        return Layout(self.drawn)
+
+    def separator(self):
+        pass
+
+    def operator(self, idname, **options):
+        self.drawn.append(self.enabled)
+
+        return scenes.CONTEXT.window_manager.operator_properties_last(idname)
+
+
+def set_mesh_mode(select_mode):
+    tool_settings.mesh_select_mode = [select_mode == name for name in select_pro_scenes.DOMAINS]
+
+
+def items(name):
+    return [item.identifier for item in preferences.bl_rna.properties[name].enum_items if "__" in item.identifier]
+
+
+scenes.edit([select_pro_scenes.grid("Grid", 2, 1)])
+results = {}
+editors = (
+    ("EDIT_MESH", "edit_mesh", select_pro_scenes.DOMAINS, set_mesh_mode),
+)
+for mode, prefix, select_modes, set_mode in editors:
+    names = [f"pie_{prefix}_{select_mode.lower()}_slot_1" for select_mode in select_modes]
+    every_item = sorted({item for name in names for item in items(name)})
+    for select_mode in select_modes:
+        set_mode(select_mode)
+        offered = items(f"pie_{prefix}_{select_mode.lower()}_slot_1")
+        drawn, failed = [], []
+        for item in every_item:
+            try:
+                pie_menu._draw_slot(Layout(drawn), item, mode, scenes.CONTEXT)
+            except Exception as error:
+                failed.append(f"{item}: {error}")
+        disabled = [item for item, enabled in zip(every_item, drawn) if not enabled]
+        results[f"{mode} {select_mode}"] = {
+            "failed": failed,
+            "disabled": disabled,
+            "not offered": [item for item in every_item if item not in offered],
+        }
+scenes.record("select modes", results)
+"""
+
+
+def test_each_select_mode_offers_and_draws_only_the_items_it_accepts(blender: Session, tmp_path: Path) -> None:
+    outcome = run(blender, SELECT_MODES_SCRIPT, tmp_path)
+    results = outcome.results["select modes"]
+
+    assert outcome.errors == []
+    assert len(results) == 3
+    assert {name: result["failed"] for name, result in results.items() if result["failed"]} == {}
+    assert all(result["not offered"] for result in results.values())
+    assert {name: result["disabled"] for name, result in results.items()} == {
+        name: result["not offered"] for name, result in results.items()
+    }

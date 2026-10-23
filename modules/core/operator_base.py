@@ -12,8 +12,8 @@
 import bpy
 
 from bpy.types import Context, Event, Operator
-from typing import TYPE_CHECKING, Any, Callable, TypedDict
 from bpy.props import BoolProperty, EnumProperty, StringProperty
+from typing import TYPE_CHECKING, Any, Callable, TypedDict, NotRequired
 
 from ... import HOST
 from ...common.errors import report_error
@@ -23,12 +23,17 @@ from ..properties.accessors import window_manager_properties
 from ..properties.root_properties import SelectProWindowManagerProperties
 
 
-# Each operator setting is declared as the property function to call, its
-# arguments, and whether its value is remembered between double-click runs.
+# Each operator setting is declared as the property function to call, its arguments, and
+# whether its value is remembered between double-click runs. Modal operators show the
+# settings marked `ui_display` in the header, and change them with the `keybind` key.
 class OperatorSetting(TypedDict):
     type: Callable[..., Any]
     pinned: bool
     kwargs: dict[str, Any]
+    keybind: NotRequired[str]
+    ui_display: NotRequired[bool]
+    ui_condition: NotRequired[Callable[[Any], bool]]
+    ui_format: NotRequired[str]
 
 
 _REMEMBERED_TYPE_OVERRIDES: dict[Callable[..., Any], Callable[..., Any]] = {

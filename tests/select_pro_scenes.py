@@ -10,13 +10,22 @@
 
 
 import bpy
+import bmesh
 import blender_scenes as scenes
 
+from typing import Any
+from mathutils import Vector
 from bpy.types import Object
-from collections.abc import Sequence
+from bmesh.types import BMesh
+from collections.abc import Callable, Sequence
 
 
 Vector3 = tuple[float, float, float]
+
+# The mesh select modes, in the order of `mesh_select_mode`.
+DOMAINS = ("VERTEX", "EDGE", "FACE")
+
+EDGE_ATTRIBUTES = {"CREASE": "crease_edge", "BEVEL": "bevel_weight_edge"}
 
 
 def mesh_object(name: str, vertices: Sequence[Vector3], faces: Sequence[Sequence[int]]) -> Object:
@@ -27,6 +36,20 @@ def mesh_object(name: str, vertices: Sequence[Vector3], faces: Sequence[Sequence
     scenes.CONTEXT.scene.collection.objects.link(obj)
 
     return obj
+
+
+# Vertex `row * (columns + 1) + column` is at (`column`, `row`),
+# and face `row * columns + column` is to its upper right.
+def grid(name: str, columns: int, rows: int) -> Object:
+    vertices = [(float(column), float(row), 0.0) for row in range(rows + 1) for column in range(columns + 1)]
+    faces = [
+        (start, start + 1, start + columns + 2, start + columns + 1)
+        for row in range(rows)
+        for column in range(columns)
+        for start in [row * (columns + 1) + column]
+    ]
+
+    return mesh_object(name, vertices, faces)
 
 
 # Each cuboid adds 8 vertices and 6 faces: the bottom, top, front, right, back and left, in that order.
@@ -49,6 +72,127 @@ def cube(name: str, size: float = 1.0, parent: Object | None = None) -> Object:
     obj.parent = parent
 
     return obj
+
+
+# An edge is named by its two vertices, in either order.
+def edge_index(obj: Object, vertices: Sequence[int]) -> int:
+    wanted = set(vertices)
+
+    return next(edge.index for edge in scenes.mesh_of(obj).edges if set(edge.vertices) == wanted)
+
+
+# This runs in object mode only. Seams and sharp edges are flags, and creases and bevel weights are edge attributes.
+def mark_edges(obj: Object, mark: str, edges: Sequence[Sequence[int]], value: float = 1.0) -> None:
+    mesh = scenes.mesh_of(obj)
+
+    for vertices in edges:
+        index = edge_index(obj, vertices)
+
+        if mark == "SEAM":
+            mesh.edges[index].use_seam = True
+        elif mark == "SHARP":
+            mesh.edges[index].use_edge_sharp = True
+        else:
+            name = EDGE_ATTRIBUTES[mark]
+            attribute = mesh.attributes.get(name) or mesh.attributes.new(name, "FLOAT", "EDGE")
+            # The stubs type `data` as the base attribute value, which has no `value`.
+            attribute.data[index].value = value  # pyright: ignore[reportAttributeAccessIssue]
+
+
+# This runs in edit mode only. The select mode is set to `domain`, and only the given elements are selected. Edges
+# are given as vertex pairs. Each element is added to the selection history in order, so the last one is active.
+def select(obj: Object, domain: str, elements: Sequence[Any]) -> None:
+    scenes.CONTEXT.tool_settings.mesh_select_mode = [domain == name for name in DOMAINS]
+    bm = edit_bmesh(obj)
+    bm.select_history.clear()
+
+    for sequence in (bm.verts, bm.edges, bm.faces):
+        for item in sequence:
+            item.select = False
+
+    for element in elements:
+        item = _sequence(bm, domain)[_index(bm, domain, element)]
+        item.select_set(True)
+        bm.select_history.add(item)
+
+    bmesh.update_edit_mesh(scenes.mesh_of(obj), loop_triangles=False)
+
+
+# This runs in edit mode only. Edges are returned as sorted vertex pairs.
+def selection(obj: Object, domain: str) -> list[Any]:
+    bm = edit_bmesh(obj)
+
+    if domain == "EDGE":
+        return sorted(sorted(vert.index for vert in edge.verts) for edge in bm.edges if edge.select)
+
+    return [item.index for item in _sequence(bm, domain) if item.select]
+
+
+def edit_bmesh(obj: Object) -> BMesh:
+    bm = bmesh.from_edit_mesh(scenes.mesh_of(obj))
+    bm.verts.ensure_lookup_table()
+    bm.edges.ensure_lookup_table()
+    bm.faces.ensure_lookup_table()
+
+    return bm
+
+
+def _sequence(bm: BMesh, domain: str) -> Any:
+    return {"VERTEX": bm.verts, "EDGE": bm.edges, "FACE": bm.faces}[domain]
+
+
+def _index(bm: BMesh, domain: str, element: Any) -> int:
+    if domain != "EDGE":
+        return int(element)
+
+    wanted = set(element)
+
+    return next(edge.index for edge in bm.edges if {vert.index for vert in edge.verts} == wanted)
+
+
+# This runs in edit mode only. The elements are selected in `domain`, and the operator runs in the 3D View.
+def run(obj: Object, domain: str, elements: Sequence[Any], idname: str, **properties: Any) -> list[Any]:
+    select(obj, domain, elements)
+
+    with scenes.view_3d():
+        scenes.call(idname, **properties)
+
+    return selection(obj, domain)
+
+
+def run_in_edit_mode(obj: Object, domain: str, elements: Sequence[Any], idname: str, **properties: Any) -> list[Any]:
+    return scenes.in_edit_mode([obj], lambda: run(obj, domain, elements, idname, **properties))
+
+
+# This runs in edit mode only. The mesh is changed outside the
+# add-on, and the depsgraph is updated so the add-on's handlers run.
+def change_mesh(obj: Object, change: Callable[[BMesh], None]) -> None:
+    change(edit_bmesh(obj))
+    bmesh.update_edit_mesh(scenes.mesh_of(obj))
+    scenes.CONTEXT.view_layer.update()
+
+
+def split_edge(vertices: Sequence[int]) -> Callable[[BMesh], None]:
+    def change(bm: BMesh) -> None:
+        bmesh.ops.split_edges(bm, edges=[bm.edges[_index(bm, "EDGE", vertices)]])
+
+    return change
+
+
+def move_vertices(vertices: Sequence[int], offset: Vector3) -> Callable[[BMesh], None]:
+    def change(bm: BMesh) -> None:
+        for index in vertices:
+            bm.verts[index].co += Vector(offset)
+
+    return change
+
+
+def mark_seams(edges: Sequence[Sequence[int]]) -> Callable[[BMesh], None]:
+    def change(bm: BMesh) -> None:
+        for vertices in edges:
+            bm.edges[_index(bm, "EDGE", vertices)].seam = True
+
+    return change
 
 
 def selected_objects() -> list[str]:

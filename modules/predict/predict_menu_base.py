@@ -16,17 +16,20 @@ import time
 import copy
 import traceback
 
-from bpy.types import Context, UILayout
+from bpy.types import Object, Context, UILayout
 from typing import TYPE_CHECKING, NamedTuple, TypedDict, NotRequired
 
 from .tokens import GLOBAL
+from ...common import meshes
 from . import prediction_cache
 from ...common.host import Icon
 from ..native import NATIVE_AVAILABLE
-from ...common.polling import get_mode
 from .predictor_base import PredictorBase, PredictionMetadata
 from .simple_menu_base import MenuItem, SimpleMenuBase, set_operator_properties
 from .operator_tables import TokenMatch, OperatorEntry, OperatorTable, ModeOperators
+from ...common.polling import (
+    ctx_object, get_mode, ctx_is_edit_mesh_vertex_mode, ctx_is_edit_mesh_edge_mode, ctx_is_edit_mesh_face_mode,
+)
 
 if TYPE_CHECKING:
     from ..preferences.preferences import SelectProPreferences
@@ -41,6 +44,7 @@ MAX_COLUMN_SIZE = 5
 
 _MODE_TOKENS = {
     "OBJECT": GLOBAL.IS_OBJECT_MODE,
+    "EDIT_MESH": GLOBAL.IS_EDIT_MESH_MODE,
 }
 
 
@@ -51,13 +55,23 @@ def _execute_predictions(context: Context, predictor: PredictorBase) -> None:
         "active_object": context.active_object if context.active_object in context.selected_objects else None,
         "selected_objects": context.selected_objects,
         "view_layer_objects": list(context.view_layer.objects),
+        "bmesh_object": None,
     }
 
+    bm = None
     mode = get_mode(context)
 
     if NATIVE_AVAILABLE:
+        if mode == "EDIT_MESH":
+            bm = meshes.edit_bmesh(ctx_object(context))
+            metadata["bmesh_object"] = bm
+
         predictor.reset()
         predictor.run_predictions(context, metadata)
+
+        # `free` invalidates only this Python wrapper. The edit mesh and its edits are kept.
+        if bm is not None:
+            bm.free()
 
     tokens = list(predictor.get_tokens()) if NATIVE_AVAILABLE else []
     tokens.extend(_mode_tokens(context, mode))
@@ -78,6 +92,14 @@ def _mode_tokens(context: Context, mode: str) -> list[str]:
     mode_token = _MODE_TOKENS.get(mode)
     if mode_token:
         tokens.append(mode_token)
+
+    if mode == "EDIT_MESH":
+        if ctx_is_edit_mesh_vertex_mode(context):
+            tokens.append(GLOBAL.IS_EDIT_MESH_VERTEX_MODE)
+        if ctx_is_edit_mesh_edge_mode(context):
+            tokens.append(GLOBAL.IS_EDIT_MESH_EDGE_MODE)
+        if ctx_is_edit_mesh_face_mode(context):
+            tokens.append(GLOBAL.IS_EDIT_MESH_FACE_MODE)
 
     return tokens
 
@@ -100,6 +122,13 @@ def _draw_prediction_operator(layout: UILayout, prediction: OperatorEntry) -> No
     set_operator_properties(operator, prediction)
 
 
+# The largest of the vertex, edge and face counts is used as the size of a mesh in the skip thresholds.
+def _element_count(obj: Object) -> int:
+    bm = meshes.edit_bmesh(obj, update_normals=False, ensure_lookup_tables=False)
+
+    return max(len(bm.faces), len(bm.edges), len(bm.verts))
+
+
 def _get_mode_count(context: Context) -> int:
     mode = get_mode(context)
 
@@ -107,6 +136,9 @@ def _get_mode_count(context: Context) -> int:
         assert context.view_layer is not None
 
         return len(context.view_layer.objects)
+
+    if mode == "EDIT_MESH" and context.object:
+        return _element_count(context.object)
 
     return 0
 
@@ -122,6 +154,7 @@ def _preferences() -> SelectProPreferences:
 def _preference_limit(preferences: SelectProPreferences, mode: str) -> int | None:
     limits = {
         "OBJECT": preferences.predict_max_objects,
+        "EDIT_MESH": preferences.predict_max_polygons,
     }
 
     return limits.get(mode)

@@ -12,6 +12,14 @@ pub const SELECTION_NONE: &str = "SELECTION::NONE";
 pub const SELECTION_ANY: &str = "SELECTION::ANY";
 pub const SELECTION_SINGLE: &str = "SELECTION::SINGLE";
 pub const SELECTION_MULTIPLE: &str = "SELECTION::MULTIPLE";
+// No other selected element is next to the active element.
+pub const SELECTION_ISOLATED_TARGET: &str = "SELECTION::ISOLATED_TARGET";
+// Exactly two vertices are selected, and no edge joins them.
+pub const SELECTION_ISOLATED_VERTEX_PAIR: &str = "SELECTION::ISOLATED_VERTEX_PAIR";
+// Three or more vertices are selected, and no edge joins any two of them.
+pub const SELECTION_ISOLATED_VERTEX_GROUP: &str = "SELECTION::ISOLATED_VERTEX_GROUP";
+// Two selected vertices are closer than 0.1 mm.
+pub const SELECTION_HAS_VERTEX_OVERLAPS: &str = "SELECTION::HAS_VERTEX_OVERLAPS";
 pub const SELECTION_ALL: &str = "SELECTION::ALL";
 pub const SELECTION_SUBSET: &str = "SELECTION::SUBSET";
 
@@ -85,3 +93,132 @@ pub const HIERARCHY_TARGET_HAS_ANCESTORS: &str = "HIERARCHY::TARGET_HAS_ANCESTOR
 pub const HIERARCHY_TARGET_HAS_ROOT: &str = "HIERARCHY::TARGET_HAS_ROOT";
 // The active object has siblings, ancestors, grandchildren, or both a parent and children.
 pub const HIERARCHY_TARGET_HAS_FAMILY: &str = "HIERARCHY::TARGET_HAS_FAMILY";
+
+pub const MESH_HAS_SINGLE_VERTEX: &str = "MESH::HAS_SINGLE_VERTEX";
+pub const MESH_HAS_MULTIPLE_VERTICES: &str = "MESH::HAS_MULTIPLE_VERTICES";
+pub const MESH_HAS_SINGLE_EDGE: &str = "MESH::HAS_SINGLE_EDGE";
+pub const MESH_HAS_MULTIPLE_EDGES: &str = "MESH::HAS_MULTIPLE_EDGES";
+pub const MESH_HAS_SINGLE_FACE: &str = "MESH::HAS_SINGLE_FACE";
+pub const MESH_HAS_MULTIPLE_FACES: &str = "MESH::HAS_MULTIPLE_FACES";
+
+pub const MESH_IS_VERTEX_MODE: &str = "MESH::IS_VERTEX_MODE";
+pub const MESH_IS_EDGE_MODE: &str = "MESH::IS_EDGE_MODE";
+pub const MESH_IS_FACE_MODE: &str = "MESH::IS_FACE_MODE";
+pub const MESH_HAS_SELECTED_VERTICES: &str = "MESH::HAS_SELECTED_VERTICES";
+pub const MESH_HAS_SELECTED_EDGES: &str = "MESH::HAS_SELECTED_EDGES";
+pub const MESH_HAS_SELECTED_FACES: &str = "MESH::HAS_SELECTED_FACES";
+pub const MESH_HAS_LOOSE_VERTICES: &str = "MESH::HAS_LOOSE_VERTICES";
+pub const MESH_HAS_LOOSE_EDGES: &str = "MESH::HAS_LOOSE_EDGES";
+// A face shares none of its edges with another face.
+pub const MESH_HAS_LOOSE_FACES: &str = "MESH::HAS_LOOSE_FACES";
+// An edge has exactly one face. It is only given if there is no active edge.
+pub const MESH_HAS_NAKED_EDGES: &str = "MESH::HAS_NAKED_EDGES";
+// A face has an edge that belongs to more than two faces.
+pub const MESH_HAS_INTERIOR_FACES: &str = "MESH::HAS_INTERIOR_FACES";
+pub const MESH_HAS_EDGE_CREASES: &str = "MESH::HAS_EDGE_CREASES";
+pub const MESH_HAS_EDGE_BEVELS: &str = "MESH::HAS_EDGE_BEVELS";
+pub const MESH_HAS_EDGE_SEAMS: &str = "MESH::HAS_EDGE_SEAMS";
+pub const MESH_HAS_EDGE_SHARPS: &str = "MESH::HAS_EDGE_SHARPS";
+// An edge has a crease, bevel weight, seam or sharp mark.
+pub const MESH_HAS_EDGE_MARKS: &str = "MESH::HAS_EDGE_MARKS";
+pub const MESH_HAS_TRIANGLES: &str = "MESH::HAS_TRIANGLES";
+pub const MESH_HAS_QUADS: &str = "MESH::HAS_QUADS";
+pub const MESH_HAS_NGONS: &str = "MESH::HAS_NGONS";
+// A selected vertex or edge can be dissolved.
+pub const MESH_SELECTION_HAS_DISSOLVABLE: &str = "MESH::SELECTION_HAS_DISSOLVABLE";
+// A selected closed loop is convex and its corners are not all the same angle, so LoopTools' Circle would change it.
+pub const MESH_SELECTION_IS_CIRCULARIZABLE: &str = "MESH::SELECTION_IS_CIRCULARIZABLE";
+// The selection is a single closed loop of three or more edges
+// that `mesh.fill` can fill: wire edges, or the border of a hole.
+pub const MESH_SELECTION_IS_FILLABLE: &str = "MESH::SELECTION_IS_FILLABLE";
+// The selection is one that `mesh.fill_grid` can fill: a loop as for `MESH_SELECTION_IS_FILLABLE`, two chains whose
+// ends are joined by edges with at most one face, or a connected patch of faces with a single closed boundary.
+pub const MESH_SELECTION_IS_GRID_FILLABLE: &str = "MESH::SELECTION_IS_GRID_FILLABLE";
+
+pub const VERTICES_SELECTION_HAS_CONNECTED_VERTICES: &str = "VERTICES::SELECTION_HAS_CONNECTED_VERTICES";
+pub const VERTICES_TARGET_IN_VERTEX_GROUP: &str = "VERTICES::TARGET_IN_VERTEX_GROUP";
+// Another vertex is at the active vertex's position with that axis's coordinate negated.
+pub const VERTICES_TARGET_HAS_MIRROR_X: &str = "VERTICES::TARGET_HAS_MIRROR_X";
+pub const VERTICES_TARGET_HAS_MIRROR_Y: &str = "VERTICES::TARGET_HAS_MIRROR_Y";
+pub const VERTICES_TARGET_HAS_MIRROR_Z: &str = "VERTICES::TARGET_HAS_MIRROR_Z";
+// The active vertex has an edge with no faces.
+pub const VERTICES_TARGET_HAS_WIRE_EDGES: &str = "VERTICES::TARGET_HAS_WIRE_EDGES";
+// The active vertex has no edges, or has an edge with no faces.
+pub const VERTICES_TARGET_IS_NAKED_VERTEX: &str = "VERTICES::TARGET_IS_NAKED_VERTEX";
+// The active vertex has edges, and each of them has a face.
+pub const VERTICES_TARGET_IS_MANIFOLD_VERTEX: &str = "VERTICES::TARGET_IS_MANIFOLD_VERTEX";
+// The active vertex has no edges.
+pub const VERTICES_TARGET_IS_STANDALONE_VERTEX: &str = "VERTICES::TARGET_IS_STANDALONE_VERTEX";
+// A selected vertex has exactly two edges, which bend by no more than `DISSOLVE_ANGLE_RADIANS`.
+pub const VERTICES_SELECTION_HAS_DISSOLVABLE: &str = "VERTICES::SELECTION_HAS_DISSOLVABLE";
+
+pub const EDGES_SELECTION_HAS_CONNECTED_EDGES: &str = "EDGES::SELECTION_HAS_CONNECTED_EDGES";
+// Two or more edges are selected, and their lengths are the same to 0.1 mm.
+pub const EDGES_SELECTION_HAS_UNIFORM_LENGTHS: &str = "EDGES::SELECTION_HAS_UNIFORM_LENGTHS";
+pub const EDGES_SELECTION_HAS_VARIED_LENGTHS: &str = "EDGES::SELECTION_HAS_VARIED_LENGTHS";
+// A connected group of selected edges is a closed loop.
+pub const EDGES_SELECTION_HAS_EDGE_LOOPS: &str = "EDGES::SELECTION_HAS_EDGE_LOOPS";
+// The selection is a single closed loop.
+pub const EDGES_SELECTION_IS_EDGE_LOOP: &str = "EDGES::SELECTION_IS_EDGE_LOOP";
+// Every connected group of selected edges is a closed loop.
+pub const EDGES_SELECTION_IS_EDGE_LOOPS: &str = "EDGES::SELECTION_IS_EDGE_LOOPS";
+// A connected group of selected edges is an open chain.
+pub const EDGES_SELECTION_HAS_EDGE_CHAINS: &str = "EDGES::SELECTION_HAS_EDGE_CHAINS";
+// The selection is a single open chain.
+pub const EDGES_SELECTION_IS_EDGE_CHAIN: &str = "EDGES::SELECTION_IS_EDGE_CHAIN";
+// Every connected group of selected edges is an open chain.
+pub const EDGES_SELECTION_IS_EDGE_CHAINS: &str = "EDGES::SELECTION_IS_EDGE_CHAINS";
+// A connected group of selected edges outlines a patch of faces, as `collect_edge_loop_boundary_tokens` describes.
+pub const EDGES_SELECTION_HAS_EDGE_LOOP_BOUNDARIES: &str = "EDGES::SELECTION_HAS_EDGE_LOOP_BOUNDARIES";
+// Every connected group of selected edges outlines a patch of faces.
+pub const EDGES_SELECTION_IS_EDGE_LOOP_BOUNDARIES: &str = "EDGES::SELECTION_IS_EDGE_LOOP_BOUNDARIES";
+pub const EDGES_TARGET_HAS_CREASE: &str = "EDGES::TARGET_HAS_CREASE";
+pub const EDGES_TARGET_HAS_BEVEL: &str = "EDGES::TARGET_HAS_BEVEL";
+pub const EDGES_TARGET_HAS_SEAM: &str = "EDGES::TARGET_HAS_SEAM";
+pub const EDGES_TARGET_HAS_SHARP: &str = "EDGES::TARGET_HAS_SHARP";
+// The active edge has exactly one face.
+pub const EDGES_TARGET_IS_NAKED_EDGE: &str = "EDGES::TARGET_IS_NAKED_EDGE";
+// The active edge has one face, or looks sharp as for `EDGES_TARGET_IS_FAUX_SHARP_EDGE`.
+pub const EDGES_TARGET_IS_BOUNDARY_EDGE: &str = "EDGES::TARGET_IS_BOUNDARY_EDGE";
+// The active edge's two faces meet at `DIHEDRAL_MIN_RADIANS` or more, so it looks sharp without being marked sharp.
+pub const EDGES_TARGET_IS_FAUX_SHARP_EDGE: &str = "EDGES::TARGET_IS_FAUX_SHARP_EDGE";
+// Other selected edges touch only one end of the active edge.
+pub const EDGES_TARGET_IS_DANGLING_EDGE: &str = "EDGES::TARGET_IS_DANGLING_EDGE";
+pub const EDGES_TARGET_IS_FACELESS_EDGE: &str = "EDGES::TARGET_IS_FACELESS_EDGE";
+// The active edge has exactly two faces.
+pub const EDGES_TARGET_IS_MANIFOLD_EDGE: &str = "EDGES::TARGET_IS_MANIFOLD_EDGE";
+// The active edge has three or more faces.
+pub const EDGES_TARGET_IS_NON_MANIFOLD_EDGE: &str = "EDGES::TARGET_IS_NON_MANIFOLD_EDGE";
+// The active edge has two or more faces.
+pub const EDGES_TARGET_IS_SHARED_EDGE: &str = "EDGES::TARGET_IS_SHARED_EDGE";
+// The selection is exactly two connected groups, both loops or both chains, as Bridge Edge Loops needs.
+pub const EDGES_SELECTION_HAS_BRIDGE_ENDS: &str = "EDGES::SELECTION_HAS_BRIDGE_ENDS";
+// An edge joins the active edge's vertices mirrored on that axis.
+pub const EDGES_TARGET_HAS_MIRROR_X: &str = "EDGES::TARGET_HAS_MIRROR_X";
+pub const EDGES_TARGET_HAS_MIRROR_Y: &str = "EDGES::TARGET_HAS_MIRROR_Y";
+pub const EDGES_TARGET_HAS_MIRROR_Z: &str = "EDGES::TARGET_HAS_MIRROR_Z";
+// One of the active edge's quads has an unselected edge opposite it.
+pub const EDGES_TARGET_INSIDE_EDGE_RING: &str = "EDGES::TARGET_INSIDE_EDGE_RING";
+// Blender's loop select can continue past one of the active edge's ends.
+pub const EDGES_TARGET_INSIDE_QUAD_EDGE_LOOP: &str = "EDGES::TARGET_INSIDE_QUAD_EDGE_LOOP";
+// A selected edge has two faces that meet at no more than `DISSOLVE_ANGLE_RADIANS`.
+pub const EDGES_SELECTION_HAS_DISSOLVABLE: &str = "EDGES::SELECTION_HAS_DISSOLVABLE";
+
+pub const FACES_SELECTION_HAS_CONNECTED_FACES: &str = "FACES::SELECTION_HAS_CONNECTED_FACES";
+// The active face's island is not the whole mesh.
+pub const FACES_SELECTION_HAS_FACE_ISLANDS: &str = "FACES::SELECTION_HAS_FACE_ISLANDS";
+// Each connected group of selected faces has at least two faces.
+pub const FACES_SELECTION_IS_PATCHES: &str = "FACES::SELECTION_IS_PATCHES";
+pub const FACES_SELECTION_HAS_TRIANGLES: &str = "FACES::SELECTION_HAS_TRIANGLES";
+pub const FACES_SELECTION_HAS_QUADS: &str = "FACES::SELECTION_HAS_QUADS";
+pub const FACES_SELECTION_HAS_NGONS: &str = "FACES::SELECTION_HAS_NGONS";
+pub const FACES_SELECTION_IS_TRIANGLES: &str = "FACES::SELECTION_IS_TRIANGLES";
+pub const FACES_SELECTION_IS_QUADS: &str = "FACES::SELECTION_IS_QUADS";
+pub const FACES_SELECTION_IS_NGONS: &str = "FACES::SELECTION_IS_NGONS";
+pub const FACES_TARGET_IS_TRIANGLE: &str = "FACES::TARGET_IS_TRIANGLE";
+pub const FACES_TARGET_IS_QUAD: &str = "FACES::TARGET_IS_QUAD";
+pub const FACES_TARGET_IS_NGON: &str = "FACES::TARGET_IS_NGON";
+// A face has the active face's vertices mirrored on that axis.
+pub const FACES_TARGET_HAS_MIRROR_X: &str = "FACES::TARGET_HAS_MIRROR_X";
+pub const FACES_TARGET_HAS_MIRROR_Y: &str = "FACES::TARGET_HAS_MIRROR_Y";
+pub const FACES_TARGET_HAS_MIRROR_Z: &str = "FACES::TARGET_HAS_MIRROR_Z";

@@ -18,6 +18,8 @@ SNAPSHOTS = Path(__file__).resolve().parent / "snapshots"
 # Each state records every operator's poll message, polled in the editor the state names. Each operator is also polled
 # through `bpy.ops`, to check that the plain copies `poll_message` calls pass and fail as the registered operators do.
 SCRIPT = """
+import sys
+import contextlib
 scenes.clear_scene()
 scene = select_pro_scenes
 states = {}
@@ -30,6 +32,19 @@ def capture(name, editor=scenes.view_3d):
             if (message is None) != scenes.polls(idname):
                 disagreements.append([name, idname])
 
+@contextlib.contextmanager
+def patched(attribute, value):
+    module = scenes.module_name()
+    modules = [loaded for name, loaded in sys.modules.items() if name.startswith(module) and hasattr(loaded, attribute)]
+    originals = [getattr(loaded, attribute) for loaded in modules]
+    for loaded in modules:
+        setattr(loaded, attribute, value)
+    try:
+        yield
+    finally:
+        for loaded, original in zip(modules, originals):
+            setattr(loaded, attribute, original)
+
 capture("object mode, nothing selected")
 root = scene.cube("Root")
 child = scene.cube("Child", parent=root)
@@ -37,6 +52,15 @@ scenes.make_active([root])
 capture("object mode, one object with a child")
 scenes.make_active([child])
 capture("object mode, a child")
+
+grid = scene.grid("Grid", 2, 1)
+scenes.edit([grid])
+for domain in scene.DOMAINS:
+    scene.select(grid, domain, [(0, 1)] if domain == "EDGE" else [0])
+    capture(f"edit mesh, {domain.lower()} mode")
+with patched("NATIVE_AVAILABLE", False):
+    capture("edit mesh, no native module")
+scenes.leave_edit()
 
 scenes.record("states", states)
 scenes.record("disagreements", disagreements)

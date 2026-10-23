@@ -16,11 +16,11 @@ from bpy.types import Context, UILayout
 from ... import HOST
 from . import predict_menu
 from ..config import operator_table
-from ...common.polling import get_mode
 from ...common.bootstrap import version_string
 from ..preferences.preferences import select_pro_preferences
 from ..predict.predict_menu_base import draw_predictions_into
 from ..predict.simple_menu_base import set_operator_properties
+from ...common.polling import get_mode, select_similar_types, ctx_is_edit_mesh_edge_mode, ctx_is_edit_mesh_face_mode
 
 
 PIE_SLOTS = 8
@@ -30,6 +30,16 @@ MODE_SLOT_PREFIXES = {
 
 
 def _slot_properties_for_mode(mode: str, context: Context) -> list[str]:
+    if mode == "EDIT_MESH":
+        if ctx_is_edit_mesh_face_mode(context):
+            prefix = "pie_edit_mesh_face_slot_"
+        elif ctx_is_edit_mesh_edge_mode(context):
+            prefix = "pie_edit_mesh_edge_slot_"
+        else:
+            prefix = "pie_edit_mesh_vertex_slot_"
+
+        return [f"{prefix}{index}" for index in range(1, PIE_SLOTS + 1)]
+
     prefix = MODE_SLOT_PREFIXES.get(mode)
     if prefix is None:
         return ["NONE"] * PIE_SLOTS
@@ -83,6 +93,17 @@ def _draw_slot(pie: UILayout, value: str, mode: str, context: Context) -> None:
     operator_entry = category_operators.get(variant)
     if operator_entry is None:
         pie.separator()
+
+        return
+
+    # Blender raises if `type` is set to a value the select mode does not accept, so that slot is drawn
+    # disabled. Disabling a layout disables every button in it, so the slot is drawn in a row of its own.
+    types = select_similar_types(context, operator_entry["operator"])
+    setting = operator_entry.get("params", {}).get("type")
+    if types is not None and setting is not None and setting not in types:
+        row = pie.row()
+        row.enabled = False
+        row.operator(operator_entry["operator"], text=operator_entry["text"], icon=operator_entry["icon"])
 
         return
 

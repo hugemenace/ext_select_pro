@@ -8,5 +8,6 @@
 // Copyright (C) 2026 Tristan S. & Ian J. (Huge Menace)
 // ~~~
 
+pub mod mesh_analysis;
 pub mod obj_analysis;
 pub mod tokens;

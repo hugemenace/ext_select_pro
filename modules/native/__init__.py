@@ -19,8 +19,90 @@ from ...common.native import load_into, binary_path
 # These declarations give them types and have no runtime definition.
 if TYPE_CHECKING:
     from typing import Any
+    from collections.abc import Sequence
 
     def version() -> str: ...
+
+    class ContiguousEdgeMesh:
+        def __init__(
+            self,
+            vert_positions: Sequence[Sequence[float]],
+            edge_verts: Sequence[Sequence[int]],
+            edge_faces: Sequence[Sequence[int]],
+            face_normals: Sequence[Sequence[float]],
+            face_edges: Sequence[Sequence[int]],
+            vert_edges: Sequence[Sequence[int]],
+            vert_faces: Sequence[Sequence[int]],
+            edge_has_marks: Sequence[bool],
+            edge_hidden: Sequence[bool],
+        ) -> None: ...
+
+        def find_paths(
+            self, base_edge_indices: Sequence[int], boundary_angle: float, ignore_marks: bool,
+        ) -> list[int]: ...
+
+    class FaceIslands:
+        def __init__(
+            self,
+            face_edges: Sequence[Sequence[int]],
+            edge_faces: Sequence[Sequence[int]],
+            face_verts: Sequence[Sequence[int]],
+            vert_positions: Sequence[Sequence[float]],
+            face_hidden: Sequence[bool],
+            vert_hidden: Sequence[bool],
+            edge_hidden: Sequence[bool],
+        ) -> None: ...
+
+        def find_matching(
+            self,
+            seed_face_indices: Sequence[int],
+            only_exact_islands: bool,
+            volume_similarity: float,
+            max_volume_factor: int,
+            complexity_similarity: float,
+        ) -> tuple[list[int], list[int], list[int]]: ...
+
+    class FaceSurface:
+        def __init__(
+            self,
+            face_edges: Sequence[Sequence[int]],
+            edge_faces: Sequence[Sequence[int]],
+            face_normals: Sequence[Sequence[float]],
+            face_areas: Sequence[float],
+            face_perimeters: Sequence[float],
+            face_average_corner_angles: Sequence[float],
+            edge_flags: Sequence[int],
+            face_hidden: Sequence[bool],
+        ) -> None: ...
+
+        def flood_fill_boundary(self, seed_faces: Sequence[int], boundary_flags: int) -> list[int]: ...
+
+        def flood_fill_predictive(
+            self,
+            seed_faces: Sequence[int],
+            angle_threshold: float,
+            area_range: float,
+            perimeter_range: float,
+            corner_angle_threshold: float,
+        ) -> list[int]: ...
+
+        def fill_gaps(self, selected_faces: Sequence[int], angle_threshold: float) -> list[int]: ...
+
+    class VertexProximity:
+        def __init__(
+            self,
+            vert_coords: Sequence[Sequence[float]],
+            vert_neighbors: Sequence[Sequence[int]],
+            vert_hidden: Sequence[bool],
+        ) -> None: ...
+
+        def compute(
+            self,
+            base_indices: Sequence[int],
+            base_coords: Sequence[Sequence[float]],
+            radius: float,
+            connected_only: bool,
+        ) -> list[int]: ...
 
     def strip_common_affixes(name: str) -> str: ...
 
@@ -67,6 +149,27 @@ if TYPE_CHECKING:
         def set_active_location(self, x: float, y: float, z: float) -> None: ...
         def set_active_rotation(self, mode: str, w: float, x: float, y: float, z: float) -> None: ...
         def set_active_scale(self, x: float, y: float, z: float) -> None: ...
+        def analyse(self) -> list[str]: ...
+
+    class EditMeshAnalyser:
+        MODE_VERTEX: int
+        MODE_EDGE: int
+        MODE_FACE: int
+
+        def set_verts(self, co: Any, select: Any) -> None: ...
+        def set_edges(self, verts: Any, select: Any, seam: Any, sharp: Any, crease: Any, bevel: Any) -> None: ...
+
+        def set_faces(
+            self,
+            select: Any,
+            normals: Any,
+            loop_offsets: Any,
+            loop_edge_indices: Any,
+            loop_vert_indices: Any,
+        ) -> None: ...
+
+        def set_active(self, vert_index: int, edge_index: int, face_index: int, vert_in_vertex_group: int) -> None: ...
+        def set_mode(self, flags: int) -> None: ...
         def analyse(self) -> list[str]: ...
 
 ORDER = -90

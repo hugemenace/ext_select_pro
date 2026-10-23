@@ -28,38 +28,40 @@ def test_every_mode_starts_stale_and_empty(cache: ModuleType) -> None:
 
 def test_updated_tokens_are_fresh_for_the_same_object(cache: ModuleType) -> None:
     obj = object()
-    cache.update("OBJECT", ["SELECTION::SINGLE"], obj)
+    cache.update("EDIT_MESH", ["MESH::IS_VERTEX_MODE"], obj)
 
-    assert not cache.is_stale("OBJECT", obj)
-    assert cache.get_tokens("OBJECT") == ["SELECTION::SINGLE"]
+    assert not cache.is_stale("EDIT_MESH", obj)
+    assert cache.get_tokens("EDIT_MESH") == ["MESH::IS_VERTEX_MODE"]
+    assert cache.is_stale("OBJECT")
 
 
 # The identity of the object is compared, not its name or its value.
 def test_tokens_are_stale_for_another_object(cache: ModuleType) -> None:
     obj = object()
-    cache.update("OBJECT", ["SELECTION::SINGLE"], obj)
+    cache.update("EDIT_MESH", ["MESH::IS_VERTEX_MODE"], obj)
 
-    assert cache.is_stale("OBJECT", object())
-    assert not cache.is_stale("OBJECT", None)
+    assert cache.is_stale("EDIT_MESH", object())
+    assert not cache.is_stale("EDIT_MESH", None)
 
 
 def test_marking_a_mode_stale_keeps_its_tokens_until_the_next_update(cache: ModuleType) -> None:
-    cache.update("OBJECT", ["SCENE::HAS_CAMERAS"])
-    cache.mark_stale("OBJECT")
+    cache.update("EDIT_MESH", ["MESH::HAS_EDGE_SEAMS"])
+    cache.mark_stale("EDIT_MESH")
 
-    assert cache.is_stale("OBJECT")
-    assert cache.get_tokens("OBJECT") == ["SCENE::HAS_CAMERAS"]
+    assert cache.is_stale("EDIT_MESH")
+    assert cache.get_tokens("EDIT_MESH") == ["MESH::HAS_EDGE_SEAMS"]
 
 
 def test_clearing_drops_every_modes_tokens(cache: ModuleType) -> None:
+    cache.update("EDIT_MESH", ["MESH::HAS_EDGE_SEAMS"])
     cache.update("OBJECT", ["SELECTION::NONE"])
     cache.mark_all_stale()
 
-    assert cache.is_stale("OBJECT") and cache.get_tokens("OBJECT") == ["SELECTION::NONE"]
+    assert cache.is_stale("EDIT_MESH") and cache.get_tokens("OBJECT") == ["SELECTION::NONE"]
 
     cache.clear()
 
-    assert cache.get_tokens("OBJECT") is None
+    assert cache.get_tokens("EDIT_MESH") is None and cache.get_tokens("OBJECT") is None
 
 
 def test_an_unknown_mode_is_always_stale_and_never_stored(cache: ModuleType) -> None:

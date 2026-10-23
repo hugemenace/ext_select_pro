@@ -19,6 +19,9 @@ from ..config.keymap import MODES, BINDINGS
 
 PIE_MODE_SECTIONS = (
     ("Object Mode", "object", "pie_show_object"),
+    ("Edit Mesh Mode — Vertex", "edit_mesh_vertex", "pie_show_edit_mesh_vertex"),
+    ("Edit Mesh Mode — Edge", "edit_mesh_edge", "pie_show_edit_mesh_edge"),
+    ("Edit Mesh Mode — Face", "edit_mesh_face", "pie_show_edit_mesh_face"),
 )
 
 NATIVE_MISSING = (
@@ -54,6 +57,7 @@ def draw_general(layout: UILayout, preferences: AddonPreferences) -> None:
     _draw_predictions_settings(split.column(), preferences)
     right = split.column()
     _draw_menu_settings(right, preferences)
+    _draw_modal_settings(right, preferences)
 
 
 def draw_pie_menu(layout: UILayout, preferences: AddonPreferences) -> None:
@@ -123,6 +127,7 @@ def _draw_predictions_settings(layout: UILayout, preferences: AddonPreferences) 
     col.separator()
     col.label(text="Skip Thresholds (ignored if automatic skipping is enabled):")
     col.prop(preferences, "predict_max_objects")
+    col.prop(preferences, "predict_max_polygons")
 
 
 def _draw_double_click_settings(layout: UILayout, preferences: AddonPreferences) -> None:
@@ -139,13 +144,33 @@ def _draw_double_click_settings(layout: UILayout, preferences: AddonPreferences)
     left.prop(preferences, "enable_double_click_object_operator")
     left.prop(preferences, "double_click_object_operator")
 
+    right = split.column(align=True)
+    right.use_property_split = True
+    right.use_property_decorate = False
+    right.prop(preferences, "enable_double_click_edit_mesh_operator")
+    right.prop(preferences, "double_click_edit_mesh_vertex_operator")
+    right.prop(preferences, "double_click_edit_mesh_edge_operator")
+    right.prop(preferences, "double_click_edit_mesh_face_operator")
+
     col.separator()
     col.prop(preferences, "remember_double_click_operator_settings")
     col.prop(preferences, "right_click_select")
 
 
+def _draw_modal_settings(layout: UILayout, preferences: AddonPreferences) -> None:
+    box = layout.box()
+    col = box.column(align=True)
+    col.label(text="Modal Settings:")
+    col.separator(factor=0.5)
+    col.prop(preferences, "modal_speed_control_key")
+    col.prop(preferences, "complete_on_mouse_release")
+    col.separator()
+    col.prop(preferences, "modal_speed")
+    col.prop(preferences, "modal_step_distance")
+
+
 TABS = (
-    ui.Tab("GENERAL", "General", "PREFERENCES", "Prediction and menu settings", draw_general),
+    ui.Tab("GENERAL", "General", "PREFERENCES", "Prediction, menu and modal settings", draw_general),
     ui.Tab("PIE_MENU", "Pie Menu", "MESH_CIRCLE", "The pie menu and its slots", draw_pie_menu),
     ui.Tab(
         "KEYMAP", "Keymap", "KEY_OPTION", "The shortcuts Select Pro binds, and the double-click operators", draw_keymap,

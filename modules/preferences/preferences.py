@@ -10,7 +10,7 @@
 
 
 from bpy.types import AddonPreferences, Context
-from bpy.props import BoolProperty, IntProperty, EnumProperty
+from bpy.props import BoolProperty, IntProperty, FloatProperty, EnumProperty
 
 from ... import HOST
 from .tabs import TABS
@@ -18,6 +18,8 @@ from ...common import ui, keymaps
 from ...common.host import package
 from ..config import operator_table
 from ...common.preferences import get_preferences
+from ...common.polling import SELECT_SIMILAR_TYPES
+from ..predict.operator_tables import OperatorEntry
 from ...common.preference_store import PreferenceStore
 
 
@@ -31,8 +33,45 @@ DOUBLE_CLICK_OBJECT_ITEMS = [
     ("SELECT_SHARED_DATA", "Select Shared Data", "Run select linked by object data operator"),
 ]
 
+DOUBLE_CLICK_EDIT_MESH_VERTEX_ITEMS = [
+    ("NOTHING", "Do Nothing", "Do nothing on double-click"),
+    ("SELECT_VERTICES_BY_PROXIMITY", "Select Vertices by Proximity", "Run select vertices by proximity operator"),
+    ("SELECT_VERTEX_LOOP", "Select Vertex Loop", "Run select vertex loop operator"),
+]
 
-def _build_pie_slot_items(mode_key: str) -> list[tuple[str, str, str]]:
+DOUBLE_CLICK_EDIT_MESH_EDGE_ITEMS = [
+    ("NOTHING", "Do Nothing", "Do nothing on double-click"),
+    ("SELECT_CONTIGUOUS_EDGE_PATH", "Select Contiguous Edge Path", "Run select contiguous edge path operator"),
+    ("SELECT_BOUNDED_EDGE_PATH", "Select Bounded Edge Path", "Run select bounded edge path operator"),
+    ("SELECT_CONNECTED_SIMILAR_EDGES", "Select Connected Similar Edges", "Run select connected similar edges operator"),
+    ("SELECT_EDGE_BOUNDARY", "Select Edge Boundary", "Run select edge boundary operator"),
+    ("SELECT_EDGE_STRIP", "Select Edge Strip", "Run select edge strip operator"),
+    ("SMART_EDGE_SELECT", "Smart Edge Select", "Run smart edge select operator"),
+    ("SELECT_EDGE_LOOP", "Select Edge Loop", "Run select edge loop operator"),
+]
+
+DOUBLE_CLICK_EDIT_MESH_FACE_ITEMS = [
+    ("NOTHING", "Do Nothing", "Do nothing on double-click"),
+    ("SELECT_FACE_SURFACE_PREDICTIVE", "Select Face Surface (Predictive)", "Run select face surface operator"),
+    ("SELECT_FACE_SURFACE_BOUNDED", "Select Face Surface (Bounded)", "Run select face surface operator"),
+    ("SELECT_SIMILAR_FACE_ISLANDS", "Select Similar Face Islands", "Run select similar face islands operator"),
+    ("SELECT_LINKED_ISLAND", "Select Linked Island", "Run select similar linked island operator"),
+    ("SELECT_FACE_LOOP", "Select Face Loop", "Run select face loop operator"),
+]
+
+
+# `mesh.select_similar` and `uv.select_similar` only accept some `type` values in each select
+# mode, so a pie for one select mode only offers the entries that set one of those values.
+def _works_in_select_mode(operator_entry: OperatorEntry, select_mode: str | None) -> bool:
+    types = SELECT_SIMILAR_TYPES.get(operator_entry["operator"])
+
+    if types is None or select_mode is None or "type" not in operator_entry["params"]:
+        return True
+
+    return operator_entry["params"]["type"] in types[select_mode]
+
+
+def _build_pie_slot_items(mode_key: str, select_mode: str | None = None) -> list[tuple[str, str, str]]:
     pinned = [
         ("NONE", "Empty", "Leave this slot empty"),
         ("MAIN_MENU", "Select Pro Menu", "Open the main Select Pro prediction menu"),
@@ -44,6 +83,9 @@ def _build_pie_slot_items(mode_key: str) -> list[tuple[str, str, str]]:
         for variant, operator_entry in variants.items():
             if operator_entry is None or not operator_entry.get("pie_menu_option", True):
                 continue
+
+            if not _works_in_select_mode(operator_entry, select_mode):
+                continue
             text = operator_entry.get("prediction_text", operator_entry["text"])
             operator_items.append((f"{category}__{variant}", text, operator_entry["operator"]))
 
@@ -53,6 +95,9 @@ def _build_pie_slot_items(mode_key: str) -> list[tuple[str, str, str]]:
 
 
 PIE_OBJECT_SLOT_ITEMS = _build_pie_slot_items("OBJECT")
+PIE_EDIT_MESH_VERTEX_SLOT_ITEMS = _build_pie_slot_items("EDIT_MESH", "VERTEX")
+PIE_EDIT_MESH_EDGE_SLOT_ITEMS = _build_pie_slot_items("EDIT_MESH", "EDGE")
+PIE_EDIT_MESH_FACE_SLOT_ITEMS = _build_pie_slot_items("EDIT_MESH", "FACE")
 
 
 def _keymaps_update(self: AddonPreferences, context: Context) -> None:
@@ -132,6 +177,14 @@ class SelectProPreferences(AddonPreferences):
         soft_max=1000000,
     )
 
+    predict_max_polygons: IntProperty(
+        name="Max polygons before skipping predictions",
+        description="Predictions are skipped in Edit Mesh Mode when the active mesh exceeds this polygon count",
+        default=10000,
+        min=1,
+        soft_max=1000000,
+    )
+
     enable_auto_prediction_threshold: BoolProperty(
         name="Enable automatic prediction skipping",
         description="Automatically reduce prediction thresholds when predictions take too long to run",
@@ -155,6 +208,38 @@ class SelectProPreferences(AddonPreferences):
         update=ui.require_reload,
     )
 
+    modal_speed: FloatProperty(
+        name="Modal Operator Sensitivity",
+        description="Adjust the sensitivity of modal operator functions (higher values = more sensitive/faster)",
+        default=0.1,
+        min=0.001,
+        max=10.0,
+    )
+
+    modal_step_distance: IntProperty(
+        name="Modal Step Distance",
+        description="Mouse distance in pixels required to trigger one selection step in modal operators",
+        default=50,
+        min=1,
+        soft_max=200,
+    )
+
+    modal_speed_control_key: EnumProperty(
+        name="Modal Speed Control Key",
+        description="Modifier key that slows down modal operators when held",
+        items=[
+            ("SHIFT", "Shift", ""),
+            ("CTRL", "Ctrl", ""),
+        ],
+        default="SHIFT",
+    )
+
+    complete_on_mouse_release: BoolProperty(
+        name="Complete on Mouse Release",
+        description="Finish modal operations when the left mouse button is released instead of when it is pressed",
+        default=False,
+    )
+
     enable_pie_menu: BoolProperty(
         name="Enable pie menu",
         description="Replace the Select Pro main menu with a configurable pie menu.",
@@ -163,6 +248,9 @@ class SelectProPreferences(AddonPreferences):
     )
 
     pie_show_object: BoolProperty(name="Object Mode", default=False, options={"SKIP_SAVE"})
+    pie_show_edit_mesh_vertex: BoolProperty(name="Edit Mesh Mode — Vertex", default=False, options={"SKIP_SAVE"})
+    pie_show_edit_mesh_edge: BoolProperty(name="Edit Mesh Mode — Edge", default=False, options={"SKIP_SAVE"})
+    pie_show_edit_mesh_face: BoolProperty(name="Edit Mesh Mode — Face", default=False, options={"SKIP_SAVE"})
 
     pie_object_slot_1: EnumProperty(name="West", items=PIE_OBJECT_SLOT_ITEMS, default="NONE")
     pie_object_slot_2: EnumProperty(name="East", items=PIE_OBJECT_SLOT_ITEMS, default="SP_SIMILAR_SIZE__DIMENSIONS")
@@ -175,10 +263,57 @@ class SelectProPreferences(AddonPreferences):
     pie_object_slot_7: EnumProperty(name="Southwest", items=PIE_OBJECT_SLOT_ITEMS, default="MAIN_MENU")
     pie_object_slot_8: EnumProperty(name="Southeast", items=PIE_OBJECT_SLOT_ITEMS, default="NONE")
 
+    pie_edit_mesh_vertex_slot_1: EnumProperty(name="West", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_vertex_slot_2: EnumProperty(
+        name="East", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="SP_VERTEX_PROXIMITY__ALL",
+    )
+    pie_edit_mesh_vertex_slot_3: EnumProperty(
+        name="South", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT",
+    )
+    pie_edit_mesh_vertex_slot_4: EnumProperty(
+        name="North", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="PREDICT_LIST",
+    )
+    pie_edit_mesh_vertex_slot_5: EnumProperty(name="Northwest", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_vertex_slot_6: EnumProperty(name="Northeast", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_vertex_slot_7: EnumProperty(
+        name="Southwest", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="MAIN_MENU",
+    )
+    pie_edit_mesh_vertex_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="NONE")
+
+    pie_edit_mesh_edge_slot_1: EnumProperty(name="West", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_edge_slot_2: EnumProperty(
+        name="East", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="SP_EDGE_BOUNDARY__DEFAULT",
+    )
+    pie_edit_mesh_edge_slot_3: EnumProperty(
+        name="South", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT",
+    )
+    pie_edit_mesh_edge_slot_4: EnumProperty(name="North", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="PREDICT_LIST")
+    pie_edit_mesh_edge_slot_5: EnumProperty(name="Northwest", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_edge_slot_6: EnumProperty(name="Northeast", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_edge_slot_7: EnumProperty(name="Southwest", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="MAIN_MENU")
+    pie_edit_mesh_edge_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="NONE")
+
+    pie_edit_mesh_face_slot_1: EnumProperty(name="West", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_face_slot_2: EnumProperty(name="East", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_face_slot_3: EnumProperty(
+        name="South", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT",
+    )
+    pie_edit_mesh_face_slot_4: EnumProperty(name="North", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="PREDICT_LIST")
+    pie_edit_mesh_face_slot_5: EnumProperty(name="Northwest", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_face_slot_6: EnumProperty(name="Northeast", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_face_slot_7: EnumProperty(name="Southwest", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="MAIN_MENU")
+    pie_edit_mesh_face_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="NONE")
+
     pie_predict_list_limit: IntProperty(name="Predictions List Limit", default=12, min=1, max=12)
 
     enable_double_click_object_operator: BoolProperty(
         name="Enable Double-Click in Object Mode",
+        default=True,
+        update=_keymaps_update,
+    )
+
+    enable_double_click_edit_mesh_operator: BoolProperty(
+        name="Enable Double-Click in Edit Mesh Mode",
         default=True,
         update=_keymaps_update,
     )
@@ -194,6 +329,27 @@ class SelectProPreferences(AddonPreferences):
         description="Operator to execute when double-clicking an object in object mode",
         items=DOUBLE_CLICK_OBJECT_ITEMS,
         default="SELECT_SIMILAR_DIMENSION",
+    )
+
+    double_click_edit_mesh_vertex_operator: EnumProperty(
+        name="Vertex",
+        description="Operator to execute when double-clicking a vertex in edit mode",
+        items=DOUBLE_CLICK_EDIT_MESH_VERTEX_ITEMS,
+        default="SELECT_VERTICES_BY_PROXIMITY",
+    )
+
+    double_click_edit_mesh_edge_operator: EnumProperty(
+        name="Edge",
+        description="Operator to execute when double-clicking an edge in edit mode",
+        items=DOUBLE_CLICK_EDIT_MESH_EDGE_ITEMS,
+        default="SMART_EDGE_SELECT",
+    )
+
+    double_click_edit_mesh_face_operator: EnumProperty(
+        name="Face",
+        description="Operator to execute when double-clicking a face in edit mode",
+        items=DOUBLE_CLICK_EDIT_MESH_FACE_ITEMS,
+        default="SELECT_FACE_SURFACE_PREDICTIVE",
     )
 
     def draw(self, context: Context) -> None:

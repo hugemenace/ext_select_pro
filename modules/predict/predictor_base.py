@@ -10,15 +10,18 @@
 
 
 from typing import TypedDict
+from bmesh.types import BMesh
 from collections.abc import Iterable
 from bpy.types import Object, Context
 
 
+# The data each predictor reads. Only the data for the current mode is set, and the rest is `None`.
 class PredictionMetadata(TypedDict):
     context_object: Object | None
     active_object: Object | None
     selected_objects: list[Object]
     view_layer_objects: list[Object]
+    bmesh_object: BMesh | None
 
 
 class PredictorBase:

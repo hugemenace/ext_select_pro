@@ -17,11 +17,13 @@ from ...common.keymaps import Key, Mode, Value, Binding
 
 MODES = (
     Mode("Object Mode", "Object Mode", "OBJECT_DATAMODE"),
+    Mode("Mesh", "Edit Mesh Mode", "EDITMODE_HLT"),
 )
 
 # Each keymap's double-click operator, and the preference that switches it on.
 DOUBLE_CLICK_OPERATORS = (
     ("Object Mode", "object.select_pro_double_click", "enable_double_click_object_operator"),
+    ("Mesh", "mesh.select_pro_double_click", "enable_double_click_edit_mesh_operator"),
 )
 
 

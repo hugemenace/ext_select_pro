@@ -16,7 +16,7 @@ from bpy.types import Menu, Context
 from ..preferences.preferences import select_pro_preferences
 
 
-CONTEXT_MENUS = (bpy.types.VIEW3D_MT_object_context_menu,)
+CONTEXT_MENUS = (bpy.types.VIEW3D_MT_object_context_menu, bpy.types.VIEW3D_MT_edit_mesh_context_menu)
 
 
 def context_menu(self: Menu, context: Context) -> None:

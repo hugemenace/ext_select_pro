@@ -19,6 +19,13 @@ from ...common.host import Icon
 # A token, or a list or tuple of tokens that must all be present.
 TokenMatch = str | list[str] | tuple[str, ...]
 
+# Icons added in Blender 5.0, which the 4.5 stubs do not have. Below 5.0,
+# version patches replace these icons or remove the entries that use them.
+EDGE_BEVEL_ICON = cast(Icon, "EDGE_BEVEL")
+EDGE_CREASE_ICON = cast(Icon, "EDGE_CREASE")
+EDGE_SEAM_ICON = cast(Icon, "EDGE_SEAM")
+EDGE_SHARP_ICON = cast(Icon, "EDGE_SHARP")
+
 VERSION_PARTS = 3
 # Higher than any part of a real Blender version.
 LATEST_PART = 999

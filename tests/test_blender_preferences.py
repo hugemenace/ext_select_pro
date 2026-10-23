@@ -17,7 +17,7 @@ from tooling.lib.blender_session import Session, run
 
 PREFERENCES_FILE = "select_pro_preferences.json"
 
-KEYMAPS = ["Object Mode"]
+KEYMAPS = ["Object Mode", "Mesh"]
 
 # Only the add-on's own items are listed: the ones that call its menus or its double-click operators.
 ACTIVE_BINDINGS = """
@@ -53,6 +53,25 @@ scenes.record("restored", [getattr(preferences, name) for name in names])
     assert saved["preferences"]["double_click_object_operator"] == "SELECT_SIMILAR_NAME"
 
 
+# A select mode's pie slots only offer the items whose `type` that select mode accepts.
+def test_a_slot_saved_with_an_item_its_select_mode_does_not_offer_keeps_its_default(
+    blender: Session, tmp_path: Path,
+) -> None:
+    saved = {
+        "pie_edit_mesh_vertex_slot_2": "SIMILAR__FACE_AREA",
+        "pie_edit_mesh_face_slot_4": "SIMILAR__FACE_AREA",
+    }
+    script = f"""
+scenes.record("slots", {{name: getattr(scenes.preferences(), name) for name in {list(saved)}}})
+"""
+    outcome = run(blender, script, tmp_path, {PREFERENCES_FILE: json.dumps({"preferences": saved})})
+
+    assert outcome.results["slots"] == {
+        "pie_edit_mesh_vertex_slot_2": "SP_VERTEX_PROXIMITY__ALL",
+        "pie_edit_mesh_face_slot_4": "SIMILAR__FACE_AREA",
+    }
+
+
 # The menu key opens the pie menu instead of the main menu, the double-click bindings move to the
 # mouse button that selects, and a mode's double-click bindings switch off with its preference.
 def test_preferences_switch_the_keymap_items(blender: Session, tmp_path: Path) -> None:
@@ -61,7 +80,7 @@ preferences = scenes.preferences()
 scenes.record("default", active_bindings())
 preferences.enable_pie_menu = True
 preferences.right_click_select = True
-preferences.enable_double_click_object_operator = False
+preferences.enable_double_click_edit_mesh_operator = False
 scenes.record("switched", active_bindings())
 """
     outcome = run(blender, script, tmp_path)
@@ -73,7 +92,7 @@ scenes.record("switched", active_bindings())
 
 
 def bindings(menu_operator: str, menu: str, button: str, double_click_keymaps: list[str]) -> list[list[str | bool]]:
-    dispatches = {"Object Mode": "object"}
+    dispatches = {"Object Mode": "object", "Mesh": "mesh"}
     menus = [
         [keymap, menu_operator, menu, "A", value, False] for keymap in KEYMAPS for value in ("PRESS", "DOUBLE_CLICK")
     ]

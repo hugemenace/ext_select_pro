@@ -34,7 +34,7 @@ items = [
 registered["keymap items"] = sorted(
     item for item in items if item[2].startswith("SELECT_PRO_") or item[1].endswith(".select_pro_double_click")
 )
-menus = [bpy.types.VIEW3D_MT_object_context_menu]
+menus = [bpy.types.VIEW3D_MT_object_context_menu, bpy.types.VIEW3D_MT_edit_mesh_context_menu]
 registered["appended"] = {menu.__name__: scenes.appended_draws(menu) for menu in menus}
 scenes.record("version", "{}.{}".format(*bpy.app.version))
 scenes.record("registered", registered)
@@ -57,7 +57,7 @@ def test_the_context_menu_entries_follow_the_preference(blender: Session, tmp_pa
     script = """
 import bpy
 import addon_utils
-menus = [bpy.types.VIEW3D_MT_object_context_menu]
+menus = [bpy.types.VIEW3D_MT_object_context_menu, bpy.types.VIEW3D_MT_edit_mesh_context_menu]
 appended = lambda: [len(scenes.appended_draws(menu)) for menu in menus]
 scenes.preferences().enable_context_menu = True
 scenes.record("before reloading", appended())
@@ -71,10 +71,11 @@ scenes.record("disabled", appended())
     results = run(blender, script, tmp_path).results
     drawn = results["drawn"]
 
-    assert [results["before reloading"], results["after reloading"], results["disabled"]] == [[0], [1], [0]]
+    assert [results["before reloading"], results["after reloading"], results["disabled"]] == [[0, 0], [1, 1], [0, 0]]
     assert drawn["problems"] == []
     assert {name: state for name, state in drawn["drawn"].items() if name.startswith("VIEW3D_MT_")} == {
         "VIEW3D_MT_object_context_menu context_menu": "drawn",
+        "VIEW3D_MT_edit_mesh_context_menu context_menu": "drawn",
     }
 
 

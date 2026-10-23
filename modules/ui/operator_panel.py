@@ -25,6 +25,7 @@ LABEL = f"Operators — Select Pro v{version_string(HOST.metadata)}"
 OPERATOR_BUTTON_SCALE = 1.2
 
 OBJ_OPERATORS = operator_table.OPERATORS["OBJECT"]
+MESH_OPERATORS = operator_table.OPERATORS["EDIT_MESH"]
 
 
 class Subgroup(TypedDict):
@@ -59,6 +60,39 @@ GROUPS: list[Group] = [
                     OBJ_OPERATORS["SP_SIMILAR_NAME"]["DEFAULT"],
                     OBJ_OPERATORS["SP_SIMILAR_SIZE"]["DIMENSIONS"],
                     OBJ_OPERATORS["SP_SIMILAR_SIZE"]["VOLUME"],
+                ],
+            },
+        ],
+    },
+    {
+        "label": "Edit Mesh Mode",
+        "subgroups": [
+            {
+                "label": "Vertices",
+                "operators": [
+                    MESH_OPERATORS["SP_VERTEX_PROXIMITY"]["CONNECTED"],
+                    MESH_OPERATORS["SP_VERTEX_PROXIMITY"]["ALL"],
+                ],
+            },
+            {
+                "label": "Edges",
+                "operators": [
+                    MESH_OPERATORS["SP_EDGE_BOUNDARY"]["DEFAULT"],
+                    MESH_OPERATORS["SP_EDGE_CONTIGUOUS_PATH"]["IGNORE_MARKS"],
+                    MESH_OPERATORS["SP_EDGE_CONTIGUOUS_PATH"]["USE_MARKS"],
+                    MESH_OPERATORS["SP_EDGE_CONNECTED_SIMILAR"]["BEVEL"],
+                    MESH_OPERATORS["SP_EDGE_CONNECTED_SIMILAR"]["CREASE"],
+                    MESH_OPERATORS["SP_EDGE_CONNECTED_SIMILAR"]["SEAM"],
+                    MESH_OPERATORS["SP_EDGE_CONNECTED_SIMILAR"]["SHARP"],
+                ],
+            },
+            {
+                "label": "Faces",
+                "operators": [
+                    MESH_OPERATORS["SP_FACE_SURFACE"]["PREDICTIVE"],
+                    MESH_OPERATORS["SP_FACE_SURFACE"]["BOUNDED"],
+                    MESH_OPERATORS["SP_FACE_SIMILAR_ISLANDS"]["DEFAULT"],
+                    MESH_OPERATORS["SP_FACE_SIMILAR_ISLANDS"]["EXACT"],
                 ],
             },
         ],

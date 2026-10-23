@@ -14,6 +14,7 @@ from tests.native_module import native as _native
 
 
 ObjectAnalyser = _native.ObjectAnalyser
+EditMeshAnalyser = _native.EditMeshAnalyser
 strip_common_affixes = _native.strip_common_affixes
 levenshtein_distance = _native.levenshtein_distance
 
@@ -22,3 +23,11 @@ SELECTION = _tokens.SELECTION
 SCENE = _tokens.SCENE
 OBJECTS = _tokens.OBJECTS
 HIERARCHY = _tokens.HIERARCHY
+MESH = _tokens.MESH
+VERTICES = _tokens.VERTICES
+EDGES = _tokens.EDGES
+FACES = _tokens.FACES
+
+MODE_VERT = 1
+MODE_EDGE = 2
+MODE_FACE = 4

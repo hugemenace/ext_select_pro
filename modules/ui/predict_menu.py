@@ -19,9 +19,12 @@ from .object_menu import MENU_ITEMS as OBJ_MENU_ITEMS
 from ..predict.predictor_obj import NativeObjPredictor
 from ..predict.predict_menu_base import PredictMenuBase
 from ..preferences.preferences import select_pro_preferences
+from .edit_mesh_menu import MENU_ITEMS as EDIT_MESH_MENU_ITEMS
+from ..predict.predictor_edit_mesh import NativeEditMeshPredictor
 
 
 object_mode_predictor = NativeObjPredictor()
+edit_mesh_mode_predictor = NativeEditMeshPredictor()
 
 
 def create_pinned_items(mode: str) -> list[MenuItem]:
@@ -48,6 +51,15 @@ class SELECT_PRO_MT_predict(PredictMenuBase):
             "predictor": object_mode_predictor,
             "submenus": [
                 {"idname": "SELECT_PRO_MT_blender_obj", "label": "Object Selection...", "items": OBJ_MENU_ITEMS},
+            ],
+        },
+        "EDIT_MESH": {
+            "predictor": edit_mesh_mode_predictor,
+            "submenus": [
+                {
+                    "idname": "SELECT_PRO_MT_blender_edit_mesh", "label": "Mesh Selection...",
+                    "items": EDIT_MESH_MENU_ITEMS,
+                },
             ],
         },
     }

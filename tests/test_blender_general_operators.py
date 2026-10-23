@@ -34,6 +34,14 @@ hidden.hide_set(True)
 unselectable.hide_select = True
 scenes.make_active([first])
 toggle_twice("objects", scene.selected_objects)
+scenes.clear_scene()
+
+grid = scene.grid("Grid", 2, 2)
+scenes.edit([grid])
+scene.select(grid, "VERTEX", [0])
+toggle_twice("mesh vertices", lambda: scene.selection(grid, "VERTEX"))
+scenes.leave_edit()
+
 scenes.record("cases", cases)
 """
 
@@ -44,6 +52,7 @@ def test_smart_select_toggle_selects_everything_then_nothing_in_each_mode(blende
     assert outcome.errors == []
     assert outcome.results["cases"] == {
         "objects": [["First", "Second"], []],
+        "mesh vertices": [list(range(9)), []],
     }
 
 

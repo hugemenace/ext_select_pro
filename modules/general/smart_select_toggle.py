@@ -10,14 +10,17 @@
 
 
 import bpy
+import bmesh
 
-from bpy.types import Context
+from bpy.types import Object, Context
+from bmesh.types import BMesh, BMVert, BMEdge, BMFace
 
 from ... import HOST
+from ...common import meshes
 from ...common.errors import report_error
 from ..lib.polling import SELECTION_TOGGLE
 from ...common.operators import OperatorResult
-from ...common.polling import get_mode, poll_with_message
+from ...common.polling import get_mode, get_mesh_select_mode, poll_with_message
 
 
 class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
@@ -37,6 +40,9 @@ class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
             if mode == "OBJECT":
                 return self._execute_object(context)
 
+            if mode == "EDIT_MESH":
+                return self._execute_edit_mesh(context)
+
             return {"CANCELLED"}
         except Exception as exc:
             report_error(context, HOST, exc)
@@ -50,6 +56,30 @@ class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
 
         for obj in objects:
             obj.select_set(not all_selected)
+
+        return {"FINISHED"}
+
+    def _execute_edit_mesh(self, context: Context) -> OperatorResult:
+        select_mode = get_mesh_select_mode(context)
+        obj_bm_elements: list[tuple[Object, BMesh, list[BMVert | BMEdge | BMFace]]] = []
+
+        for obj in context.objects_in_mode:
+            bm = meshes.edit_bmesh(obj, update_normals=False, ensure_lookup_tables=False)
+            elements = [element for element in meshes.select_mode_elements(bm, select_mode) if not element.hide]
+            obj_bm_elements.append((obj, bm, elements))
+
+        all_selected = all(element.select for _, _, elements in obj_bm_elements for element in elements)
+
+        for obj, bm, elements in obj_bm_elements:
+            if all_selected:
+                for element in elements:
+                    element.select = False
+                bm.select_history.clear()
+            else:
+                for element in elements:
+                    element.select = True
+            bm.select_flush_mode()
+            bmesh.update_edit_mesh(meshes.get_object_mesh(obj), loop_triangles=False)
 
         return {"FINISHED"}
 
