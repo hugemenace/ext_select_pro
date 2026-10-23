@@ -62,6 +62,27 @@ impl TestMesh {
         Self::new(positions, faces)
     }
 
+    // The quads are one unit tall and have the given widths. Vertex `column` is
+    // on the bottom edge, and vertex `widths.len() + 1 + column` is above it.
+    pub fn strip(widths: &[f64]) -> Self {
+        let width = widths.len() + 1;
+        let xs: Vec<f64> = std::iter::once(0.0)
+            .chain(widths.iter().scan(0.0, |x, &step| {
+                *x += step;
+                Some(*x)
+            }))
+            .collect();
+        let positions = [0.0, 1.0]
+            .iter()
+            .flat_map(|&y| xs.iter().map(move |&x| [x, y, 0.0]))
+            .collect();
+        let faces = (0..widths.len())
+            .map(|column| vec![column, column + 1, width + column + 1, width + column])
+            .collect();
+
+        Self::new(positions, faces)
+    }
+
     // The faces point outwards, in the order bottom, top, front, right, back, left.
     pub fn cuboid(min: [f64; 3], max: [f64; 3]) -> Self {
         let positions = (0..8)
@@ -117,6 +138,14 @@ impl TestMesh {
             .collect();
 
         Self::new(positions, faces)
+    }
+
+    pub fn scaled(mut self, factor: f64) -> Self {
+        for position in &mut self.positions {
+            *position = vector_scale(*position, factor);
+        }
+
+        self
     }
 
     pub fn flipped(mut self) -> Self {
@@ -271,6 +300,21 @@ impl TestMesh {
                     .sum();
 
                 total / count as f64
+            })
+            .collect()
+    }
+
+    pub fn vert_normals(&self) -> Vec<[f64; 3]> {
+        let face_normals = self.face_normals();
+
+        self.vert_faces()
+            .into_iter()
+            .map(|faces| {
+                let sum = faces
+                    .iter()
+                    .fold([0.0; 3], |sum, &face| vector_add(sum, face_normals[face]));
+
+                vector_normalize(sum).unwrap_or([0.0; 3])
             })
             .collect()
     }

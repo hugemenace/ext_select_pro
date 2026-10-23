@@ -18,12 +18,15 @@ from ..predict.simple_menu_base import MenuItem, SimpleMenuBase
 
 
 MORE_LESS_OPERATORS = operator_table.OPERATORS["POSE"]["MORE_LESS"]
+PARENT_CHILD_OPERATORS = operator_table.OPERATORS["POSE"]["SP_SELECT_PARENT_CHILD"]
 
 MENU_ITEMS: list[MenuItem] = [
     ("operator", MORE_LESS_OPERATORS["PARENT"]),
     ("operator", MORE_LESS_OPERATORS["CHILD"]),
     ("operator", MORE_LESS_OPERATORS["EXTEND_PARENT"]),
     ("operator", MORE_LESS_OPERATORS["EXTEND_CHILD"]),
+    ("separator", None),
+    ("operator", PARENT_CHILD_OPERATORS["DEFAULT"]),
 ]
 
 

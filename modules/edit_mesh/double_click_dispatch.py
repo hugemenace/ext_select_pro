@@ -71,6 +71,11 @@ class MESH_OT_select_pro_double_click(bpy.types.Operator):
                     "mesh.select_pro_select_grow_shrink", "INVOKE_DEFAULT", face_step=True,
                     invoked_via_double_click=True,
                 )
+            case "SELECT_SIMILAR_ELEMENT":
+                return run_operator(
+                    "mesh.select_pro_select_similar_element", "INVOKE_DEFAULT", check_connected=2,
+                    invoked_via_double_click=True,
+                )
             case "SELECT_VERTEX_LOOP":
                 result = run_operator("mesh.loop_select", "INVOKE_DEFAULT", extend=self._shift)
                 bpy.ops.ed.undo_push(message="Select Loop")
@@ -118,6 +123,11 @@ class MESH_OT_select_pro_double_click(bpy.types.Operator):
                 return run_operator(
                     "mesh.select_pro_smart_select_edges", "INVOKE_DEFAULT", invoked_via_double_click=True,
                 )
+            case "SELECT_SIMILAR_ELEMENT":
+                return run_operator(
+                    "mesh.select_pro_select_similar_element", "INVOKE_DEFAULT", check_connected=2,
+                    invoked_via_double_click=True,
+                )
             case "SELECT_EDGE_LOOP":
                 result = run_operator("mesh.loop_select", "INVOKE_DEFAULT", extend=self._shift)
                 bpy.ops.ed.undo_push(message="Select Loop")
@@ -160,6 +170,11 @@ class MESH_OT_select_pro_double_click(bpy.types.Operator):
                 return run_operator(
                     "mesh.select_pro_select_similar_face_direction", "INVOKE_DEFAULT", angle_tolerance=radians(5),
                     connected_only=True, mirror_x=False, mirror_y=False, mirror_z=False, invoked_via_double_click=True,
+                )
+            case "SELECT_SIMILAR_ELEMENT":
+                return run_operator(
+                    "mesh.select_pro_select_similar_element", "INVOKE_DEFAULT", check_connected=2,
+                    invoked_via_double_click=True,
                 )
             case "SELECT_FACE_LOOP":
                 result = run_operator("mesh.loop_select", "INVOKE_DEFAULT", extend=self._shift)

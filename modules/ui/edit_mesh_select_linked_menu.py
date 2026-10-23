@@ -26,6 +26,7 @@ MENU_ITEMS: list[MenuItem] = [
     ("operator", LINKED_OPERATORS["SHORTEST_PATH"]),
     ("operator", LINKED_OPERATORS["FLAT_FACES"]),
     ("separator", None),
+    ("operator", EDIT_MESH_OPERATORS["SP_FLOOD_FILL"]["DEFAULT"]),
     ("operator", (EDIT_MESH_OPERATORS["SP_EDGE_CONTIGUOUS_PATH"]["DEFAULT"], ctx_is_edit_mesh_edge_mode)),
     ("operator", (EDIT_MESH_OPERATORS["SP_EDGE_BOUNDARY"]["DEFAULT"], ctx_is_edit_mesh_edge_mode)),
     ("operator", (EDIT_MESH_OPERATORS["SP_EDGE_CONNECTED_SIMILAR"]["CREASE"], ctx_is_edit_mesh_edge_mode)),

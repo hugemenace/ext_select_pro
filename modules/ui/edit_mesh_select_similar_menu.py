@@ -46,6 +46,7 @@ MENU_ITEMS: list[MenuItem] = [
     ("operator", (SIMILAR_OPERATORS["FACE_FREESTYLE"], ctx_is_edit_mesh_face_mode)),
     ("separator", None),
     ("operator", SIMILAR_OPERATORS["FACE_REGIONS"]),
+    ("operator", EDIT_MESH_OPERATORS["SP_SIMILAR_ELEMENT"]["DEFAULT"]),
     ("separator", ctx_is_edit_mesh_face_mode),
     ("operator", (EDIT_MESH_OPERATORS["SP_FACE_SURFACE"]["PREDICTIVE"], ctx_is_edit_mesh_face_mode)),
     ("operator", (EDIT_MESH_OPERATORS["SP_FACE_SURFACE"]["BOUNDED"], ctx_is_edit_mesh_face_mode)),

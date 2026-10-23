@@ -119,6 +119,14 @@ POSE_OPERATORS: ModeOperators = {
             match_tokens=[SELECTION.SUBSET],
         ),
     },
+    "SP_SELECT_PARENT_CHILD": {
+        "DEFAULT": make_operator_entry(
+            "armature.select_pro_select_parent_child", "Parent/Child", "CON_CHILDOF", 200,
+            params={}, prediction_text=None,
+            match_tokens=[SELECTION.SUBSET],
+            invoke=True, prediction_invoke=True,
+        ),
+    },
     "SP_SMART_SELECT_TOGGLE": {
         "DEFAULT": make_operator_entry(
             "view3d.select_pro_toggle_selection", "All/None", "RESTRICT_SELECT_OFF", 0,

@@ -26,6 +26,7 @@ OPERATOR_BUTTON_SCALE = 1.2
 
 OBJ_OPERATORS = operator_table.OPERATORS["OBJECT"]
 MESH_OPERATORS = operator_table.OPERATORS["EDIT_MESH"]
+ARMATURE_OPERATORS = operator_table.OPERATORS["EDIT_ARMATURE"]
 
 
 class Subgroup(TypedDict):
@@ -71,6 +72,8 @@ GROUPS: list[Group] = [
                 "label": "General",
                 "operators": [
                     MESH_OPERATORS["SP_GROW_SHRINK"]["DEFAULT"],
+                    MESH_OPERATORS["SP_SIMILAR_ELEMENT"]["DEFAULT"],
+                    MESH_OPERATORS["SP_FLOOD_FILL"]["DEFAULT"],
                 ],
             },
             {
@@ -100,6 +103,17 @@ GROUPS: list[Group] = [
                     MESH_OPERATORS["SP_FACE_SIMILAR_DIRECTION"]["DEFAULT"],
                     MESH_OPERATORS["SP_FACE_SIMILAR_ISLANDS"]["DEFAULT"],
                     MESH_OPERATORS["SP_FACE_SIMILAR_ISLANDS"]["EXACT"],
+                ],
+            },
+        ],
+    },
+    {
+        "label": "Armature/Pose Mode",
+        "subgroups": [
+            {
+                "label": "General",
+                "operators": [
+                    ARMATURE_OPERATORS["SP_SELECT_PARENT_CHILD"]["DEFAULT"],
                 ],
             },
         ],

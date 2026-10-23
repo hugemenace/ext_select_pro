@@ -137,6 +137,26 @@ case("in world space", scaled, "VERTEX", [12], operator, radius=1.0)
     }
 
 
+def test_similar_elements_match_the_active_elements_shape(blender: Session, tmp_path: Path) -> None:
+    body = SHAPES + """
+operator = "mesh.select_pro_select_similar_element"
+case("faces", shapes, "FACE", [1], operator)
+case("faces facing the same way", shapes, "FACE", [1], operator, check_connected=0, use_orientation=True)
+case("a patch of faces", shapes, "FACE", [2, 1], operator)
+case("edges", shapes, "EDGE", [(0, 1)], operator)
+case("vertices", shapes, "VERTEX", [0], operator)
+"""
+    box_short_edges = [[16, 18], [16, 20], [17, 19], [17, 21], [18, 22], [19, 23], [20, 22], [21, 23]]
+
+    assert run_cases(blender, tmp_path, body) == {
+        "faces": [*range(12), 15, 17],
+        "faces facing the same way": [1, 7],
+        "a patch of faces": list(range(12)),
+        "edges": [*CUBE_EDGES, *[[first + 8, second + 8] for first, second in CUBE_EDGES], *box_short_edges],
+        "vertices": list(range(16)),
+    }
+
+
 def test_similar_direction_matches_face_normals(blender: Session, tmp_path: Path) -> None:
     body = SHAPES + """
 grid = scene.grid("Grid", 4, 4)
@@ -288,4 +308,23 @@ case("open edge", grid, "EDGE", [(0, 1)], operator)
     assert run_cases(blender, tmp_path, body) == {
         "marked edge": [[10, 11], [11, 12], [12, 13], [13, 14]],
         "open edge": GRID_BOUNDARY,
+    }
+
+
+# The selected elements other than the active one are barriers, and they stay selected.
+def test_flood_fill_stops_at_the_selection(blender: Session, tmp_path: Path) -> None:
+    body = """
+grid = scene.grid("Grid", 4, 4)
+operator = "mesh.select_pro_select_flood_fill"
+case("faces", grid, "FACE", [2, 6, 10, 14, 0], operator)
+case("vertices", grid, "VERTEX", [2, 7, 12, 17, 22, 0], operator)
+case("edges", grid, "EDGE", [(2, 7), (7, 12), (12, 17), (17, 22), (0, 1)], operator)
+"""
+    left = [[row * 5, row * 5 + 1] for row in range(5)] + [[row * 5 + 1, row * 5 + 2] for row in range(5)]
+    left += [[row * 5 + column, row * 5 + column + 5] for row in range(4) for column in (0, 1, 2)]
+
+    assert run_cases(blender, tmp_path, body) == {
+        "faces": [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14],
+        "vertices": [0, 1, 2, 5, 6, 7, 10, 11, 12, 15, 16, 17, 20, 21, 22],
+        "edges": sorted(left),
     }

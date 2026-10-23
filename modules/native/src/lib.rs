@@ -11,16 +11,20 @@
 use pyo3::prelude::*;
 
 mod contiguous_path;
+mod edge_similar_element;
 mod face_direction;
 mod face_islands;
+mod face_similar_element;
 mod face_surface;
 mod grow_shrink;
 mod predict;
 mod quad_loop;
+mod similar_element;
 #[cfg(test)]
 mod test_meshes;
 mod vector;
 mod vertex_proximity;
+mod vertex_similar_element;
 
 #[pyfunction]
 fn version() -> &'static str {
@@ -33,9 +37,12 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<contiguous_path::ContiguousEdgeMesh>()?;
     module.add_class::<grow_shrink::MeshTopology>()?;
     module.add_class::<face_islands::FaceIslands>()?;
+    module.add_class::<face_similar_element::FaceSimilarElement>()?;
+    module.add_class::<edge_similar_element::EdgeSimilarElement>()?;
     module.add_class::<face_surface::FaceSurface>()?;
     module.add_class::<vertex_proximity::VertexProximity>()?;
     module.add_class::<face_direction::FaceDirection>()?;
+    module.add_class::<vertex_similar_element::VertexSimilarElement>()?;
     module.add_class::<predict::obj_analysis::ObjectAnalyser>()?;
     module.add_function(wrap_pyfunction!(predict::obj_analysis::strip_common_affixes, module)?)?;
     module.add_function(wrap_pyfunction!(predict::obj_analysis::levenshtein_distance, module)?)?;

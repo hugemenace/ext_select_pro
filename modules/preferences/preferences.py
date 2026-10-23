@@ -37,6 +37,7 @@ DOUBLE_CLICK_EDIT_MESH_VERTEX_ITEMS = [
     ("NOTHING", "Do Nothing", "Do nothing on double-click"),
     ("SELECT_VERTICES_BY_PROXIMITY", "Select Vertices by Proximity", "Run select vertices by proximity operator"),
     ("SELECT_GROW_SHRINK", "Select Grow/Shrink", "Run select grow/shrink operator"),
+    ("SELECT_SIMILAR_ELEMENT", "Select Similar Vertices", "Run select select similar element operator"),
     ("SELECT_VERTEX_LOOP", "Select Vertex Loop", "Run select vertex loop operator"),
 ]
 
@@ -49,6 +50,7 @@ DOUBLE_CLICK_EDIT_MESH_EDGE_ITEMS = [
     ("SELECT_EDGE_STRIP", "Select Edge Strip", "Run select edge strip operator"),
     ("SELECT_GROW_SHRINK", "Select Grow/Shrink", "Run select grow/shrink operator"),
     ("SMART_EDGE_SELECT", "Smart Edge Select", "Run smart edge select operator"),
+    ("SELECT_SIMILAR_ELEMENT", "Select Similar Edges", "Run select select similar element operator"),
     ("SELECT_EDGE_LOOP", "Select Edge Loop", "Run select edge loop operator"),
 ]
 
@@ -60,6 +62,7 @@ DOUBLE_CLICK_EDIT_MESH_FACE_ITEMS = [
     ("SELECT_LINKED_ISLAND", "Select Linked Island", "Run select similar linked island operator"),
     ("SELECT_GROW_SHRINK", "Select Grow/Shrink", "Run select grow/shrink operator"),
     ("SELECT_FACE_DIRECTION", "Select Face Direction", "Run select select face direction operator"),
+    ("SELECT_SIMILAR_ELEMENT", "Select Similar Faces", "Run select select similar element operator"),
     ("SELECT_FACE_LOOP", "Select Face Loop", "Run select face loop operator"),
 ]
 
@@ -79,6 +82,7 @@ DOUBLE_CLICK_EDIT_ARMATURE_ITEMS = [
     ("SELECT_SIMILAR_SUFFIX", "Select Similar Bones by Suffix", "Run select similar operator"),
     ("SELECT_SIMILAR_COLOR", "Select Similar Bones by Color", "Run select similar operator"),
     ("SELECT_SIMILAR_COLLECTION", "Select Similar Bones by Collection", "Run select similar operator"),
+    ("SELECT_PARENT_CHILD", "Select Parent/Child", "Run parent/child operator"),
 ]
 
 DOUBLE_CLICK_POSE_ITEMS = [
@@ -86,6 +90,7 @@ DOUBLE_CLICK_POSE_ITEMS = [
     ("SELECT_LINKED", "Select Linked Bones (Chain)", "Run select linked operator"),
     ("SELECT_SIMILAR_COLOR", "Select Similar Bones by Color", "Run select similar operator"),
     ("SELECT_SIMILAR_COLLECTION", "Select Similar Bones by Collection", "Run select similar operator"),
+    ("SELECT_PARENT_CHILD", "Select Parent/Child", "Run parent/child operator"),
 ]
 
 
@@ -328,7 +333,9 @@ class SelectProPreferences(AddonPreferences):
     pie_object_slot_7: EnumProperty(name="Southwest", items=PIE_OBJECT_SLOT_ITEMS, default="MAIN_MENU")
     pie_object_slot_8: EnumProperty(name="Southeast", items=PIE_OBJECT_SLOT_ITEMS, default="MANAGE_SELECTIONS")
 
-    pie_edit_mesh_vertex_slot_1: EnumProperty(name="West", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_vertex_slot_1: EnumProperty(
+        name="West", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="SP_SIMILAR_ELEMENT__DEFAULT",
+    )
     pie_edit_mesh_vertex_slot_2: EnumProperty(
         name="East", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="SP_VERTEX_PROXIMITY__ALL",
     )
@@ -347,7 +354,9 @@ class SelectProPreferences(AddonPreferences):
         name="Southeast", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="MANAGE_SELECTIONS",
     )
 
-    pie_edit_mesh_edge_slot_1: EnumProperty(name="West", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_edge_slot_1: EnumProperty(
+        name="West", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="SP_SIMILAR_ELEMENT__DEFAULT",
+    )
     pie_edit_mesh_edge_slot_2: EnumProperty(
         name="East", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="SP_EDGE_BOUNDARY__DEFAULT",
     )
@@ -362,7 +371,9 @@ class SelectProPreferences(AddonPreferences):
         name="Southeast", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="MANAGE_SELECTIONS",
     )
 
-    pie_edit_mesh_face_slot_1: EnumProperty(name="West", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_face_slot_1: EnumProperty(
+        name="West", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="SP_SIMILAR_ELEMENT__DEFAULT",
+    )
     pie_edit_mesh_face_slot_2: EnumProperty(
         name="East", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="SP_GROW_SHRINK__DEFAULT",
     )
@@ -389,7 +400,9 @@ class SelectProPreferences(AddonPreferences):
     pie_edit_curve_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_CURVE_SLOT_ITEMS, default="MANAGE_SELECTIONS")
 
     pie_edit_armature_slot_1: EnumProperty(name="West", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="MIRROR__DEFAULT")
-    pie_edit_armature_slot_2: EnumProperty(name="East", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="NONE")
+    pie_edit_armature_slot_2: EnumProperty(
+        name="East", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="SP_SELECT_PARENT_CHILD__DEFAULT",
+    )
     pie_edit_armature_slot_3: EnumProperty(
         name="South", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT",
     )
@@ -402,7 +415,7 @@ class SelectProPreferences(AddonPreferences):
     )
 
     pie_pose_slot_1: EnumProperty(name="West", items=PIE_POSE_SLOT_ITEMS, default="CONSTRAINT_TARGET__DEFAULT")
-    pie_pose_slot_2: EnumProperty(name="East", items=PIE_POSE_SLOT_ITEMS, default="NONE")
+    pie_pose_slot_2: EnumProperty(name="East", items=PIE_POSE_SLOT_ITEMS, default="SP_SELECT_PARENT_CHILD__DEFAULT")
     pie_pose_slot_3: EnumProperty(name="South", items=PIE_POSE_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT")
     pie_pose_slot_4: EnumProperty(name="North", items=PIE_POSE_SLOT_ITEMS, default="PREDICT_LIST")
     pie_pose_slot_5: EnumProperty(name="Northwest", items=PIE_POSE_SLOT_ITEMS, default="NONE")

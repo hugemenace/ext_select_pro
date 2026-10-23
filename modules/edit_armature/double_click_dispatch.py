@@ -60,6 +60,10 @@ class ARMATURE_OT_select_pro_double_click(bpy.types.Operator):
                     bpy.ops.ed.undo_push(message="Select Similar")
 
                     return result
+                case "SELECT_PARENT_CHILD":
+                    return run_operator(
+                        "armature.select_pro_select_parent_child", "INVOKE_DEFAULT", invoked_via_double_click=True,
+                    )
                 case _:
                     return {"PASS_THROUGH"}
         except Exception:

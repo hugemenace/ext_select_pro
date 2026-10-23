@@ -27,13 +27,16 @@ if TYPE_CHECKING:
 # Earlier versions named the operators differently. A custom file made by Generate Custom Config holds the idname
 # of every operator in the table, so the earlier idnames are mapped to the current ones when the file is merged.
 RENAMED_OPERATORS = {
+    "armature.sp_select_parent_child": "armature.select_pro_select_parent_child",
     "mesh.sp_edge_select_boundary": "mesh.select_pro_select_edge_boundary",
     "mesh.sp_edge_select_connected_similar": "mesh.select_pro_select_connected_similar_edges",
     "mesh.sp_edge_select_contiguous_path": "mesh.select_pro_select_contiguous_edge_path",
     "mesh.sp_face_select_similar_direction": "mesh.select_pro_select_similar_face_direction",
     "mesh.sp_face_select_similar_islands": "mesh.select_pro_select_similar_face_islands",
     "mesh.sp_face_select_surface": "mesh.select_pro_select_face_surface",
+    "mesh.sp_flood_fill_select": "mesh.select_pro_select_flood_fill",
     "mesh.sp_select_grow_shrink": "mesh.select_pro_select_grow_shrink",
+    "mesh.sp_select_similar_element": "mesh.select_pro_select_similar_element",
     "mesh.sp_vertex_select_by_proximity": "mesh.select_pro_select_vertices_by_proximity",
     "object.sp_select_hierarchy": "object.select_pro_select_hierarchy",
     "object.sp_select_similar_name": "object.select_pro_select_similar_name",

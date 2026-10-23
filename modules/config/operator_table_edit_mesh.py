@@ -536,6 +536,57 @@ EDIT_MESH_OPERATORS: ModeOperators = {
             invoke=True, prediction_invoke=True, pie_menu_option=False,
         ),
     },
+    "SP_SIMILAR_ELEMENT": {
+        "DEFAULT": make_operator_entry(
+            "mesh.select_pro_select_similar_element", "Similar Element", "ZOOM_SELECTED", 100,
+            params={"tolerance": 0.001, "check_connected": 2}, prediction_text=None,
+            match_tokens=[],
+            invoke=True, prediction_invoke=True,
+        ),
+        "VERTICES": make_operator_entry(
+            "mesh.select_pro_select_similar_element", "Similar Vertices", "VERTEXSEL", 150,
+            params={"tolerance": 0.001, "check_connected": 2}, prediction_text=None,
+            match_tokens=[[MESH.IS_VERTEX_MODE, SELECTION.SINGLE]],
+            invoke=True, prediction_invoke=True, pie_menu_option=False,
+        ),
+        "EDGES": make_operator_entry(
+            "mesh.select_pro_select_similar_element", "Similar Edges", "EDGESEL", 150,
+            params={"tolerance": 0.001, "check_connected": 2}, prediction_text=None,
+            match_tokens=[[MESH.IS_EDGE_MODE, SELECTION.SINGLE]],
+            invoke=True, prediction_invoke=True, pie_menu_option=False,
+        ),
+        "FACES": make_operator_entry(
+            "mesh.select_pro_select_similar_element", "Similar Faces", "FACESEL", 150,
+            params={"tolerance": 0.001, "check_connected": 2}, prediction_text=None,
+            match_tokens=[[MESH.IS_FACE_MODE, SELECTION.SINGLE]],
+            invoke=True, prediction_invoke=True, pie_menu_option=False,
+        ),
+        "VERTEX_PATCH": make_operator_entry(
+            "mesh.select_pro_select_similar_element", "Similar Vertex Patches", "VERTEXSEL", 200,
+            params={"tolerance": 0.001, "check_connected": 2}, prediction_text=None,
+            match_tokens=[[MESH.IS_VERTEX_MODE, SELECTION.SUBSET, SELECTION.MULTIPLE]],
+            invoke=True, prediction_invoke=True, pie_menu_option=False,
+        ),
+        "EDGE_PATCH": make_operator_entry(
+            "mesh.select_pro_select_similar_element", "Similar Edge Patches", "EDGESEL", 200,
+            params={"tolerance": 0.001, "check_connected": 2}, prediction_text=None,
+            match_tokens=[[MESH.IS_EDGE_MODE, SELECTION.SUBSET, SELECTION.MULTIPLE]],
+            invoke=True, prediction_invoke=True, pie_menu_option=False,
+        ),
+        "FACE_PATCH": make_operator_entry(
+            "mesh.select_pro_select_similar_element", "Similar Face Patches", "FACESEL", 200,
+            params={"tolerance": 0.001, "check_connected": 2}, prediction_text=None,
+            match_tokens=[[MESH.IS_FACE_MODE, SELECTION.SUBSET, SELECTION.MULTIPLE]],
+            invoke=True, prediction_invoke=True, pie_menu_option=False,
+        ),
+    },
+    "SP_FLOOD_FILL": {
+        "DEFAULT": make_operator_entry(
+            "mesh.select_pro_select_flood_fill", "Flood Fill", "IMAGE", 150,
+            params={}, prediction_text=None,
+            match_tokens=[(SELECTION.MULTIPLE, SELECTION.ISOLATED_TARGET)],
+        ),
+    },
     "SP_SMART_SELECT_TOGGLE": {
         "DEFAULT": make_operator_entry(
             "view3d.select_pro_toggle_selection", "All/None", "RESTRICT_SELECT_OFF", 0,

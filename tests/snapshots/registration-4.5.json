@@ -14,6 +14,49 @@
       ],
       "properties": {}
     },
+    "ARMATURE_OT_select_pro_select_parent_child": {
+      "bl_description": "Walk up or down the bone hierarchy from the current selection",
+      "bl_idname": "armature.select_pro_select_parent_child",
+      "bl_label": "Parent/Child",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "all_descendants": {
+          "default": false,
+          "name": "All Descendants",
+          "type": "BOOLEAN"
+        },
+        "extend_selection": {
+          "default": false,
+          "name": "Extend Selection",
+          "type": "BOOLEAN"
+        },
+        "flip_direction": {
+          "default": false,
+          "name": "Flip Direction",
+          "type": "BOOLEAN"
+        },
+        "invoked_via_double_click": {
+          "default": false,
+          "name": "Invoked via Double Click",
+          "type": "BOOLEAN"
+        },
+        "step_count": {
+          "default": 0,
+          "name": "Steps",
+          "range": [
+            -2147483648,
+            2147483647
+          ],
+          "subtype": "NONE",
+          "type": "INT"
+        }
+      }
+    },
     "CURVE_OT_select_pro_double_click": {
       "bl_description": "Internal dispatch operator for edit curve mode double click",
       "bl_idname": "curve.select_pro_double_click",
@@ -227,6 +270,22 @@
         }
       }
     },
+    "MESH_OT_select_pro_select_flood_fill": {
+      "bl_description": "Flood-fill select connected elements, stopping at pre-existing selections",
+      "bl_idname": "mesh.select_pro_select_flood_fill",
+      "bl_label": "Flood Fill Select",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "invoked_via_double_click": {
+          "default": false,
+          "name": "Invoked via Double Click",
+          "type": "BOOLEAN"
+        }
+      }
+    },
     "MESH_OT_select_pro_select_grow_shrink": {
       "bl_description": "Grow or shrink the current vertex, edge, or face selection",
       "bl_idname": "mesh.select_pro_select_grow_shrink",
@@ -262,6 +321,52 @@
           ],
           "subtype": "NONE",
           "type": "INT"
+        }
+      }
+    },
+    "MESH_OT_select_pro_select_similar_element": {
+      "bl_description": "Select elements with the same shape as the active element\nSHIFT \u2014 Run on all selected components instead of just the active element's component",
+      "bl_idname": "mesh.select_pro_select_similar_element",
+      "bl_label": "Select Similar Element",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "check_connected": {
+          "default": 2,
+          "name": "Check Connected",
+          "range": [
+            0,
+            5
+          ],
+          "subtype": "NONE",
+          "type": "INT"
+        },
+        "invoked_via_double_click": {
+          "default": false,
+          "name": "Invoked via Double Click",
+          "type": "BOOLEAN"
+        },
+        "only_active_element": {
+          "default": true,
+          "name": "Only Active Element",
+          "type": "BOOLEAN"
+        },
+        "tolerance": {
+          "default": 0.001,
+          "name": "Tolerance",
+          "range": [
+            0.001,
+            1.0
+          ],
+          "subtype": "NONE",
+          "type": "FLOAT"
+        },
+        "use_orientation": {
+          "default": false,
+          "name": "Use Orientation",
+          "type": "BOOLEAN"
         }
       }
     },
@@ -894,6 +999,9 @@
       "common.caches.handler",
       "common.caches.handler",
       "common.caches.handler",
+      "common.caches.handler",
+      "common.caches.handler",
+      "common.caches.handler",
       "modules.predict.depsgraph_watcher._on_depsgraph_update"
     ],
     "load_post": [
@@ -1292,7 +1400,8 @@
         "SELECT_SIMILAR_PREFIX",
         "SELECT_SIMILAR_SUFFIX",
         "SELECT_SIMILAR_COLOR",
-        "SELECT_SIMILAR_COLLECTION"
+        "SELECT_SIMILAR_COLLECTION",
+        "SELECT_PARENT_CHILD"
       ],
       "name": "Armature",
       "type": "ENUM"
@@ -1321,6 +1430,7 @@
         "SELECT_EDGE_STRIP",
         "SELECT_GROW_SHRINK",
         "SMART_EDGE_SELECT",
+        "SELECT_SIMILAR_ELEMENT",
         "SELECT_EDGE_LOOP"
       ],
       "name": "Edge",
@@ -1336,6 +1446,7 @@
         "SELECT_LINKED_ISLAND",
         "SELECT_GROW_SHRINK",
         "SELECT_FACE_DIRECTION",
+        "SELECT_SIMILAR_ELEMENT",
         "SELECT_FACE_LOOP"
       ],
       "name": "Face",
@@ -1347,6 +1458,7 @@
         "NOTHING",
         "SELECT_VERTICES_BY_PROXIMITY",
         "SELECT_GROW_SHRINK",
+        "SELECT_SIMILAR_ELEMENT",
         "SELECT_VERTEX_LOOP"
       ],
       "name": "Vertex",
@@ -1372,7 +1484,8 @@
         "NOTHING",
         "SELECT_LINKED",
         "SELECT_SIMILAR_COLOR",
-        "SELECT_SIMILAR_COLLECTION"
+        "SELECT_SIMILAR_COLLECTION",
+        "SELECT_PARENT_CHILD"
       ],
       "name": "Pose",
       "type": "ENUM"
@@ -1509,6 +1622,7 @@
         "MORE__DEFAULT",
         "SELECT_ALL__NONE",
         "HIERARCHY__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "SIMILAR__PREFIX",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -1521,7 +1635,7 @@
       "type": "ENUM"
     },
     "pie_edit_armature_slot_2": {
-      "default": "NONE",
+      "default": "SP_SELECT_PARENT_CHILD__DEFAULT",
       "items": [
         "NONE",
         "MAIN_MENU",
@@ -1543,6 +1657,7 @@
         "MORE__DEFAULT",
         "SELECT_ALL__NONE",
         "HIERARCHY__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "SIMILAR__PREFIX",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -1577,6 +1692,7 @@
         "MORE__DEFAULT",
         "SELECT_ALL__NONE",
         "HIERARCHY__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "SIMILAR__PREFIX",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -1611,6 +1727,7 @@
         "MORE__DEFAULT",
         "SELECT_ALL__NONE",
         "HIERARCHY__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "SIMILAR__PREFIX",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -1645,6 +1762,7 @@
         "MORE__DEFAULT",
         "SELECT_ALL__NONE",
         "HIERARCHY__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "SIMILAR__PREFIX",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -1679,6 +1797,7 @@
         "MORE__DEFAULT",
         "SELECT_ALL__NONE",
         "HIERARCHY__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "SIMILAR__PREFIX",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -1713,6 +1832,7 @@
         "MORE__DEFAULT",
         "SELECT_ALL__NONE",
         "HIERARCHY__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "SIMILAR__PREFIX",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -1747,6 +1867,7 @@
         "MORE__DEFAULT",
         "SELECT_ALL__NONE",
         "HIERARCHY__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "SIMILAR__PREFIX",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -1991,7 +2112,7 @@
       "type": "ENUM"
     },
     "pie_edit_mesh_edge_slot_1": {
-      "default": "NONE",
+      "default": "SP_SIMILAR_ELEMENT__DEFAULT",
       "items": [
         "NONE",
         "MAIN_MENU",
@@ -2026,6 +2147,7 @@
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__EDGE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -2060,6 +2182,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -2105,6 +2228,7 @@
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__EDGE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -2139,6 +2263,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -2184,6 +2309,7 @@
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__EDGE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -2218,6 +2344,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -2263,6 +2390,7 @@
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__EDGE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -2297,6 +2425,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -2342,6 +2471,7 @@
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__EDGE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -2376,6 +2506,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -2421,6 +2552,7 @@
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__EDGE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -2455,6 +2587,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -2500,6 +2633,7 @@
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__EDGE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -2534,6 +2668,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -2579,6 +2714,7 @@
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__EDGE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -2613,6 +2749,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -2623,7 +2760,7 @@
       "type": "ENUM"
     },
     "pie_edit_mesh_face_slot_1": {
-      "default": "NONE",
+      "default": "SP_SIMILAR_ELEMENT__DEFAULT",
       "items": [
         "NONE",
         "MAIN_MENU",
@@ -2654,6 +2791,7 @@
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SIMILAR__FACE_FLAT_SMOOTH",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__FACE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -2691,6 +2829,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -2732,6 +2871,7 @@
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SIMILAR__FACE_FLAT_SMOOTH",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__FACE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -2769,6 +2909,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -2810,6 +2951,7 @@
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SIMILAR__FACE_FLAT_SMOOTH",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__FACE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -2847,6 +2989,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -2888,6 +3031,7 @@
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SIMILAR__FACE_FLAT_SMOOTH",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__FACE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -2925,6 +3069,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -2966,6 +3111,7 @@
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SIMILAR__FACE_FLAT_SMOOTH",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__FACE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -3003,6 +3149,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -3044,6 +3191,7 @@
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SIMILAR__FACE_FLAT_SMOOTH",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__FACE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -3081,6 +3229,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -3122,6 +3271,7 @@
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SIMILAR__FACE_FLAT_SMOOTH",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__FACE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -3159,6 +3309,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -3200,6 +3351,7 @@
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SIMILAR__FACE_FLAT_SMOOTH",
+        "SP_FLOOD_FILL__DEFAULT",
         "SIMILAR__FACE_FREESTYLE",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
@@ -3237,6 +3389,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -3247,7 +3400,7 @@
       "type": "ENUM"
     },
     "pie_edit_mesh_vertex_slot_1": {
-      "default": "NONE",
+      "default": "SP_SIMILAR_ELEMENT__DEFAULT",
       "items": [
         "NONE",
         "MAIN_MENU",
@@ -3277,6 +3430,7 @@
         "LINKED__EDGE_STRIP",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
         "SELECT_ALL__INVERT",
@@ -3310,6 +3464,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -3352,6 +3507,7 @@
         "LINKED__EDGE_STRIP",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
         "SELECT_ALL__INVERT",
@@ -3385,6 +3541,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -3427,6 +3584,7 @@
         "LINKED__EDGE_STRIP",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
         "SELECT_ALL__INVERT",
@@ -3460,6 +3618,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -3502,6 +3661,7 @@
         "LINKED__EDGE_STRIP",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
         "SELECT_ALL__INVERT",
@@ -3535,6 +3695,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -3577,6 +3738,7 @@
         "LINKED__EDGE_STRIP",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
         "SELECT_ALL__INVERT",
@@ -3610,6 +3772,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -3652,6 +3815,7 @@
         "LINKED__EDGE_STRIP",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
         "SELECT_ALL__INVERT",
@@ -3685,6 +3849,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -3727,6 +3892,7 @@
         "LINKED__EDGE_STRIP",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
         "SELECT_ALL__INVERT",
@@ -3760,6 +3926,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -3802,6 +3969,7 @@
         "LINKED__EDGE_STRIP",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
+        "SP_FLOOD_FILL__DEFAULT",
         "SP_GROW_SHRINK__DEFAULT",
         "TRAIT__INTERIOR_FACES",
         "SELECT_ALL__INVERT",
@@ -3835,6 +4003,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
         "SP_FACE_SURFACE__PREDICTIVE",
@@ -4403,6 +4572,7 @@
         "GROUPED__KEYINGSET",
         "SELECT_ALL__NONE",
         "MORE_LESS__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "GROUPED__PARENTS",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -4413,7 +4583,7 @@
       "type": "ENUM"
     },
     "pie_pose_slot_2": {
-      "default": "NONE",
+      "default": "SP_SELECT_PARENT_CHILD__DEFAULT",
       "items": [
         "NONE",
         "MAIN_MENU",
@@ -4433,6 +4603,7 @@
         "GROUPED__KEYINGSET",
         "SELECT_ALL__NONE",
         "MORE_LESS__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "GROUPED__PARENTS",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -4463,6 +4634,7 @@
         "GROUPED__KEYINGSET",
         "SELECT_ALL__NONE",
         "MORE_LESS__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "GROUPED__PARENTS",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -4493,6 +4665,7 @@
         "GROUPED__KEYINGSET",
         "SELECT_ALL__NONE",
         "MORE_LESS__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "GROUPED__PARENTS",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -4523,6 +4696,7 @@
         "GROUPED__KEYINGSET",
         "SELECT_ALL__NONE",
         "MORE_LESS__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "GROUPED__PARENTS",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -4553,6 +4727,7 @@
         "GROUPED__KEYINGSET",
         "SELECT_ALL__NONE",
         "MORE_LESS__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "GROUPED__PARENTS",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -4583,6 +4758,7 @@
         "GROUPED__KEYINGSET",
         "SELECT_ALL__NONE",
         "MORE_LESS__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "GROUPED__PARENTS",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -4613,6 +4789,7 @@
         "GROUPED__KEYINGSET",
         "SELECT_ALL__NONE",
         "MORE_LESS__PARENT",
+        "SP_SELECT_PARENT_CHILD__DEFAULT",
         "GROUPED__PARENTS",
         "LINKED__DEFAULT",
         "MIRROR__DEFAULT",
@@ -5040,6 +5217,56 @@
           "select_hierarchy_initialized": {
             "default": false,
             "name": "select_hierarchy_initialized",
+            "type": "BOOLEAN"
+          },
+          "select_parent_child_all_descendants": {
+            "default": false,
+            "name": "select_parent_child_all_descendants",
+            "type": "BOOLEAN"
+          },
+          "select_parent_child_extend_selection": {
+            "default": false,
+            "name": "select_parent_child_extend_selection",
+            "type": "BOOLEAN"
+          },
+          "select_parent_child_flip_direction": {
+            "default": false,
+            "name": "select_parent_child_flip_direction",
+            "type": "BOOLEAN"
+          },
+          "select_parent_child_initialized": {
+            "default": false,
+            "name": "select_parent_child_initialized",
+            "type": "BOOLEAN"
+          },
+          "select_similar_element_check_connected": {
+            "default": 0,
+            "name": "select_similar_element_check_connected",
+            "range": [
+              -2147483648,
+              2147483647
+            ],
+            "subtype": "NONE",
+            "type": "INT"
+          },
+          "select_similar_element_initialized": {
+            "default": false,
+            "name": "select_similar_element_initialized",
+            "type": "BOOLEAN"
+          },
+          "select_similar_element_tolerance": {
+            "default": 0.0,
+            "name": "select_similar_element_tolerance",
+            "range": [
+              -3.4028234663852886e+38,
+              3.4028234663852886e+38
+            ],
+            "subtype": "NONE",
+            "type": "FLOAT"
+          },
+          "select_similar_element_use_orientation": {
+            "default": false,
+            "name": "select_similar_element_use_orientation",
             "type": "BOOLEAN"
           },
           "select_similar_face_direction_connected_only": {

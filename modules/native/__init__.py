@@ -93,6 +93,45 @@ if TYPE_CHECKING:
             complexity_similarity: float,
         ) -> tuple[list[int], list[int], list[int]]: ...
 
+    class FaceSimilarElement:
+        def __init__(
+            self,
+            vert_positions: Sequence[Sequence[float]],
+            face_verts: Sequence[Sequence[int]],
+            face_edges: Sequence[Sequence[int]],
+            edge_faces: Sequence[Sequence[int]],
+            face_normals: Sequence[Sequence[float]],
+            face_hidden: Sequence[bool],
+        ) -> None: ...
+
+        def compute(
+            self, seed_index: int, tolerance: float, check_connected: int, use_orientation: bool
+        ) -> list[int]: ...
+
+        def compute_patch(
+            self, seed_indices: Sequence[int], tolerance: float, check_connected: int, use_orientation: bool
+        ) -> tuple[list[int], bool] | None: ...
+
+    class EdgeSimilarElement:
+        def __init__(
+            self,
+            vert_positions: Sequence[Sequence[float]],
+            edge_verts: Sequence[Sequence[int]],
+            edge_faces: Sequence[Sequence[int]],
+            vert_edges: Sequence[Sequence[int]],
+            edge_dihedrals: Sequence[float],
+            face_normals: Sequence[Sequence[float]],
+            edge_hidden: Sequence[bool],
+        ) -> None: ...
+
+        def compute(
+            self, seed_index: int, tolerance: float, check_connected: int, use_orientation: bool
+        ) -> list[int]: ...
+
+        def compute_patch(
+            self, seed_indices: Sequence[int], tolerance: float, check_connected: int, use_orientation: bool
+        ) -> tuple[list[int], bool] | None: ...
+
     class FaceSurface:
         def __init__(
             self,
@@ -153,6 +192,28 @@ if TYPE_CHECKING:
             mirror_z: bool,
             connected_only: bool,
         ) -> list[int]: ...
+
+    class VertexSimilarElement:
+        def __init__(
+            self,
+            vert_positions: Sequence[Sequence[float]],
+            vert_normals: Sequence[Sequence[float]],
+            vert_edges: Sequence[Sequence[int]],
+            edge_verts: Sequence[Sequence[int]],
+            edge_dihedrals: Sequence[float],
+            face_verts: Sequence[Sequence[int]],
+            face_normals: Sequence[Sequence[float]],
+            vert_faces: Sequence[Sequence[int]],
+            vert_hidden: Sequence[bool],
+        ) -> None: ...
+
+        def compute(
+            self, seed_index: int, tolerance: float, check_connected: int, use_orientation: bool
+        ) -> list[int]: ...
+
+        def compute_patch(
+            self, seed_indices: Sequence[int], tolerance: float, check_connected: int, use_orientation: bool
+        ) -> tuple[list[int], bool] | None: ...
 
     def strip_common_affixes(name: str) -> str: ...
 
