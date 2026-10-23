@@ -674,6 +674,11 @@
       "bl_label": "More/Less",
       "properties": {}
     },
+    "SELECT_PRO_MT_manage_selections": {
+      "bl_idname": "SELECT_PRO_MT_manage_selections",
+      "bl_label": "Manage Selections",
+      "properties": {}
+    },
     "SELECT_PRO_MT_obj_hierarchy": {
       "bl_idname": "SELECT_PRO_MT_obj_hierarchy",
       "bl_label": "Hierarchy",
@@ -698,6 +703,65 @@
       "bl_idname": "SELECT_PRO_MT_predict",
       "bl_label": "Select Pro \u2014 v2.0.0",
       "properties": {}
+    },
+    "VIEW3D_OT_select_pro_clear_saved_selections": {
+      "bl_description": "Clear all saved selections for the current mode",
+      "bl_idname": "view3d.select_pro_clear_saved_selections",
+      "bl_label": "Clear Saved Selections",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {}
+    },
+    "VIEW3D_OT_select_pro_recall_selection": {
+      "bl_description": "Restore the saved selection\nSHIFT \u2014 Add to current selection (Union)",
+      "bl_idname": "view3d.select_pro_recall_selection",
+      "bl_label": "Recall Selection",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "boolean_operation": {
+          "default": "NONE",
+          "items": [
+            "NONE",
+            "UNION",
+            "DIFFERENCE",
+            "DIFFERENCE_REVERSED",
+            "INTERSECTION"
+          ],
+          "name": "Boolean",
+          "type": "ENUM"
+        },
+        "selection_index": {
+          "default": 0,
+          "name": "selection_index",
+          "range": [
+            -2147483648,
+            2147483647
+          ],
+          "subtype": "NONE",
+          "type": "INT"
+        }
+      }
+    },
+    "VIEW3D_OT_select_pro_save_selection": {
+      "bl_description": "Save the current selection",
+      "bl_idname": "view3d.select_pro_save_selection",
+      "bl_label": "Save Current Selection",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "name": {
+          "default": "",
+          "name": "Name",
+          "type": "STRING"
+        }
+      }
     },
     "VIEW3D_OT_select_pro_toggle_selection": {
       "bl_description": "Select all if not all selected, deselect all if all selected",
@@ -833,6 +897,7 @@
       "modules.predict.depsgraph_watcher._on_depsgraph_update"
     ],
     "load_post": [
+      "modules.properties.saved_selection_migration._on_load_post",
       "modules.ui.config_panel.on_load_post"
     ]
   },
@@ -1367,6 +1432,11 @@
       "name": "Enable context-aware predictions",
       "type": "BOOLEAN"
     },
+    "enable_saved_selections": {
+      "default": true,
+      "name": "Enable saved selections",
+      "type": "BOOLEAN"
+    },
     "enable_sidebar_configuration": {
       "default": true,
       "name": "Enable the sidebar configuration panel (requires reload)",
@@ -1421,6 +1491,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -1454,6 +1525,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -1487,6 +1559,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -1520,6 +1593,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -1553,6 +1627,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -1586,6 +1661,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -1619,6 +1695,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -1648,10 +1725,11 @@
       "type": "ENUM"
     },
     "pie_edit_armature_slot_8": {
-      "default": "NONE",
+      "default": "MANAGE_SELECTIONS",
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -1685,6 +1763,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "DE_SELECT__FIRST",
         "DE_SELECT__LAST",
@@ -1713,6 +1792,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "DE_SELECT__FIRST",
         "DE_SELECT__LAST",
@@ -1741,6 +1821,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "DE_SELECT__FIRST",
         "DE_SELECT__LAST",
@@ -1769,6 +1850,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "DE_SELECT__FIRST",
         "DE_SELECT__LAST",
@@ -1797,6 +1879,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "DE_SELECT__FIRST",
         "DE_SELECT__LAST",
@@ -1825,6 +1908,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "DE_SELECT__FIRST",
         "DE_SELECT__LAST",
@@ -1853,6 +1937,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "DE_SELECT__FIRST",
         "DE_SELECT__LAST",
@@ -1877,10 +1962,11 @@
       "type": "ENUM"
     },
     "pie_edit_curve_slot_8": {
-      "default": "NONE",
+      "default": "MANAGE_SELECTIONS",
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "DE_SELECT__FIRST",
         "DE_SELECT__LAST",
@@ -1909,6 +1995,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SIMILAR__EDGE_CREASE",
@@ -1987,6 +2074,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SIMILAR__EDGE_CREASE",
@@ -2065,6 +2153,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SIMILAR__EDGE_CREASE",
@@ -2143,6 +2232,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SIMILAR__EDGE_CREASE",
@@ -2221,6 +2311,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SIMILAR__EDGE_CREASE",
@@ -2299,6 +2390,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SIMILAR__EDGE_CREASE",
@@ -2377,6 +2469,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SIMILAR__EDGE_CREASE",
@@ -2451,10 +2544,11 @@
       "type": "ENUM"
     },
     "pie_edit_mesh_edge_slot_8": {
-      "default": "NONE",
+      "default": "MANAGE_SELECTIONS",
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SIMILAR__EDGE_CREASE",
@@ -2533,6 +2627,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -2610,6 +2705,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -2687,6 +2783,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -2764,6 +2861,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -2841,6 +2939,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -2918,6 +3017,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -2995,6 +3095,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -3068,10 +3169,11 @@
       "type": "ENUM"
     },
     "pie_edit_mesh_face_slot_8": {
-      "default": "NONE",
+      "default": "MANAGE_SELECTIONS",
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -3149,6 +3251,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -3223,6 +3326,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -3297,6 +3401,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -3371,6 +3476,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -3445,6 +3551,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -3519,6 +3626,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -3593,6 +3701,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -3663,10 +3772,11 @@
       "type": "ENUM"
     },
     "pie_edit_mesh_vertex_slot_8": {
-      "default": "NONE",
+      "default": "MANAGE_SELECTIONS",
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "TRAIT__NAKED_EDGES",
@@ -3741,6 +3851,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "CAMERA__DEFAULT",
         "SELECT_ALL__ALL",
@@ -3807,6 +3918,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "CAMERA__DEFAULT",
         "SELECT_ALL__ALL",
@@ -3873,6 +3985,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "CAMERA__DEFAULT",
         "SELECT_ALL__ALL",
@@ -3939,6 +4052,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "CAMERA__DEFAULT",
         "SELECT_ALL__ALL",
@@ -4005,6 +4119,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "CAMERA__DEFAULT",
         "SELECT_ALL__ALL",
@@ -4071,6 +4186,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "CAMERA__DEFAULT",
         "SELECT_ALL__ALL",
@@ -4137,6 +4253,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "CAMERA__DEFAULT",
         "SELECT_ALL__ALL",
@@ -4199,10 +4316,11 @@
       "type": "ENUM"
     },
     "pie_object_slot_8": {
-      "default": "NONE",
+      "default": "MANAGE_SELECTIONS",
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "CAMERA__DEFAULT",
         "SELECT_ALL__ALL",
@@ -4269,6 +4387,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -4298,6 +4417,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -4327,6 +4447,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -4356,6 +4477,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -4385,6 +4507,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -4414,6 +4537,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -4443,6 +4567,7 @@
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -4468,10 +4593,11 @@
       "type": "ENUM"
     },
     "pie_pose_slot_8": {
-      "default": "NONE",
+      "default": "MANAGE_SELECTIONS",
       "items": [
         "NONE",
         "MAIN_MENU",
+        "MANAGE_SELECTIONS",
         "PREDICT_LIST",
         "SELECT_ALL__ALL",
         "SP_SMART_SELECT_TOGGLE__DEFAULT",
@@ -4614,7 +4740,69 @@
     }
   },
   "types": {
-    "Object": {},
+    "Object": {
+      "select_pro": {
+        "name": "select_pro",
+        "properties": {
+          "saved_selections": {
+            "name": "saved_selections",
+            "properties": {
+              "active_item": {
+                "default": "",
+                "name": "active_item",
+                "type": "STRING"
+              },
+              "items": {
+                "name": "items",
+                "properties": {
+                  "value": {
+                    "default": "",
+                    "name": "value",
+                    "type": "STRING"
+                  }
+                },
+                "target": "SelectProSelectionItem",
+                "type": "COLLECTION"
+              },
+              "mesh_select_mode": {
+                "default": "",
+                "name": "mesh_select_mode",
+                "type": "STRING"
+              },
+              "mode": {
+                "default": "",
+                "name": "mode",
+                "type": "STRING"
+              },
+              "slot_id": {
+                "default": 0,
+                "name": "slot_id",
+                "range": [
+                  -2147483648,
+                  2147483647
+                ],
+                "subtype": "NONE",
+                "type": "INT"
+              },
+              "timestamp": {
+                "default": 0,
+                "name": "timestamp",
+                "range": [
+                  -2147483648,
+                  2147483647
+                ],
+                "subtype": "NONE",
+                "type": "INT"
+              }
+            },
+            "target": "SelectProSavedSelection",
+            "type": "COLLECTION"
+          }
+        },
+        "target": "SelectProObjectProperties",
+        "type": "POINTER"
+      }
+    },
     "Scene": {
       "select_pro": {
         "name": "select_pro",
@@ -4649,6 +4837,60 @@
               }
             },
             "target": "SelectProConfigPath",
+            "type": "COLLECTION"
+          },
+          "saved_selections": {
+            "name": "saved_selections",
+            "properties": {
+              "active_item": {
+                "default": "",
+                "name": "active_item",
+                "type": "STRING"
+              },
+              "items": {
+                "name": "items",
+                "properties": {
+                  "value": {
+                    "default": "",
+                    "name": "value",
+                    "type": "STRING"
+                  }
+                },
+                "target": "SelectProSelectionItem",
+                "type": "COLLECTION"
+              },
+              "mesh_select_mode": {
+                "default": "",
+                "name": "mesh_select_mode",
+                "type": "STRING"
+              },
+              "mode": {
+                "default": "",
+                "name": "mode",
+                "type": "STRING"
+              },
+              "slot_id": {
+                "default": 0,
+                "name": "slot_id",
+                "range": [
+                  -2147483648,
+                  2147483647
+                ],
+                "subtype": "NONE",
+                "type": "INT"
+              },
+              "timestamp": {
+                "default": 0,
+                "name": "timestamp",
+                "range": [
+                  -2147483648,
+                  2147483647
+                ],
+                "subtype": "NONE",
+                "type": "INT"
+              }
+            },
+            "target": "SelectProSavedSelection",
             "type": "COLLECTION"
           }
         },

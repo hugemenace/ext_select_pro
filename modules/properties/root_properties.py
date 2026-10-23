@@ -15,11 +15,17 @@ from bpy.types import ID, PropertyGroup
 from bpy.props import IntProperty, PointerProperty, CollectionProperty
 
 from .config_paths import SelectProConfigPath
+from .saved_selections import SelectProSavedSelection
 
 
 class SelectProSceneProperties(PropertyGroup):
+    saved_selections: CollectionProperty(type=SelectProSavedSelection)
     config_paths: CollectionProperty(type=SelectProConfigPath)
     config_path_index: IntProperty(default=0)
+
+
+class SelectProObjectProperties(PropertyGroup):
+    saved_selections: CollectionProperty(type=SelectProSavedSelection)
 
 
 # Each operator that remembers its settings adds its own properties to this group when it registers.
@@ -29,11 +35,13 @@ class SelectProWindowManagerProperties(PropertyGroup):
 
 CLASSES: tuple[type[PropertyGroup], ...] = (
     SelectProSceneProperties,
+    SelectProObjectProperties,
     SelectProWindowManagerProperties,
 )
 
 ROOTS: tuple[tuple[type[ID], type[PropertyGroup]], ...] = (
     (bpy.types.Scene, SelectProSceneProperties),
+    (bpy.types.Object, SelectProObjectProperties),
     (bpy.types.WindowManager, SelectProWindowManagerProperties),
 )
 

@@ -97,6 +97,7 @@ class SELECT_PRO_MT_predict(PredictMenuBase):
         },
     }
 
+    manage_selections_menu = ("SELECT_PRO_MT_manage_selections", "Manage Selections...", "BOOKMARKS")
     options_menu = ("SELECT_PRO_MT_options", "Options...", "TOOL_SETTINGS")
 
 

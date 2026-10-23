@@ -104,6 +104,7 @@ def _build_pie_slot_items(mode_key: str, select_mode: str | None = None) -> list
     pinned = [
         ("NONE", "Empty", "Leave this slot empty"),
         ("MAIN_MENU", "Select Pro Menu", "Open the main Select Pro prediction menu"),
+        ("MANAGE_SELECTIONS", "Manage Selections", "Open the Manage Selections menu"),
         ("PREDICT_LIST", "Predictions List", "Show predicted operators inline in the pie slot"),
     ]
 
@@ -168,6 +169,12 @@ class SelectProPreferences(AddonPreferences):
 
     show_options_menu: BoolProperty(
         name="Show options menu",
+        default=True,
+    )
+
+    enable_saved_selections: BoolProperty(
+        name="Enable saved selections",
+        description="Show the Manage Selections menu for saving and recalling selections",
         default=True,
     )
 
@@ -319,7 +326,7 @@ class SelectProPreferences(AddonPreferences):
     pie_object_slot_5: EnumProperty(name="Northwest", items=PIE_OBJECT_SLOT_ITEMS, default="NONE")
     pie_object_slot_6: EnumProperty(name="Northeast", items=PIE_OBJECT_SLOT_ITEMS, default="NONE")
     pie_object_slot_7: EnumProperty(name="Southwest", items=PIE_OBJECT_SLOT_ITEMS, default="MAIN_MENU")
-    pie_object_slot_8: EnumProperty(name="Southeast", items=PIE_OBJECT_SLOT_ITEMS, default="NONE")
+    pie_object_slot_8: EnumProperty(name="Southeast", items=PIE_OBJECT_SLOT_ITEMS, default="MANAGE_SELECTIONS")
 
     pie_edit_mesh_vertex_slot_1: EnumProperty(name="West", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="NONE")
     pie_edit_mesh_vertex_slot_2: EnumProperty(
@@ -336,7 +343,9 @@ class SelectProPreferences(AddonPreferences):
     pie_edit_mesh_vertex_slot_7: EnumProperty(
         name="Southwest", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="MAIN_MENU",
     )
-    pie_edit_mesh_vertex_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_vertex_slot_8: EnumProperty(
+        name="Southeast", items=PIE_EDIT_MESH_VERTEX_SLOT_ITEMS, default="MANAGE_SELECTIONS",
+    )
 
     pie_edit_mesh_edge_slot_1: EnumProperty(name="West", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="NONE")
     pie_edit_mesh_edge_slot_2: EnumProperty(
@@ -349,7 +358,9 @@ class SelectProPreferences(AddonPreferences):
     pie_edit_mesh_edge_slot_5: EnumProperty(name="Northwest", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="NONE")
     pie_edit_mesh_edge_slot_6: EnumProperty(name="Northeast", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="NONE")
     pie_edit_mesh_edge_slot_7: EnumProperty(name="Southwest", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="MAIN_MENU")
-    pie_edit_mesh_edge_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_edge_slot_8: EnumProperty(
+        name="Southeast", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="MANAGE_SELECTIONS",
+    )
 
     pie_edit_mesh_face_slot_1: EnumProperty(name="West", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="NONE")
     pie_edit_mesh_face_slot_2: EnumProperty(
@@ -362,7 +373,9 @@ class SelectProPreferences(AddonPreferences):
     pie_edit_mesh_face_slot_5: EnumProperty(name="Northwest", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="NONE")
     pie_edit_mesh_face_slot_6: EnumProperty(name="Northeast", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="NONE")
     pie_edit_mesh_face_slot_7: EnumProperty(name="Southwest", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="MAIN_MENU")
-    pie_edit_mesh_face_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_face_slot_8: EnumProperty(
+        name="Southeast", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="MANAGE_SELECTIONS",
+    )
 
     pie_edit_curve_slot_1: EnumProperty(name="West", items=PIE_EDIT_CURVE_SLOT_ITEMS, default="SIMILAR__RADIUS")
     pie_edit_curve_slot_2: EnumProperty(name="East", items=PIE_EDIT_CURVE_SLOT_ITEMS, default="SIMILAR__WEIGHT")
@@ -373,7 +386,7 @@ class SelectProPreferences(AddonPreferences):
     pie_edit_curve_slot_5: EnumProperty(name="Northwest", items=PIE_EDIT_CURVE_SLOT_ITEMS, default="NONE")
     pie_edit_curve_slot_6: EnumProperty(name="Northeast", items=PIE_EDIT_CURVE_SLOT_ITEMS, default="NONE")
     pie_edit_curve_slot_7: EnumProperty(name="Southwest", items=PIE_EDIT_CURVE_SLOT_ITEMS, default="MAIN_MENU")
-    pie_edit_curve_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_CURVE_SLOT_ITEMS, default="NONE")
+    pie_edit_curve_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_CURVE_SLOT_ITEMS, default="MANAGE_SELECTIONS")
 
     pie_edit_armature_slot_1: EnumProperty(name="West", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="MIRROR__DEFAULT")
     pie_edit_armature_slot_2: EnumProperty(name="East", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="NONE")
@@ -384,7 +397,9 @@ class SelectProPreferences(AddonPreferences):
     pie_edit_armature_slot_5: EnumProperty(name="Northwest", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="NONE")
     pie_edit_armature_slot_6: EnumProperty(name="Northeast", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="NONE")
     pie_edit_armature_slot_7: EnumProperty(name="Southwest", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="MAIN_MENU")
-    pie_edit_armature_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="NONE")
+    pie_edit_armature_slot_8: EnumProperty(
+        name="Southeast", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="MANAGE_SELECTIONS",
+    )
 
     pie_pose_slot_1: EnumProperty(name="West", items=PIE_POSE_SLOT_ITEMS, default="CONSTRAINT_TARGET__DEFAULT")
     pie_pose_slot_2: EnumProperty(name="East", items=PIE_POSE_SLOT_ITEMS, default="NONE")
@@ -393,7 +408,7 @@ class SelectProPreferences(AddonPreferences):
     pie_pose_slot_5: EnumProperty(name="Northwest", items=PIE_POSE_SLOT_ITEMS, default="NONE")
     pie_pose_slot_6: EnumProperty(name="Northeast", items=PIE_POSE_SLOT_ITEMS, default="NONE")
     pie_pose_slot_7: EnumProperty(name="Southwest", items=PIE_POSE_SLOT_ITEMS, default="MAIN_MENU")
-    pie_pose_slot_8: EnumProperty(name="Southeast", items=PIE_POSE_SLOT_ITEMS, default="NONE")
+    pie_pose_slot_8: EnumProperty(name="Southeast", items=PIE_POSE_SLOT_ITEMS, default="MANAGE_SELECTIONS")
 
     pie_predict_list_limit: IntProperty(name="Predictions List Limit", default=12, min=1, max=12)
 

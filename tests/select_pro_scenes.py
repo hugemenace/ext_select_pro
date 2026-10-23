@@ -22,7 +22,7 @@ from bpy.types import Pose, Curve, Object, Armature
 
 Vector3 = tuple[float, float, float]
 
-# The mesh select modes, in the order of `mesh_select_mode`.
+# A saved selection names the mesh select modes like this, in the order of `mesh_select_mode`.
 DOMAINS = ("VERTEX", "EDGE", "FACE")
 
 EDGE_ATTRIBUTES = {"CREASE": "crease_edge", "BEVEL": "bevel_weight_edge"}
@@ -275,7 +275,7 @@ def _armature(obj: Object) -> Armature:
     return data
 
 
-# A curve point is named `<spline>:<point>`.
+# A curve point is named `<spline>:<point>`, as a saved selection names it.
 def select_curve_points(obj: Object, keys: Sequence[str]) -> None:
     for spline_index, spline in enumerate(_curve(obj).splines):
         if spline.type == "BEZIER":

@@ -13,7 +13,7 @@ from bpy.types import ID, WindowManager
 from typing import TYPE_CHECKING, Any, cast
 
 if TYPE_CHECKING:
-    from .root_properties import SelectProSceneProperties
+    from .root_properties import SelectProObjectProperties, SelectProSceneProperties
 
 
 # Select Pro registers its root properties at runtime, so the stubs do not include them.
@@ -23,6 +23,12 @@ def scene_properties(scene: ID | None) -> "SelectProSceneProperties":
     assert scene is not None
 
     return cast(Any, scene).select_pro
+
+
+def object_properties(obj: ID | None) -> "SelectProObjectProperties":
+    assert obj is not None
+
+    return cast(Any, obj).select_pro
 
 
 # The remembered operator settings are added to this group by name

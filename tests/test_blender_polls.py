@@ -59,6 +59,9 @@ scenes.edit([grid])
 for domain in scene.DOMAINS:
     scene.select(grid, domain, [(0, 1)] if domain == "EDGE" else [0])
     capture(f"edit mesh, {domain.lower()} mode")
+with scenes.view_3d():
+    scenes.call("view3d.select_pro_save_selection", name="")
+capture("edit mesh, a saved selection")
 with patched("NATIVE_AVAILABLE", False):
     capture("edit mesh, no native module")
 scenes.leave_edit()

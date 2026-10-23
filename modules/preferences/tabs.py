@@ -112,6 +112,7 @@ def _draw_menu_settings(layout: UILayout, preferences: AddonPreferences) -> None
     col.prop(preferences, "collapse_mode_submenu")
     col.prop(preferences, "enable_menu_prediction_grouping")
     col.prop(preferences, "show_options_menu")
+    col.prop(preferences, "enable_saved_selections")
     col.prop(preferences, "enable_context_menu")
     col.prop(preferences, "enable_sidebar_integration")
     col.prop(preferences, "enable_sidebar_configuration")

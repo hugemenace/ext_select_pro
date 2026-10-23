@@ -291,6 +291,8 @@ class PredictMenuBase(SimpleMenuBase):
 
     mode_config: dict[str, ModeConfig] = {}
 
+    manage_selections_menu: tuple[str, str, Icon] | None = None
+
     options_menu: tuple[str, str, Icon] | None = None
 
     @classmethod
@@ -346,10 +348,17 @@ class PredictMenuBase(SimpleMenuBase):
             else:
                 self._draw_items(submenu["items"], context)
 
+        manage_selections_menu = self.manage_selections_menu if preferences.enable_saved_selections else None
         options_menu = self.options_menu if preferences.show_options_menu else None
 
-        if options_menu:
+        if manage_selections_menu or options_menu:
             self.layout.separator()
+
+        if manage_selections_menu:
+            idname, text, icon = manage_selections_menu
+            self.layout.menu(idname, text=text, icon=icon)
+
+        if options_menu:
             idname, text, icon = options_menu
             self.layout.menu(idname, text=text, icon=icon)
 

@@ -61,6 +61,13 @@ def _draw_slot(pie: UILayout, value: str, mode: str, context: Context) -> None:
 
         return
 
+    if value == "MANAGE_SELECTIONS":
+        pie.operator(
+            "wm.call_menu", text="Manage Selections", icon="BOOKMARKS",
+        ).name = "SELECT_PRO_MT_manage_selections"
+
+        return
+
     if value == "PREDICT_LIST":
         mode_config = predict_menu.SELECT_PRO_MT_predict.mode_config.get(mode)
         if mode_config is None:
