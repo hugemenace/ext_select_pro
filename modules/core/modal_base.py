@@ -13,6 +13,7 @@ import bpy
 import gpu
 import math
 
+from functools import cache
 from gpu.types import GPUShader
 from bpy.types import Context, Event
 from bpy.props import BoolProperty, IntProperty, FloatProperty
@@ -51,7 +52,10 @@ void main() {
 """
 
 
-def _create_dashed_line_shader() -> GPUShader:
+# `create_from_info` needs an active GPU context, so the shader is built on its first draw instead
+# of in `invoke`. The shader holds no state, so one cached instance is used for every draw.
+@cache
+def dashed_line_shader() -> GPUShader:
     # The stubs declare no arguments, but Blender requires the interface's name.
     vert_out = gpu.types.GPUStageInterfaceInfo("dashed_line_iface")  # pyright: ignore[reportCallIssue]
     vert_out.smooth("FLOAT", "lineDistOut")
@@ -108,9 +112,6 @@ class SelectProModalBase(SelectProOperatorBase):
             report_error(context, HOST, exc)
 
             return {"CANCELLED"}
-
-    def _setup_line_shader(self, context: Context) -> None:
-        self._line_shader = _create_dashed_line_shader()
 
     def _cache_preferences(self) -> None:
         preferences = select_pro_preferences()

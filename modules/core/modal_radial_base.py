@@ -18,8 +18,8 @@ from bpy.types import Context, Event
 from typing import TYPE_CHECKING, Any
 from gpu_extras.batch import batch_for_shader
 
-from .modal_base import SelectProModalBase
 from ..preferences.preferences import select_pro_preferences
+from .modal_base import SelectProModalBase, dashed_line_shader
 
 
 # A value changes by the modal speed preference times this for each pixel the mouse moves.
@@ -67,7 +67,6 @@ class SelectProRadialModalBase(SelectProModalBase):
         theme = context.preferences.themes["Default"].view_3d
         self.line_color = (*theme.view_overlay[:3], 1.0)
 
-        self._setup_line_shader(context)
         self._line_handle = None
 
         self._handle = None
@@ -108,24 +107,26 @@ class SelectProRadialModalBase(SelectProModalBase):
         line_dists = [0.0, 0.0, length, length]
         perp_dists = [half_width, -half_width, half_width, -half_width]
 
+        shader = dashed_line_shader()
+
         try:
             gpu.state.blend_set("ALPHA")
 
-            self._line_shader.bind()
-            self._line_shader.uniform_float("color", self.line_color)
-            self._line_shader.uniform_float("viewportSize", (region.width, region.height))
-            self._line_shader.uniform_float("halfWidth", half_width)
-            self._line_shader.uniform_float("dashLength", DASH_LENGTH * ui_scale)
-            self._line_shader.uniform_float("smallGap", DASH_SMALL_GAP * ui_scale)
-            self._line_shader.uniform_float("gapLength", DASH_GAP * ui_scale)
-            self._line_shader.uniform_float("totalLength", length)
+            shader.bind()
+            shader.uniform_float("color", self.line_color)
+            shader.uniform_float("viewportSize", (region.width, region.height))
+            shader.uniform_float("halfWidth", half_width)
+            shader.uniform_float("dashLength", DASH_LENGTH * ui_scale)
+            shader.uniform_float("smallGap", DASH_SMALL_GAP * ui_scale)
+            shader.uniform_float("gapLength", DASH_GAP * ui_scale)
+            shader.uniform_float("totalLength", length)
 
             batch = batch_for_shader(
-                self._line_shader, "TRIS",
+                shader, "TRIS",
                 {"pos": positions, "lineDist": line_dists, "perpDist": perp_dists},
                 indices=[(0, 1, 2), (1, 3, 2)],
             )
-            batch.draw(self._line_shader)
+            batch.draw(shader)
 
         finally:
             gpu.state.blend_set("NONE")
