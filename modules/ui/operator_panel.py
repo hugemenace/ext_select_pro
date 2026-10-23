@@ -82,6 +82,7 @@ GROUPS: list[Group] = [
                     MESH_OPERATORS["SP_GROW_SHRINK"]["DEFAULT"],
                     MESH_OPERATORS["SP_SIMILAR_ELEMENT"]["DEFAULT"],
                     MESH_OPERATORS["SP_FLOOD_FILL"]["DEFAULT"],
+                    MESH_OPERATORS["SP_ELEMENT_PATTERN"]["DEFAULT"],
                 ],
             },
             {
@@ -101,6 +102,7 @@ GROUPS: list[Group] = [
                     MESH_OPERATORS["SP_EDGE_CONNECTED_SIMILAR"]["CREASE"],
                     MESH_OPERATORS["SP_EDGE_CONNECTED_SIMILAR"]["SEAM"],
                     MESH_OPERATORS["SP_EDGE_CONNECTED_SIMILAR"]["SHARP"],
+                    MESH_OPERATORS["SP_SIMILAR_QUAD_EDGE_LOOPS"]["DEFAULT"],
                 ],
             },
             {

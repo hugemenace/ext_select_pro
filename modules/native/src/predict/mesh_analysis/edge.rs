@@ -103,6 +103,7 @@ pub(super) fn collect_edge_mode_tokens(
             let total_components = components.len();
             let mut loop_components = 0;
             let mut chain_components = 0;
+            let mut quad_loop_components = 0;
             // Whether each loop or chain component is a loop, and its number of edges.
             let mut valid_components: Vec<(bool, usize)> = Vec::new();
             for component_edges in &components {
@@ -117,6 +118,10 @@ pub(super) fn collect_edge_mode_tokens(
                     }
                     ComponentShape::Other => {}
                 }
+
+                if is_complete_quad_loop(component_edges, edge_vertices, edges_per_vertex, faces_per_edge) {
+                    quad_loop_components += 1;
+                }
             }
 
             if loop_components > 0 {
@@ -127,6 +132,9 @@ pub(super) fn collect_edge_mode_tokens(
             }
             if loop_components == total_components && loop_components > 0 {
                 tokens.push(EDGES_SELECTION_IS_EDGE_LOOPS.into());
+            }
+            if quad_loop_components == total_components && quad_loop_components > 0 {
+                tokens.push(EDGES_SELECTION_IS_QUAD_EDGE_LOOPS.into());
             }
             if chain_components > 0 {
                 tokens.push(EDGES_SELECTION_HAS_EDGE_CHAINS.into());
@@ -310,6 +318,63 @@ pub(super) fn collect_edge_mode_tokens(
     }
 
     tokens
+}
+
+// A component is one complete quad loop if walking the loop both ways from its first edge stays
+// inside the component and reaches every edge of it. A single edge does not count, because then
+// every edge between two vertices that are not in a quad grid, such as any edge of a cube, would.
+fn is_complete_quad_loop(
+    component_edges: &[usize],
+    edge_vertices: &[i32],
+    edges_per_vertex: &[Vec<i32>],
+    faces_per_edge: &[Vec<i32>],
+) -> bool {
+    if component_edges.len() < 2 {
+        return false;
+    }
+    // A quad loop can only be followed along edges with one or two faces.
+    if component_edges
+        .iter()
+        .any(|&edge| !(1..=2).contains(&faces_per_edge[edge].len()))
+    {
+        return false;
+    }
+
+    let component: HashSet<i32> = component_edges.iter().map(|&edge| edge as i32).collect();
+    let start = component_edges[0] as i32;
+    let mut visited: HashSet<i32> = HashSet::from([start]);
+
+    for endpoint_side in 0..2 {
+        let mut edge = start;
+        let mut vert = edge_vertices[start as usize * 2 + endpoint_side];
+        let mut closed = false;
+
+        while vert >= 0 {
+            let Some(next) = quad_loop_step(edge, vert, faces_per_edge, edges_per_vertex) else {
+                break;
+            };
+            if next == start {
+                closed = true;
+                break;
+            }
+            if !component.contains(&next) {
+                return false;
+            }
+            if !visited.insert(next) {
+                break;
+            }
+            let next_vert0 = edge_vertices[next as usize * 2];
+            let next_vert1 = edge_vertices[next as usize * 2 + 1];
+            vert = if next_vert0 == vert { next_vert1 } else { next_vert0 };
+            edge = next;
+        }
+
+        if closed {
+            break;
+        }
+    }
+
+    visited.len() == component.len()
 }
 
 // The token is given if a selected closed loop has corners that are not all the same angle, so that LoopTools'

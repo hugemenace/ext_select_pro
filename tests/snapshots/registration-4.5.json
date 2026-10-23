@@ -238,6 +238,34 @@
         }
       }
     },
+    "MESH_OT_select_pro_select_element_pattern": {
+      "bl_description": "Continue the pattern formed by the selected vertices, edges, or faces across the mesh",
+      "bl_idname": "mesh.select_pro_select_element_pattern",
+      "bl_label": "Select Element Pattern",
+      "bl_options": [
+        "BLOCKING",
+        "GRAB_CURSOR",
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "invoked_via_double_click": {
+          "default": false,
+          "name": "Invoked via Double Click",
+          "type": "BOOLEAN"
+        },
+        "percentage": {
+          "default": 100.0,
+          "name": "Percentage",
+          "range": [
+            0.0,
+            100.0
+          ],
+          "subtype": "PERCENTAGE",
+          "type": "FLOAT"
+        }
+      }
+    },
     "MESH_OT_select_pro_select_face_surface": {
       "bl_description": "Select surface based on face property similarity\nSHIFT \u2014 Use all selected faces as starting points instead of just the active face",
       "bl_idname": "mesh.select_pro_select_face_surface",
@@ -527,6 +555,52 @@
           ],
           "subtype": "PERCENTAGE",
           "type": "FLOAT"
+        }
+      }
+    },
+    "MESH_OT_select_pro_select_similar_quad_loops": {
+      "bl_description": "Select edge loops whose face angles and shape match any selected edge loop",
+      "bl_idname": "mesh.select_pro_select_similar_quad_loops",
+      "bl_label": "Select Similar Edge Loops",
+      "bl_options": [
+        "REGISTER",
+        "UNDO"
+      ],
+      "properties": {
+        "angle_tolerance": {
+          "default": 0.436332,
+          "name": "Angle Tolerance",
+          "range": [
+            0.0,
+            3.141593
+          ],
+          "subtype": "ANGLE",
+          "type": "FLOAT"
+        },
+        "invoked_via_double_click": {
+          "default": false,
+          "name": "Invoked via Double Click",
+          "type": "BOOLEAN"
+        },
+        "match_edge_count": {
+          "default": false,
+          "name": "Match Edge Count",
+          "type": "BOOLEAN"
+        },
+        "shape_tolerance": {
+          "default": 5.0,
+          "name": "Shape Tolerance",
+          "range": [
+            0.0,
+            100.0
+          ],
+          "subtype": "PERCENTAGE",
+          "type": "FLOAT"
+        },
+        "use_signed_angle": {
+          "default": false,
+          "name": "Use Signed Angle",
+          "type": "BOOLEAN"
         }
       }
     },
@@ -1255,6 +1329,8 @@
   },
   "handlers": {
     "depsgraph_update_post": [
+      "common.caches.handler",
+      "common.caches.handler",
       "common.caches.handler",
       "common.caches.handler",
       "common.caches.handler",
@@ -2812,6 +2888,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -2850,6 +2927,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -2893,6 +2971,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -2931,6 +3010,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -2974,6 +3054,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -3012,6 +3093,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -3055,6 +3137,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -3093,6 +3176,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -3136,6 +3220,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -3174,6 +3259,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -3217,6 +3303,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -3255,6 +3342,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -3298,6 +3386,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -3336,6 +3425,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -3379,6 +3469,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__EDGE_FACE_ANGLE",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -3417,6 +3508,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -3455,6 +3547,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_NORMAL",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -3497,6 +3590,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -3535,6 +3629,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_NORMAL",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -3577,6 +3672,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -3615,6 +3711,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_NORMAL",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -3657,6 +3754,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -3695,6 +3793,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_NORMAL",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -3737,6 +3836,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -3775,6 +3875,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_NORMAL",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -3817,6 +3918,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -3855,6 +3957,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_NORMAL",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -3897,6 +4000,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -3935,6 +4039,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_NORMAL",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -3977,6 +4082,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -4015,6 +4121,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_NORMAL",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
@@ -4057,6 +4164,7 @@
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SIMILAR__FACE_AREA",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -4096,6 +4204,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SP_FLOOD_FILL__DEFAULT",
@@ -4132,6 +4241,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -4173,6 +4283,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SP_FLOOD_FILL__DEFAULT",
@@ -4209,6 +4320,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -4250,6 +4362,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SP_FLOOD_FILL__DEFAULT",
@@ -4286,6 +4399,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -4327,6 +4441,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SP_FLOOD_FILL__DEFAULT",
@@ -4363,6 +4478,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -4404,6 +4520,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SP_FLOOD_FILL__DEFAULT",
@@ -4440,6 +4557,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -4481,6 +4599,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SP_FLOOD_FILL__DEFAULT",
@@ -4517,6 +4636,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -4558,6 +4678,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SP_FLOOD_FILL__DEFAULT",
@@ -4594,6 +4715,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -4635,6 +4757,7 @@
         "LOOPS__EDGE_LOOPS",
         "LOOPS__EDGE_RINGS",
         "LINKED__EDGE_STRIP",
+        "SP_ELEMENT_PATTERN__DEFAULT",
         "SIMILAR__FACE_REGIONS",
         "TRAIT__FACES_BY_SIDES",
         "SP_FLOOD_FILL__DEFAULT",
@@ -4671,6 +4794,7 @@
         "SIDE_OF_ACTIVE__DEFAULT",
         "SP_EDGE_CONNECTED_SIMILAR__DEFAULT",
         "SP_FACE_SIMILAR_DIRECTION__DEFAULT",
+        "SP_SIMILAR_QUAD_EDGE_LOOPS__DEFAULT",
         "SP_SIMILAR_ELEMENT__DEFAULT",
         "SP_FACE_SIMILAR_ISLANDS__DEFAULT",
         "SP_FACE_SURFACE__BOUNDED",
@@ -7271,6 +7395,41 @@
             ],
             "subtype": "NONE",
             "type": "INT"
+          },
+          "select_similar_quad_loops_angle_tolerance": {
+            "default": 0.0,
+            "name": "select_similar_quad_loops_angle_tolerance",
+            "range": [
+              -3.4028234663852886e+38,
+              3.4028234663852886e+38
+            ],
+            "subtype": "NONE",
+            "type": "FLOAT"
+          },
+          "select_similar_quad_loops_initialized": {
+            "default": false,
+            "name": "select_similar_quad_loops_initialized",
+            "type": "BOOLEAN"
+          },
+          "select_similar_quad_loops_match_edge_count": {
+            "default": false,
+            "name": "select_similar_quad_loops_match_edge_count",
+            "type": "BOOLEAN"
+          },
+          "select_similar_quad_loops_shape_tolerance": {
+            "default": 0.0,
+            "name": "select_similar_quad_loops_shape_tolerance",
+            "range": [
+              -3.4028234663852886e+38,
+              3.4028234663852886e+38
+            ],
+            "subtype": "NONE",
+            "type": "FLOAT"
+          },
+          "select_similar_quad_loops_use_signed_angle": {
+            "default": false,
+            "name": "select_similar_quad_loops_use_signed_angle",
+            "type": "BOOLEAN"
           },
           "select_similar_size_compare_x": {
             "default": false,

@@ -232,6 +232,52 @@ if TYPE_CHECKING:
             include_mirrored: bool,
         ) -> list[int]: ...
 
+    class EdgeSimilarQuadLoops:
+        def __init__(
+            self,
+            vert_positions: Sequence[Sequence[float]],
+            edge_verts: Sequence[Sequence[int]],
+            edge_faces: Sequence[Sequence[int]],
+            vert_edges: Sequence[Sequence[int]],
+            edge_angles: Sequence[float],
+            edge_hidden: Sequence[bool],
+        ) -> None: ...
+
+        def compute(
+            self,
+            selected_edges: Sequence[int],
+            angle_tolerance: float,
+            shape_tolerance: float,
+            use_signed_angle: bool,
+            match_edge_count: bool,
+        ) -> list[int] | None: ...
+
+    class ElementPattern:
+        @staticmethod
+        def from_vertices(
+            vert_positions: Sequence[Sequence[float]],
+            vert_normals: Sequence[Sequence[float]],
+            vert_edges: Sequence[Sequence[int]],
+            edge_verts: Sequence[Sequence[int]],
+            vert_face_counts: Sequence[int],
+            vert_corners: Sequence[Sequence[Sequence[int]]],
+            vert_hidden: Sequence[bool],
+            edge_hidden: Sequence[bool],
+            use_edges: bool,
+        ) -> "ElementPattern": ...
+
+        @staticmethod
+        def from_faces(
+            vert_positions: Sequence[Sequence[float]],
+            edge_verts: Sequence[Sequence[int]],
+            edge_faces: Sequence[Sequence[int]],
+            face_edges: Sequence[Sequence[int]],
+            face_normals: Sequence[Sequence[float]],
+            face_hidden: Sequence[bool],
+        ) -> "ElementPattern": ...
+
+        def compute(self, selected: Sequence[int], order: Sequence[int]) -> list[tuple[int, int]]: ...
+
     def strip_common_affixes(name: str) -> str: ...
 
     def levenshtein_distance(first: str, second: str) -> int: ...

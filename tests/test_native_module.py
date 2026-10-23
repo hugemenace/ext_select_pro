@@ -76,13 +76,21 @@ def test_the_stubs_give_each_function_its_parameters_in_order() -> None:
         assert _stubbed_parameters(stub, method=False) == _parameters(getattr(native, name)), name
 
 
+# A class without a constructor, such as `ElementPattern`, has no signature, and is only made by its static methods.
+def _constructor_parameters(cls: type) -> list[str]:
+    try:
+        return _parameters(cls)
+    except ValueError:
+        return []
+
+
 # If a stub has no `__init__`, the class must take no constructor parameters.
 def test_the_stubs_give_each_constructor_its_parameters_in_order() -> None:
     for name, stub in _stub_classes().items():
         constructor = _stub_functions(stub.body).get("__init__")
         stubbed = _stubbed_parameters(constructor, method=True) if constructor else []
 
-        assert stubbed == _parameters(getattr(native, name)), name
+        assert stubbed == _constructor_parameters(getattr(native, name)), name
 
 
 def test_the_stubs_give_each_method_its_parameters_in_order() -> None:

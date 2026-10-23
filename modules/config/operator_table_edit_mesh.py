@@ -580,11 +580,31 @@ EDIT_MESH_OPERATORS: ModeOperators = {
             invoke=True, prediction_invoke=True, pie_menu_option=False,
         ),
     },
+    "SP_SIMILAR_QUAD_EDGE_LOOPS": {
+        "DEFAULT": make_operator_entry(
+            "mesh.select_pro_select_similar_quad_loops", "Similar Edge Loops", "IPO_EASE_IN_OUT", 250,
+            params={
+                "angle_tolerance": radians(25), "shape_tolerance": 5.0, "use_signed_angle": False,
+                "match_edge_count": False,
+            },
+            prediction_text=None,
+            match_tokens=[(MESH.IS_EDGE_MODE, EDGES.SELECTION_IS_QUAD_EDGE_LOOPS)],
+            invoke=True, prediction_invoke=True,
+        ),
+    },
     "SP_FLOOD_FILL": {
         "DEFAULT": make_operator_entry(
             "mesh.select_pro_select_flood_fill", "Flood Fill", "IMAGE", 150,
             params={}, prediction_text=None,
             match_tokens=[(SELECTION.MULTIPLE, SELECTION.ISOLATED_TARGET)],
+        ),
+    },
+    "SP_ELEMENT_PATTERN": {
+        "DEFAULT": make_operator_entry(
+            "mesh.select_pro_select_element_pattern", "Element Pattern", "MOD_ARRAY", 150,
+            params={}, prediction_text=None,
+            match_tokens=[(SELECTION.SUBSET, SELECTION.MULTIPLE)],
+            invoke=True, prediction_invoke=True,
         ),
     },
     "SP_SMART_SELECT_TOGGLE": {

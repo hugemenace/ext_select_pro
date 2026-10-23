@@ -251,6 +251,19 @@ case("ignores marks", marked, "EDGE", [(10, 11)], operator)
     }
 
 
+# Every interior loop of the grid is straight, flat and four edges long, in both
+# directions. The loops on the boundary have one face, so they are not similar.
+def test_similar_quad_loops_match_the_selected_loop(blender: Session, tmp_path: Path) -> None:
+    body = """
+grid = scene.grid("Grid", 4, 4)
+case("loops", grid, "EDGE", [(5, 6), (6, 7), (7, 8), (8, 9)], "mesh.select_pro_select_similar_quad_loops")
+"""
+    rows = [[row * 5 + column, row * 5 + column + 1] for row in (1, 2, 3) for column in range(4)]
+    columns = [[row * 5 + column, row * 5 + column + 5] for row in range(4) for column in (1, 2, 3)]
+
+    assert run_cases(blender, tmp_path, body) == {"loops": sorted(rows + columns)}
+
+
 def test_boundary_walks_the_open_edge_or_every_sharp_edge(blender: Session, tmp_path: Path) -> None:
     body = """
 grid = scene.grid("Grid", 4, 4)
@@ -327,4 +340,21 @@ case("edges", grid, "EDGE", [(2, 7), (7, 12), (12, 17), (17, 22), (0, 1)], opera
         "faces": [0, 1, 2, 4, 5, 6, 8, 9, 10, 12, 13, 14],
         "vertices": [0, 1, 2, 5, 6, 7, 10, 11, 12, 15, 16, 17, 20, 21, 22],
         "edges": sorted(left),
+    }
+
+
+def test_element_pattern_repeats_the_clicked_steps(blender: Session, tmp_path: Path) -> None:
+    body = """
+grid = scene.grid("Grid", 4, 4)
+strip = scene.grid("Strip", 80, 1)
+operator = "mesh.select_pro_select_element_pattern"
+case("vertices", grid, "VERTEX", [0, 2], operator)
+case("faces", strip, "FACE", [0, 2], operator)
+case("half way", grid, "FACE", [0, 1], operator, percentage=50.0)
+"""
+
+    assert run_cases(blender, tmp_path, body) == {
+        "vertices": [0, 2, 4],
+        "faces": list(range(0, 80, 2)),
+        "half way": [0, 1, 2],
     }

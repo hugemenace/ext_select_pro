@@ -12,6 +12,8 @@ use pyo3::prelude::*;
 
 mod contiguous_path;
 mod edge_similar_element;
+mod edge_similar_quad_loops;
+mod element_pattern;
 mod face_direction;
 mod face_islands;
 mod face_similar_element;
@@ -45,6 +47,8 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<face_direction::FaceDirection>()?;
     module.add_class::<vertex_similar_element::VertexSimilarElement>()?;
     module.add_class::<uv_island_shape::UvIslandShape>()?;
+    module.add_class::<edge_similar_quad_loops::EdgeSimilarQuadLoops>()?;
+    module.add_class::<element_pattern::ElementPattern>()?;
     module.add_class::<predict::obj_analysis::ObjectAnalyser>()?;
     module.add_function(wrap_pyfunction!(predict::obj_analysis::strip_common_affixes, module)?)?;
     module.add_function(wrap_pyfunction!(predict::obj_analysis::levenshtein_distance, module)?)?;

@@ -46,6 +46,10 @@ case("islands", strip("Islands", 4), "FACE", [0], "mesh.select_pro_select_simila
     scene.split_edge((1, 6)))
 case("similar", strip("Similar", 4), "FACE", [0], "mesh.select_pro_select_similar_element",
     scene.move_vertices([4, 9], (2, 0, 0)), check_connected=0)
+case("pattern", strip("Pattern", 6), "FACE", [0, 1], "mesh.select_pro_select_element_pattern",
+    scene.split_edge((3, 10)))
+case("quad loops", grid("Loops"), "EDGE", [(5, 6), (6, 7), (7, 8), (8, 9)], "mesh.select_pro_select_similar_quad_loops",
+    scene.move_vertices([12], (0, 0, 0.5)))
 
 moved = grid("Moved")
 before = scene.run_in_edit_mode(moved, "VERTEX", [12], "mesh.select_pro_select_vertices_by_proximity", radius=1.0)
@@ -60,6 +64,10 @@ scenes.record("cases", cases)
 
 def test_each_operator_analyses_the_mesh_again_after_it_changes(blender: Session, tmp_path: Path) -> None:
     outcome = run(blender, SCRIPT, tmp_path)
+    loops_through_the_middle = {(10, 11), (11, 12), (12, 13), (13, 14), (2, 7), (7, 12), (12, 17), (17, 22)}
+    rows = [[row * 5 + column, row * 5 + column + 1] for row in (1, 2, 3) for column in range(4)]
+    columns = [[row * 5 + column, row * 5 + column + 5] for row in range(4) for column in (1, 2, 3)]
+    loops = sorted(rows + columns)
 
     assert outcome.errors == []
     assert outcome.results["cases"] == {
@@ -70,5 +78,7 @@ def test_each_operator_analyses_the_mesh_again_after_it_changes(blender: Session
         "direction": [list(range(16)), list(range(15))],
         "islands": [[0, 1, 2, 3], [0]],
         "similar": [[0, 1, 2, 3], [0, 1, 2]],
+        "pattern": [list(range(6)), [0, 1, 2]],
+        "quad loops": [loops, [edge for edge in loops if tuple(edge) not in loops_through_the_middle]],
         "proximity after scaling the object": [[7, 11, 12, 13, 17], [12]],
     }

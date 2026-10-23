@@ -1222,6 +1222,76 @@ def _make_2x2_grid() -> tuple[_Mesh, list[int], list[int]]:
     return mesh, outer, inner
 
 
+class TestEdgeSelectionQuadLoops:
+    def test_open_interior_loop(self) -> None:
+        # Edges 2 and 3 cross the middle vertex and end at the border.
+        mesh, _, _ = _make_2x2_grid()
+        data = mesh.build()
+        data["edge_select"][[2, 3]] = 1
+        tokens = _mesh(data, mode_flags=MODE_EDGE)
+        assert EDGES.SELECTION_IS_QUAD_EDGE_LOOPS in tokens
+
+    def test_open_naked_loop(self) -> None:
+        # Edges 0 and 1 run along the top border and end at the corners.
+        mesh, _, _ = _make_2x2_grid()
+        data = mesh.build()
+        data["edge_select"][[0, 1]] = 1
+        tokens = _mesh(data, mode_flags=MODE_EDGE)
+        assert EDGES.SELECTION_IS_QUAD_EDGE_LOOPS in tokens
+
+    def test_closed_naked_loop(self) -> None:
+        data = _make_square_frame().build()
+        data["edge_select"][[0, 1, 2, 3]] = 1
+        tokens = _mesh(data, mode_flags=MODE_EDGE)
+        assert EDGES.SELECTION_IS_QUAD_EDGE_LOOPS in tokens
+
+    def test_two_separate_loops(self) -> None:
+        mesh, _, _ = _make_2x2_grid()
+        data = mesh.build()
+        data["edge_select"][[0, 1, 2, 3]] = 1
+        tokens = _mesh(data, mode_flags=MODE_EDGE)
+        assert EDGES.SELECTION_IS_QUAD_EDGE_LOOPS in tokens
+
+    def test_partial_loop(self) -> None:
+        # The loop continues from edge 6 into edge 7, which is not selected.
+        mesh, _, _ = _make_2x2_grid()
+        data = mesh.build()
+        data["edge_select"][6] = 1
+        tokens = _mesh(data, mode_flags=MODE_EDGE)
+        assert EDGES.SELECTION_IS_QUAD_EDGE_LOOPS not in tokens
+
+    def test_crossing_loops(self) -> None:
+        # Two loops cross at the middle vertex, so the selection is one component that is not a single loop.
+        mesh, _, _ = _make_2x2_grid()
+        data = mesh.build()
+        data["edge_select"][[2, 3, 8, 9]] = 1
+        tokens = _mesh(data, mode_flags=MODE_EDGE)
+        assert EDGES.SELECTION_IS_QUAD_EDGE_LOOPS not in tokens
+
+    def test_loop_with_extra_component(self) -> None:
+        mesh, _, _ = _make_2x2_grid()
+        data = mesh.build()
+        data["edge_select"][[2, 3, 6]] = 1
+        tokens = _mesh(data, mode_flags=MODE_EDGE)
+        assert EDGES.SELECTION_IS_QUAD_EDGE_LOOPS not in tokens
+
+    def test_single_quad_ring(self) -> None:
+        # The loop cannot continue past a vertex with two edges, so each edge is a loop of its own.
+        data = _make_quad().build()
+        data["edge_select"][:] = 1
+        tokens = _mesh(data, mode_flags=MODE_EDGE)
+        assert EDGES.SELECTION_IS_QUAD_EDGE_LOOPS not in tokens
+
+    def test_wire_chain(self) -> None:
+        mesh = _Mesh()
+        vert_0 = mesh.add_vert(0, 0, 0); vert_1 = mesh.add_vert(1, 0, 0); vert_2 = mesh.add_vert(2, 0, 0)
+        mesh.add_edge(vert_0, vert_1); mesh.add_edge(vert_1, vert_2)
+        data = mesh.build()
+        data["edge_select"][:] = 1
+        tokens = _mesh(data, mode_flags=MODE_EDGE)
+        assert EDGES.SELECTION_IS_QUAD_EDGE_LOOPS not in tokens
+
+
 class TestEdgeSelectionLoopBoundaries:
     def test_2x2_grid_all_edges(self) -> None:
         mesh, _, _ = _make_2x2_grid()

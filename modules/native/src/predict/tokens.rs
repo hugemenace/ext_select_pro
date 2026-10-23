@@ -217,6 +217,8 @@ pub const EDGES_SELECTION_HAS_EDGE_LOOPS: &str = "EDGES::SELECTION_HAS_EDGE_LOOP
 pub const EDGES_SELECTION_IS_EDGE_LOOP: &str = "EDGES::SELECTION_IS_EDGE_LOOP";
 // Every connected group of selected edges is a closed loop.
 pub const EDGES_SELECTION_IS_EDGE_LOOPS: &str = "EDGES::SELECTION_IS_EDGE_LOOPS";
+// Every connected group of selected edges is one complete quad loop of two or more edges.
+pub const EDGES_SELECTION_IS_QUAD_EDGE_LOOPS: &str = "EDGES::SELECTION_IS_QUAD_EDGE_LOOPS";
 // A connected group of selected edges is an open chain.
 pub const EDGES_SELECTION_HAS_EDGE_CHAINS: &str = "EDGES::SELECTION_HAS_EDGE_CHAINS";
 // The selection is a single open chain.
