@@ -16,8 +16,8 @@ import blender_scenes as scenes
 from typing import Any
 from mathutils import Vector
 from bmesh.types import BMesh
-from bpy.types import Curve, Object
 from collections.abc import Callable, Sequence
+from bpy.types import Pose, Curve, Object, Armature
 
 
 Vector3 = tuple[float, float, float]
@@ -70,6 +70,27 @@ def cube(name: str, size: float = 1.0, parent: Object | None = None) -> Object:
     half = size / 2
     obj = cuboids(name, [((-half, -half, -half), (half, half, half))])
     obj.parent = parent
+
+    return obj
+
+
+# Each bone is (name, head, tail, parent, connected).
+def armature(name: str, bones: Sequence[tuple[str, Vector3, Vector3, str | None, bool]]) -> Object:
+    data = bpy.data.armatures.new(name)
+    obj = bpy.data.objects.new(name, data)
+    scenes.CONTEXT.scene.collection.objects.link(obj)
+    scenes.edit([obj])
+
+    for bone_name, head, tail, parent, connected in bones:
+        bone = data.edit_bones.new(bone_name)
+        bone.head = head
+        bone.tail = tail
+
+        if parent is not None:
+            bone.parent = data.edit_bones[parent]
+            bone.use_connect = connected
+
+    scenes.leave_edit()
 
     return obj
 
@@ -210,6 +231,48 @@ def mark_seams(edges: Sequence[Sequence[int]]) -> Callable[[BMesh], None]:
             bm.edges[_index(bm, "EDGE", vertices)].seam = True
 
     return change
+
+
+def select_edit_bones(obj: Object, names: Sequence[str]) -> None:
+    bones = _armature(obj).edit_bones
+
+    for bone in bones:
+        bone.select = bone.select_head = bone.select_tail = bone.name in names
+
+    bones.active = bones[names[-1]] if names else None
+
+
+def selected_edit_bones(obj: Object) -> list[str]:
+    return sorted(bone.name for bone in _armature(obj).edit_bones if bone.select)
+
+
+def select_pose_bones(obj: Object, names: Sequence[str]) -> None:
+    bones = scenes.addon("common.bones")
+    data = _armature(obj)
+
+    for pose_bone in _pose(obj).bones:
+        bones.set_pose_bone_selected(pose_bone, pose_bone.name in names)
+
+    data.bones.active = data.bones[names[-1]] if names else None
+
+
+def selected_pose_bones(obj: Object) -> list[str]:
+    bones = scenes.addon("common.bones")
+
+    return sorted(bone.name for bone in _pose(obj).bones if bones.is_pose_bone_selected(bone))
+
+
+def _pose(obj: Object) -> Pose:
+    assert obj.pose is not None
+
+    return obj.pose
+
+
+def _armature(obj: Object) -> Armature:
+    data = obj.data
+    assert isinstance(data, Armature)
+
+    return data
 
 
 # A curve point is named `<spline>:<point>`.

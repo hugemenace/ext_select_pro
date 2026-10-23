@@ -17,6 +17,7 @@ from tooling.lib.blender_session import Session, run
 # The menu then offers each operator that a token matches. The cache is kept until a depsgraph update marks
 # it stale, so each state updates the depsgraph first, as Blender does after every change in the UI.
 SCRIPT = """
+import bpy
 scenes.clear_scene()
 scene = select_pro_scenes
 cache = scenes.addon("modules.predict.prediction_cache")
@@ -59,6 +60,36 @@ scene.select(triangles, "FACE", [0, 1])
 predict("triangles", "EDIT_MESH")
 scenes.leave_edit()
 
+rig = scene.armature("Rig", [(name, (index, 0, 0), (index, 0, 1), None, False) for index, name in enumerate("ABC")])
+scenes.leave_edit()
+shapes = [scene.cube("Round"), scene.cube("Square")]
+for name, shape in zip("ABC", (shapes[0], shapes[0], shapes[1])):
+    rig.pose.bones[name].custom_shape = shape
+scenes.make_active([rig])
+scenes.edit([rig])
+scene.select_edit_bones(rig, ["A"])
+predict("a bone sharing its shape", "EDIT_ARMATURE")
+scenes.leave_edit()
+collection = rig.data.collections.new("Arms")
+for name in "AB":
+    rig.pose.bones[name].color.palette = "THEME01"
+    collection.assign(rig.data.bones[name])
+rig.pose.bones["C"].color.palette = "THEME02"
+bpy.ops.object.mode_set(mode="POSE")
+scene.select_pose_bones(rig, ["A"])
+predict("a pose bone sharing its shape, colour and collection", "POSE")
+bpy.ops.object.mode_set(mode="OBJECT")
+
+for bone in rig.pose.bones:
+    bone.color.palette = "DEFAULT"
+rig.data.bones["A"].color.palette = "THEME03"
+rig.pose.bones["B"].color.palette = "THEME03"
+rig.pose.bones["C"].color.palette = "THEME02"
+bpy.ops.object.mode_set(mode="POSE")
+scene.select_pose_bones(rig, ["A"])
+predict("a pose bone with the bone colour of an overridden one", "POSE")
+bpy.ops.object.mode_set(mode="OBJECT")
+
 scenes.record("predictions", predictions)
 """
 
@@ -80,6 +111,12 @@ def test_predictions_follow_the_scene(blender: Session, tmp_path: Path) -> None:
     assert "MESH::HAS_EDGE_SEAMS" not in tokens("a quad without marks")
     assert "FACES::SELECTION_HAS_TRIANGLES" in tokens("triangles")
     assert "FACES::SELECTION_HAS_TRIANGLES" not in tokens("a quad without marks")
+    assert "BONES::SELECTION_HAS_SHARED_SHAPES" in tokens("a bone sharing its shape")
+    assert {
+        "BONES::SELECTION_HAS_SHARED_SHAPES", "BONES::SELECTION_HAS_SHARED_COLORS",
+        "BONES::SELECTION_HAS_SHARED_BONE_COLLECTIONS",
+    } <= tokens("a pose bone sharing its shape, colour and collection")
+    assert "BONES::SELECTION_HAS_SHARED_COLORS" in tokens("a pose bone with the bone colour of an overridden one")
 
 
 # The varied directions token is given if Blender's Select Similar Direction, run on the selection,

@@ -1,5 +1,34 @@
 {
+  "edit armature": {
+    "armature.select_pro_double_click": null,
+    "curve.select_pro_double_click": "Only available in curve edit mode",
+    "mesh.select_pro_double_click": "Only available in mesh edit mode",
+    "mesh.select_pro_select_connected_similar_edges": "Only available in mesh edit mode",
+    "mesh.select_pro_select_contiguous_edge_path": "Only available in mesh edit mode",
+    "mesh.select_pro_select_edge_boundary": "Only available in mesh edit mode",
+    "mesh.select_pro_select_face_surface": "Only available in mesh edit mode",
+    "mesh.select_pro_select_similar_face_islands": "Only available in mesh edit mode",
+    "mesh.select_pro_select_vertices_by_proximity": "Only available in mesh edit mode",
+    "mesh.select_pro_smart_select_edges": "Only available in mesh edit mode",
+    "object.select_pro_double_click": "Only available in object mode",
+    "object.select_pro_select_hierarchy": "Only available in object mode",
+    "object.select_pro_select_similar_name": "Only available in object mode",
+    "object.select_pro_select_similar_size": "Only available in object mode",
+    "pose.select_pro_double_click": "Only available in pose mode",
+    "view3d.select_pro_toggle_selection": null,
+    "wm.select_pro_add_config_path": null,
+    "wm.select_pro_edit_config_path": null,
+    "wm.select_pro_generate_custom_config": null,
+    "wm.select_pro_move_config_path_down": null,
+    "wm.select_pro_move_config_path_up": null,
+    "wm.select_pro_open_config_folder": null,
+    "wm.select_pro_reload_predictions": null,
+    "wm.select_pro_remove_config_path": null,
+    "wm.select_pro_reset_double_click_defaults": null,
+    "wm.select_pro_reset_prediction_cache": null
+  },
   "edit curve": {
+    "armature.select_pro_double_click": "Only available in armature edit mode",
     "curve.select_pro_double_click": null,
     "mesh.select_pro_double_click": "Only available in mesh edit mode",
     "mesh.select_pro_select_connected_similar_edges": "Only available in mesh edit mode",
@@ -13,6 +42,7 @@
     "object.select_pro_select_hierarchy": "Only available in object mode",
     "object.select_pro_select_similar_name": "Only available in object mode",
     "object.select_pro_select_similar_size": "Only available in object mode",
+    "pose.select_pro_double_click": "Only available in pose mode",
     "view3d.select_pro_toggle_selection": null,
     "wm.select_pro_add_config_path": null,
     "wm.select_pro_edit_config_path": null,
@@ -26,6 +56,7 @@
     "wm.select_pro_reset_prediction_cache": null
   },
   "edit mesh, edge mode": {
+    "armature.select_pro_double_click": "Only available in armature edit mode",
     "curve.select_pro_double_click": "Only available in curve edit mode",
     "mesh.select_pro_double_click": null,
     "mesh.select_pro_select_connected_similar_edges": null,
@@ -39,6 +70,7 @@
     "object.select_pro_select_hierarchy": "Only available in object mode",
     "object.select_pro_select_similar_name": "Only available in object mode",
     "object.select_pro_select_similar_size": "Only available in object mode",
+    "pose.select_pro_double_click": "Only available in pose mode",
     "view3d.select_pro_toggle_selection": null,
     "wm.select_pro_add_config_path": null,
     "wm.select_pro_edit_config_path": null,
@@ -52,6 +84,7 @@
     "wm.select_pro_reset_prediction_cache": null
   },
   "edit mesh, face mode": {
+    "armature.select_pro_double_click": "Only available in armature edit mode",
     "curve.select_pro_double_click": "Only available in curve edit mode",
     "mesh.select_pro_double_click": null,
     "mesh.select_pro_select_connected_similar_edges": "Only available in edge select mode",
@@ -65,6 +98,7 @@
     "object.select_pro_select_hierarchy": "Only available in object mode",
     "object.select_pro_select_similar_name": "Only available in object mode",
     "object.select_pro_select_similar_size": "Only available in object mode",
+    "pose.select_pro_double_click": "Only available in pose mode",
     "view3d.select_pro_toggle_selection": null,
     "wm.select_pro_add_config_path": null,
     "wm.select_pro_edit_config_path": null,
@@ -78,6 +112,7 @@
     "wm.select_pro_reset_prediction_cache": null
   },
   "edit mesh, no native module": {
+    "armature.select_pro_double_click": "Only available in armature edit mode",
     "curve.select_pro_double_click": "Only available in curve edit mode",
     "mesh.select_pro_double_click": null,
     "mesh.select_pro_select_connected_similar_edges": "Only available in edge select mode",
@@ -91,6 +126,7 @@
     "object.select_pro_select_hierarchy": "Only available in object mode",
     "object.select_pro_select_similar_name": "Only available in object mode",
     "object.select_pro_select_similar_size": "Only available in object mode",
+    "pose.select_pro_double_click": "Only available in pose mode",
     "view3d.select_pro_toggle_selection": null,
     "wm.select_pro_add_config_path": null,
     "wm.select_pro_edit_config_path": null,
@@ -104,6 +140,7 @@
     "wm.select_pro_reset_prediction_cache": null
   },
   "edit mesh, vertex mode": {
+    "armature.select_pro_double_click": "Only available in armature edit mode",
     "curve.select_pro_double_click": "Only available in curve edit mode",
     "mesh.select_pro_double_click": null,
     "mesh.select_pro_select_connected_similar_edges": "Only available in edge select mode",
@@ -117,6 +154,7 @@
     "object.select_pro_select_hierarchy": "Only available in object mode",
     "object.select_pro_select_similar_name": "Only available in object mode",
     "object.select_pro_select_similar_size": "Only available in object mode",
+    "pose.select_pro_double_click": "Only available in pose mode",
     "view3d.select_pro_toggle_selection": null,
     "wm.select_pro_add_config_path": null,
     "wm.select_pro_edit_config_path": null,
@@ -130,6 +168,7 @@
     "wm.select_pro_reset_prediction_cache": null
   },
   "object mode, a child": {
+    "armature.select_pro_double_click": "Only available in armature edit mode",
     "curve.select_pro_double_click": "Only available in curve edit mode",
     "mesh.select_pro_double_click": "Only available in mesh edit mode",
     "mesh.select_pro_select_connected_similar_edges": "Only available in mesh edit mode",
@@ -143,6 +182,7 @@
     "object.select_pro_select_hierarchy": null,
     "object.select_pro_select_similar_name": null,
     "object.select_pro_select_similar_size": null,
+    "pose.select_pro_double_click": "Only available in pose mode",
     "view3d.select_pro_toggle_selection": null,
     "wm.select_pro_add_config_path": null,
     "wm.select_pro_edit_config_path": null,
@@ -156,6 +196,7 @@
     "wm.select_pro_reset_prediction_cache": null
   },
   "object mode, nothing selected": {
+    "armature.select_pro_double_click": "Only available in armature edit mode",
     "curve.select_pro_double_click": "Only available in curve edit mode",
     "mesh.select_pro_double_click": "Only available in mesh edit mode",
     "mesh.select_pro_select_connected_similar_edges": "Only available in mesh edit mode",
@@ -169,6 +210,7 @@
     "object.select_pro_select_hierarchy": "The active object must be selected",
     "object.select_pro_select_similar_name": "The active object must be selected",
     "object.select_pro_select_similar_size": "The active object must be selected",
+    "pose.select_pro_double_click": "Only available in pose mode",
     "view3d.select_pro_toggle_selection": null,
     "wm.select_pro_add_config_path": null,
     "wm.select_pro_edit_config_path": null,
@@ -182,6 +224,7 @@
     "wm.select_pro_reset_prediction_cache": null
   },
   "object mode, one object with a child": {
+    "armature.select_pro_double_click": "Only available in armature edit mode",
     "curve.select_pro_double_click": "Only available in curve edit mode",
     "mesh.select_pro_double_click": "Only available in mesh edit mode",
     "mesh.select_pro_select_connected_similar_edges": "Only available in mesh edit mode",
@@ -195,6 +238,35 @@
     "object.select_pro_select_hierarchy": null,
     "object.select_pro_select_similar_name": null,
     "object.select_pro_select_similar_size": null,
+    "pose.select_pro_double_click": "Only available in pose mode",
+    "view3d.select_pro_toggle_selection": null,
+    "wm.select_pro_add_config_path": null,
+    "wm.select_pro_edit_config_path": null,
+    "wm.select_pro_generate_custom_config": null,
+    "wm.select_pro_move_config_path_down": null,
+    "wm.select_pro_move_config_path_up": null,
+    "wm.select_pro_open_config_folder": null,
+    "wm.select_pro_reload_predictions": null,
+    "wm.select_pro_remove_config_path": null,
+    "wm.select_pro_reset_double_click_defaults": null,
+    "wm.select_pro_reset_prediction_cache": null
+  },
+  "pose": {
+    "armature.select_pro_double_click": "Only available in armature edit mode",
+    "curve.select_pro_double_click": "Only available in curve edit mode",
+    "mesh.select_pro_double_click": "Only available in mesh edit mode",
+    "mesh.select_pro_select_connected_similar_edges": "Only available in mesh edit mode",
+    "mesh.select_pro_select_contiguous_edge_path": "Only available in mesh edit mode",
+    "mesh.select_pro_select_edge_boundary": "Only available in mesh edit mode",
+    "mesh.select_pro_select_face_surface": "Only available in mesh edit mode",
+    "mesh.select_pro_select_similar_face_islands": "Only available in mesh edit mode",
+    "mesh.select_pro_select_vertices_by_proximity": "Only available in mesh edit mode",
+    "mesh.select_pro_smart_select_edges": "Only available in mesh edit mode",
+    "object.select_pro_double_click": "Only available in object mode",
+    "object.select_pro_select_hierarchy": "Only available in object mode",
+    "object.select_pro_select_similar_name": "Only available in object mode",
+    "object.select_pro_select_similar_size": "Only available in object mode",
+    "pose.select_pro_double_click": null,
     "view3d.select_pro_toggle_selection": null,
     "wm.select_pro_add_config_path": null,
     "wm.select_pro_edit_config_path": null,

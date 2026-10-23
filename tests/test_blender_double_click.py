@@ -71,6 +71,17 @@ scene.select_curve_points(curve, ["0:0"])
 dispatch("curve", "edit_curve", "curve.select_pro_double_click", "double_click_edit_curve_operator")
 scenes.leave_edit()
 
+rig = scene.armature("Rig", [("Root", (0, 0, 0), (0, 0, 1), None, False), ("A", (0, 0, 1), (0, 0, 2), "Root", True)])
+scenes.edit([rig])
+scene.select_edit_bones(rig, ["A"])
+dispatch("armature", "edit_armature", "armature.select_pro_double_click", "double_click_edit_armature_operator")
+scenes.leave_edit()
+scenes.make_active([rig])
+bpy.ops.object.mode_set(mode="POSE")
+scene.select_pose_bones(rig, ["A"])
+dispatch("pose", "pose", "pose.select_pro_double_click", "double_click_pose_operator")
+bpy.ops.object.mode_set(mode="OBJECT")
+
 scenes.record("choices", choices)
 """
 
@@ -81,7 +92,7 @@ def test_every_double_click_choice_calls_an_operator_that_accepts_its_properties
 ) -> None:
     outcome = run(blender, SCRIPT, tmp_path)
     choices = outcome.results["choices"]
-    modes = ["object", "mesh VERTEX", "mesh EDGE", "mesh FACE", "curve"]
+    modes = ["object", "mesh VERTEX", "mesh EDGE", "mesh FACE", "curve", "armature", "pose"]
 
     assert outcome.errors == []
     assert {name: choice for name, choice in choices.items() if not is_expected(name, choice)} == {}

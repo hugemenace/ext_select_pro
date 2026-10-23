@@ -12,7 +12,7 @@
 from typing import TypedDict
 from bmesh.types import BMesh
 from collections.abc import Iterable
-from bpy.types import Curve, Object, Context
+from bpy.types import Pose, Curve, Object, Context, Armature
 
 
 # The data each predictor reads. Only the data for the current mode is set, and the rest is `None`.
@@ -23,6 +23,8 @@ class PredictionMetadata(TypedDict):
     view_layer_objects: list[Object]
     bmesh_object: BMesh | None
     curve_data: Curve | None
+    armature_data: Armature | None
+    pose_data: Pose | None
 
 
 class PredictorBase:

@@ -188,6 +188,48 @@ if TYPE_CHECKING:
         def set_object_matrix(self, matrix: Sequence[Sequence[float]]) -> None: ...
         def analyse(self) -> list[str]: ...
 
+    class EditArmatureAnalyser:
+        def set_bones(
+            self,
+            names: list[str],
+            select: Any,
+            lengths: Any,
+            parent_indices: Any,
+            child_count: Any,
+            colors: list[str],
+            shape_ids: list[str],
+            collection_keys: list[str],
+        ) -> None: ...
+
+        def analyse(self) -> list[str]: ...
+
+    class PoseArmatureAnalyser:
+        def set_bones(
+            self,
+            names: list[str],
+            select: Any,
+            lengths: Any,
+            parent_indices: Any,
+            child_count: Any,
+            colors: list[str],
+            shape_ids: list[str],
+            collection_keys: list[str],
+        ) -> None: ...
+
+        def set_active_pose(
+            self,
+            rotation_mode: str,
+            rotation_w: float,
+            rotation_x: float,
+            rotation_y: float,
+            rotation_z: float,
+            scale_x: float,
+            scale_y: float,
+            scale_z: float,
+        ) -> None: ...
+
+        def analyse(self) -> list[str]: ...
+
 ORDER = -90
 
 NATIVE_AVAILABLE: bool = False

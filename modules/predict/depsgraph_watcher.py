@@ -22,6 +22,8 @@ _RELEVANT_TYPES = {
     "OBJECT":        (bpy.types.Object, bpy.types.Scene),
     "EDIT_MESH":     (bpy.types.Mesh,),
     "EDIT_CURVE":    (bpy.types.Curve,),
+    "EDIT_ARMATURE": (bpy.types.Armature,),
+    "POSE":          (bpy.types.Armature,),
 }
 
 

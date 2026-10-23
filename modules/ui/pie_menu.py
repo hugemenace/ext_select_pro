@@ -27,6 +27,8 @@ PIE_SLOTS = 8
 MODE_SLOT_PREFIXES = {
     "OBJECT": "pie_object_slot_",
     "EDIT_CURVE": "pie_edit_curve_slot_",
+    "EDIT_ARMATURE": "pie_edit_armature_slot_",
+    "POSE": "pie_pose_slot_",
 }
 
 

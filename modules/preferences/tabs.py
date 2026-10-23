@@ -23,6 +23,8 @@ PIE_MODE_SECTIONS = (
     ("Edit Mesh Mode — Edge", "edit_mesh_edge", "pie_show_edit_mesh_edge"),
     ("Edit Mesh Mode — Face", "edit_mesh_face", "pie_show_edit_mesh_face"),
     ("Edit Curve Mode", "edit_curve", "pie_show_edit_curve"),
+    ("Edit Armature Mode", "edit_armature", "pie_show_edit_armature"),
+    ("Pose Mode", "pose", "pie_show_pose"),
 )
 
 NATIVE_MISSING = (
@@ -131,6 +133,7 @@ def _draw_predictions_settings(layout: UILayout, preferences: AddonPreferences) 
     col.prop(preferences, "predict_max_objects")
     col.prop(preferences, "predict_max_polygons")
     col.prop(preferences, "predict_max_curve_points")
+    col.prop(preferences, "predict_max_bones")
 
 
 def _draw_double_click_settings(layout: UILayout, preferences: AddonPreferences) -> None:
@@ -157,6 +160,12 @@ def _draw_double_click_settings(layout: UILayout, preferences: AddonPreferences)
     right.use_property_decorate = False
     right.prop(preferences, "enable_double_click_edit_curve_operator")
     right.prop(preferences, "double_click_edit_curve_operator")
+    right.separator()
+    right.prop(preferences, "enable_double_click_edit_armature_operator")
+    right.prop(preferences, "double_click_edit_armature_operator")
+    right.separator()
+    right.prop(preferences, "enable_double_click_pose_operator")
+    right.prop(preferences, "double_click_pose_operator")
 
     col.separator()
     col.prop(preferences, "remember_double_click_operator_settings")

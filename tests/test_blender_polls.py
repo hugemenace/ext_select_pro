@@ -19,6 +19,7 @@ SNAPSHOTS = Path(__file__).resolve().parent / "snapshots"
 # through `bpy.ops`, to check that the plain copies `poll_message` calls pass and fail as the registered operators do.
 SCRIPT = """
 import sys
+import bpy
 import contextlib
 scenes.clear_scene()
 scene = select_pro_scenes
@@ -66,6 +67,14 @@ curve = scene.curve("Path", 3)
 scenes.edit([curve])
 capture("edit curve")
 scenes.leave_edit()
+rig = scene.armature("Rig", [("Root", (0, 0, 0), (0, 0, 1), None, False)])
+scenes.edit([rig])
+capture("edit armature")
+scenes.leave_edit()
+scenes.make_active([rig])
+bpy.ops.object.mode_set(mode="POSE")
+capture("pose")
+bpy.ops.object.mode_set(mode="OBJECT")
 
 scenes.record("states", states)
 scenes.record("disagreements", disagreements)

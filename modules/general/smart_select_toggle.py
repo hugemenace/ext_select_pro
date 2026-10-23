@@ -22,6 +22,7 @@ from ..lib.polling import SELECTION_TOGGLE
 from ...common.operators import OperatorResult
 from ...common.polling import get_mode, get_mesh_select_mode, poll_with_message
 from ...common.curves import get_object_curve, control_points, is_control_point_selected
+from ...common.bones import get_object_pose, get_object_armature, is_pose_bone_selected, set_pose_bone_selected
 
 
 class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
@@ -44,8 +45,14 @@ class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
             if mode == "EDIT_MESH":
                 return self._execute_edit_mesh(context)
 
+            if mode == "EDIT_ARMATURE":
+                return self._execute_edit_armature(context)
+
             if mode == "EDIT_CURVE":
                 return self._execute_edit_curve(context)
+
+            if mode == "POSE":
+                return self._execute_pose(context)
 
             return {"CANCELLED"}
         except Exception as exc:
@@ -87,6 +94,28 @@ class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
 
         return {"FINISHED"}
 
+    def _execute_edit_armature(self, context: Context) -> OperatorResult:
+        obj_bones = [
+            (obj, [bone for bone in get_object_armature(obj).edit_bones if not bone.hide])
+            for obj in context.objects_in_mode
+        ]
+        all_selected = all(bone.select for _, bones in obj_bones for bone in bones)
+
+        for obj, bones in obj_bones:
+            if all_selected:
+                for bone in bones:
+                    bone.select = False
+                    bone.select_head = False
+                    bone.select_tail = False
+                get_object_armature(obj).edit_bones.active = None
+            else:
+                for bone in bones:
+                    bone.select = True
+                    bone.select_head = True
+                    bone.select_tail = True
+
+        return {"FINISHED"}
+
     def _execute_edit_curve(self, context: Context) -> OperatorResult:
         points = [point for obj in context.objects_in_mode for *_, point in control_points(get_object_curve(obj))]
         all_selected = all(is_control_point_selected(point) for point in points)
@@ -98,6 +127,21 @@ class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
                 point.select_right_handle = not all_selected
             else:
                 point.select = not all_selected
+
+        return {"FINISHED"}
+
+    def _execute_pose(self, context: Context) -> OperatorResult:
+        obj_bones = [
+            (obj, [bone for bone in get_object_pose(obj).bones if not bone.bone.hide])
+            for obj in context.objects_in_mode
+        ]
+        all_selected = all(is_pose_bone_selected(bone) for _, bones in obj_bones for bone in bones)
+
+        for obj, bones in obj_bones:
+            for bone in bones:
+                set_pose_bone_selected(bone, not all_selected)
+            if all_selected:
+                get_object_armature(obj).bones.active = None
 
         return {"FINISHED"}
 

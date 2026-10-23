@@ -45,23 +45,23 @@ def test_tokens_are_stale_for_another_object(cache: ModuleType) -> None:
 
 
 def test_marking_a_mode_stale_keeps_its_tokens_until_the_next_update(cache: ModuleType) -> None:
-    cache.update("EDIT_MESH", ["MESH::HAS_EDGE_SEAMS"])
-    cache.mark_stale("EDIT_MESH")
+    cache.update("POSE", ["BONES::HAS_MIRROR"])
+    cache.mark_stale("POSE")
 
-    assert cache.is_stale("EDIT_MESH")
-    assert cache.get_tokens("EDIT_MESH") == ["MESH::HAS_EDGE_SEAMS"]
+    assert cache.is_stale("POSE")
+    assert cache.get_tokens("POSE") == ["BONES::HAS_MIRROR"]
 
 
 def test_clearing_drops_every_modes_tokens(cache: ModuleType) -> None:
-    cache.update("EDIT_MESH", ["MESH::HAS_EDGE_SEAMS"])
+    cache.update("POSE", ["BONES::HAS_MIRROR"])
     cache.update("OBJECT", ["SELECTION::NONE"])
     cache.mark_all_stale()
 
-    assert cache.is_stale("EDIT_MESH") and cache.get_tokens("OBJECT") == ["SELECTION::NONE"]
+    assert cache.is_stale("POSE") and cache.get_tokens("OBJECT") == ["SELECTION::NONE"]
 
     cache.clear()
 
-    assert cache.get_tokens("EDIT_MESH") is None and cache.get_tokens("OBJECT") is None
+    assert cache.get_tokens("POSE") is None and cache.get_tokens("OBJECT") is None
 
 
 def test_an_unknown_mode_is_always_stale_and_never_stored(cache: ModuleType) -> None:

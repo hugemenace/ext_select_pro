@@ -68,6 +68,22 @@ DOUBLE_CLICK_EDIT_CURVE_ITEMS = [
     ("SELECT_SIMILAR_DIRECTION", "Select Similar Points by Direction", "Run select similar operator"),
 ]
 
+DOUBLE_CLICK_EDIT_ARMATURE_ITEMS = [
+    ("NOTHING", "Do Nothing", "Do nothing on double-click"),
+    ("SELECT_LINKED", "Select Linked Bones (Chain)", "Run select linked operator"),
+    ("SELECT_SIMILAR_PREFIX", "Select Similar Bones by Prefix", "Run select similar operator"),
+    ("SELECT_SIMILAR_SUFFIX", "Select Similar Bones by Suffix", "Run select similar operator"),
+    ("SELECT_SIMILAR_COLOR", "Select Similar Bones by Color", "Run select similar operator"),
+    ("SELECT_SIMILAR_COLLECTION", "Select Similar Bones by Collection", "Run select similar operator"),
+]
+
+DOUBLE_CLICK_POSE_ITEMS = [
+    ("NOTHING", "Do Nothing", "Do nothing on double-click"),
+    ("SELECT_LINKED", "Select Linked Bones (Chain)", "Run select linked operator"),
+    ("SELECT_SIMILAR_COLOR", "Select Similar Bones by Color", "Run select similar operator"),
+    ("SELECT_SIMILAR_COLLECTION", "Select Similar Bones by Collection", "Run select similar operator"),
+]
+
 
 # `mesh.select_similar` and `uv.select_similar` only accept some `type` values in each select
 # mode, so a pie for one select mode only offers the entries that set one of those values.
@@ -108,6 +124,8 @@ PIE_EDIT_MESH_VERTEX_SLOT_ITEMS = _build_pie_slot_items("EDIT_MESH", "VERTEX")
 PIE_EDIT_MESH_EDGE_SLOT_ITEMS = _build_pie_slot_items("EDIT_MESH", "EDGE")
 PIE_EDIT_MESH_FACE_SLOT_ITEMS = _build_pie_slot_items("EDIT_MESH", "FACE")
 PIE_EDIT_CURVE_SLOT_ITEMS = _build_pie_slot_items("EDIT_CURVE")
+PIE_EDIT_ARMATURE_SLOT_ITEMS = _build_pie_slot_items("EDIT_ARMATURE")
+PIE_POSE_SLOT_ITEMS = _build_pie_slot_items("POSE")
 
 
 def _keymaps_update(self: AddonPreferences, context: Context) -> None:
@@ -210,6 +228,14 @@ class SelectProPreferences(AddonPreferences):
         soft_max=1000000,
     )
 
+    predict_max_bones: IntProperty(
+        name="Max bones before skipping predictions",
+        description="Predictions are skipped in Edit Armature and Pose Mode when the bone count exceeds this value",
+        default=1000,
+        min=1,
+        soft_max=1000000,
+    )
+
     enable_auto_prediction_threshold: BoolProperty(
         name="Enable automatic prediction skipping",
         description="Automatically reduce prediction thresholds when predictions take too long to run",
@@ -277,6 +303,8 @@ class SelectProPreferences(AddonPreferences):
     pie_show_edit_mesh_edge: BoolProperty(name="Edit Mesh Mode — Edge", default=False, options={"SKIP_SAVE"})
     pie_show_edit_mesh_face: BoolProperty(name="Edit Mesh Mode — Face", default=False, options={"SKIP_SAVE"})
     pie_show_edit_curve: BoolProperty(name="Edit Curve Mode", default=False, options={"SKIP_SAVE"})
+    pie_show_edit_armature: BoolProperty(name="Edit Armature Mode", default=False, options={"SKIP_SAVE"})
+    pie_show_pose: BoolProperty(name="Pose Mode", default=False, options={"SKIP_SAVE"})
 
     pie_object_slot_1: EnumProperty(name="West", items=PIE_OBJECT_SLOT_ITEMS, default="NONE")
     pie_object_slot_2: EnumProperty(name="East", items=PIE_OBJECT_SLOT_ITEMS, default="SP_SIMILAR_SIZE__DIMENSIONS")
@@ -341,6 +369,26 @@ class SelectProPreferences(AddonPreferences):
     pie_edit_curve_slot_7: EnumProperty(name="Southwest", items=PIE_EDIT_CURVE_SLOT_ITEMS, default="MAIN_MENU")
     pie_edit_curve_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_CURVE_SLOT_ITEMS, default="NONE")
 
+    pie_edit_armature_slot_1: EnumProperty(name="West", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="MIRROR__DEFAULT")
+    pie_edit_armature_slot_2: EnumProperty(name="East", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="NONE")
+    pie_edit_armature_slot_3: EnumProperty(
+        name="South", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT",
+    )
+    pie_edit_armature_slot_4: EnumProperty(name="North", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="PREDICT_LIST")
+    pie_edit_armature_slot_5: EnumProperty(name="Northwest", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="NONE")
+    pie_edit_armature_slot_6: EnumProperty(name="Northeast", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="NONE")
+    pie_edit_armature_slot_7: EnumProperty(name="Southwest", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="MAIN_MENU")
+    pie_edit_armature_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_ARMATURE_SLOT_ITEMS, default="NONE")
+
+    pie_pose_slot_1: EnumProperty(name="West", items=PIE_POSE_SLOT_ITEMS, default="CONSTRAINT_TARGET__DEFAULT")
+    pie_pose_slot_2: EnumProperty(name="East", items=PIE_POSE_SLOT_ITEMS, default="NONE")
+    pie_pose_slot_3: EnumProperty(name="South", items=PIE_POSE_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT")
+    pie_pose_slot_4: EnumProperty(name="North", items=PIE_POSE_SLOT_ITEMS, default="PREDICT_LIST")
+    pie_pose_slot_5: EnumProperty(name="Northwest", items=PIE_POSE_SLOT_ITEMS, default="NONE")
+    pie_pose_slot_6: EnumProperty(name="Northeast", items=PIE_POSE_SLOT_ITEMS, default="NONE")
+    pie_pose_slot_7: EnumProperty(name="Southwest", items=PIE_POSE_SLOT_ITEMS, default="MAIN_MENU")
+    pie_pose_slot_8: EnumProperty(name="Southeast", items=PIE_POSE_SLOT_ITEMS, default="NONE")
+
     pie_predict_list_limit: IntProperty(name="Predictions List Limit", default=12, min=1, max=12)
 
     enable_double_click_object_operator: BoolProperty(
@@ -357,6 +405,18 @@ class SelectProPreferences(AddonPreferences):
 
     enable_double_click_edit_curve_operator: BoolProperty(
         name="Enable Double-Click in Edit Curve Mode",
+        default=True,
+        update=_keymaps_update,
+    )
+
+    enable_double_click_edit_armature_operator: BoolProperty(
+        name="Enable Double-Click in Edit Armature Mode",
+        default=True,
+        update=_keymaps_update,
+    )
+
+    enable_double_click_pose_operator: BoolProperty(
+        name="Enable Double-Click in Pose Mode",
         default=True,
         update=_keymaps_update,
     )
@@ -399,6 +459,20 @@ class SelectProPreferences(AddonPreferences):
         name="Curve",
         description="Operator to execute when double-clicking a point in edit curve mode",
         items=DOUBLE_CLICK_EDIT_CURVE_ITEMS,
+        default="SELECT_LINKED",
+    )
+
+    double_click_edit_armature_operator: EnumProperty(
+        name="Armature",
+        description="Operator to execute when double-clicking a bone in edit armature mode",
+        items=DOUBLE_CLICK_EDIT_ARMATURE_ITEMS,
+        default="SELECT_LINKED",
+    )
+
+    double_click_pose_operator: EnumProperty(
+        name="Pose",
+        description="Operator to execute when double-clicking a bone in pose mode",
+        items=DOUBLE_CLICK_POSE_ITEMS,
         default="SELECT_LINKED",
     )
 

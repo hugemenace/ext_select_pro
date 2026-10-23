@@ -16,6 +16,7 @@ from tooling.lib.blender_session import Session, run
 # Each case runs the toggle twice, from a partial selection, and records the selection after each run. The first
 # run selects everything that is visible, and the second deselects it, because everything is then selected.
 SCRIPT = """
+import bpy
 scenes.clear_scene()
 scene = select_pro_scenes
 cases = {}
@@ -42,6 +43,20 @@ scene.select(grid, "VERTEX", [0])
 toggle_twice("mesh vertices", lambda: scene.selection(grid, "VERTEX"))
 scenes.leave_edit()
 
+rig = scene.armature("Rig", [("Root", (0, 0, 0), (0, 0, 1), None, False), ("Tip", (0, 0, 1), (0, 0, 2), "Root", True)])
+scenes.edit([rig])
+scene.select_edit_bones(rig, ["Root"])
+rig.data.edit_bones.active = rig.data.edit_bones["Root"]
+toggle_twice("edit bones", lambda: [scene.selected_edit_bones(rig), rig.data.edit_bones.active is None])
+scenes.leave_edit()
+
+scenes.make_active([rig])
+bpy.ops.object.mode_set(mode="POSE")
+scene.select_pose_bones(rig, ["Root"])
+rig.data.bones.active = rig.data.bones["Root"]
+toggle_twice("pose bones", lambda: [scene.selected_pose_bones(rig), rig.data.bones.active is None])
+bpy.ops.object.mode_set(mode="OBJECT")
+
 curve = scene.curve("Curve", 2)
 scenes.edit([curve])
 scene.select_curve_points(curve, ["0:0"])
@@ -59,6 +74,8 @@ def test_smart_select_toggle_selects_everything_then_nothing_in_each_mode(blende
     assert outcome.results["cases"] == {
         "objects": [["First", "Second"], []],
         "mesh vertices": [list(range(9)), []],
+        "edit bones": [[["Root", "Tip"], False], [[], True]],
+        "pose bones": [[["Root", "Tip"], False], [[], True]],
         "curve points": [["0:0", "0:1", "1:0", "1:1"], []],
     }
 

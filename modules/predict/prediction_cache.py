@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from bpy.types import Object
 
 
-MODES = ("OBJECT", "EDIT_MESH", "EDIT_CURVE")
+MODES = ("OBJECT", "EDIT_MESH", "EDIT_CURVE", "EDIT_ARMATURE", "POSE")
 
 
 # The tokens are kept until the mode's object changes, or the entry is marked stale.

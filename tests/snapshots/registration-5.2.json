@@ -4,6 +4,16 @@
     "VIEW3D_MT_object_context_menu": []
   },
   "classes": {
+    "ARMATURE_OT_select_pro_double_click": {
+      "bl_description": "Internal dispatch operator for edit armature mode double click",
+      "bl_idname": "armature.select_pro_double_click",
+      "bl_label": "Edit Armature Mode Double Click Dispatch (Internal)",
+      "bl_options": [
+        "INTERNAL",
+        "MACRO"
+      ],
+      "properties": {}
+    },
     "CURVE_OT_select_pro_double_click": {
       "bl_description": "Internal dispatch operator for edit curve mode double click",
       "bl_idname": "curve.select_pro_double_click",
@@ -473,6 +483,26 @@
         }
       }
     },
+    "POSE_OT_select_pro_double_click": {
+      "bl_description": "Internal dispatch operator for pose mode double click",
+      "bl_idname": "pose.select_pro_double_click",
+      "bl_label": "Pose Mode Double Click Dispatch (Internal)",
+      "bl_options": [
+        "INTERNAL",
+        "MACRO"
+      ],
+      "properties": {}
+    },
+    "SELECT_PRO_MT_blender_edit_armature": {
+      "bl_idname": "SELECT_PRO_MT_blender_edit_armature",
+      "bl_label": "Edit Armature Select Menu",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_blender_edit_armature_select_similar": {
+      "bl_idname": "SELECT_PRO_MT_blender_edit_armature_select_similar",
+      "bl_label": "Select Similar",
+      "properties": {}
+    },
     "SELECT_PRO_MT_blender_edit_curve": {
       "bl_idname": "SELECT_PRO_MT_blender_edit_curve",
       "bl_label": "Edit Curve Select Menu",
@@ -535,6 +565,21 @@
     },
     "SELECT_PRO_MT_blender_obj_select_more_less": {
       "bl_idname": "SELECT_PRO_MT_blender_obj_select_more_less",
+      "bl_label": "More/Less",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_blender_pose": {
+      "bl_idname": "SELECT_PRO_MT_blender_pose",
+      "bl_label": "Pose Select Menu",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_blender_pose_select_grouped": {
+      "bl_idname": "SELECT_PRO_MT_blender_pose_select_grouped",
+      "bl_label": "Select Grouped",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_blender_pose_select_more_less": {
+      "bl_idname": "SELECT_PRO_MT_blender_pose_select_more_less",
       "bl_label": "More/Less",
       "properties": {}
     },
@@ -700,6 +745,78 @@
   },
   "keymap items": [
     [
+      "Armature",
+      "armature.select_pro_double_click",
+      "",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Armature",
+      "armature.select_pro_double_click",
+      "",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK",
+      1,
+      true
+    ],
+    [
+      "Armature",
+      "armature.select_pro_double_click",
+      "",
+      "RIGHTMOUSE",
+      "DOUBLE_CLICK",
+      0,
+      false
+    ],
+    [
+      "Armature",
+      "armature.select_pro_double_click",
+      "",
+      "RIGHTMOUSE",
+      "DOUBLE_CLICK",
+      1,
+      false
+    ],
+    [
+      "Armature",
+      "wm.call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Armature",
+      "wm.call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "PRESS",
+      0,
+      true
+    ],
+    [
+      "Armature",
+      "wm.call_menu_pie",
+      "SELECT_PRO_MT_pie",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      false
+    ],
+    [
+      "Armature",
+      "wm.call_menu_pie",
+      "SELECT_PRO_MT_pie",
+      "A",
+      "PRESS",
+      0,
+      false
+    ],
+    [
       "Curve",
       "curve.select_pro_double_click",
       "",
@@ -908,6 +1025,78 @@
     ],
     [
       "Object Mode",
+      "wm.call_menu_pie",
+      "SELECT_PRO_MT_pie",
+      "A",
+      "PRESS",
+      0,
+      false
+    ],
+    [
+      "Pose",
+      "pose.select_pro_double_click",
+      "",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Pose",
+      "pose.select_pro_double_click",
+      "",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK",
+      1,
+      true
+    ],
+    [
+      "Pose",
+      "pose.select_pro_double_click",
+      "",
+      "RIGHTMOUSE",
+      "DOUBLE_CLICK",
+      0,
+      false
+    ],
+    [
+      "Pose",
+      "pose.select_pro_double_click",
+      "",
+      "RIGHTMOUSE",
+      "DOUBLE_CLICK",
+      1,
+      false
+    ],
+    [
+      "Pose",
+      "wm.call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Pose",
+      "wm.call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "PRESS",
+      0,
+      true
+    ],
+    [
+      "Pose",
+      "wm.call_menu_pie",
+      "SELECT_PRO_MT_pie",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      false
+    ],
+    [
+      "Pose",
       "wm.call_menu_pie",
       "SELECT_PRO_MT_pie",
       "A",
@@ -936,6 +1125,19 @@
       "default": false,
       "name": "Complete on Mouse Release",
       "type": "BOOLEAN"
+    },
+    "double_click_edit_armature_operator": {
+      "default": "SELECT_LINKED",
+      "items": [
+        "NOTHING",
+        "SELECT_LINKED",
+        "SELECT_SIMILAR_PREFIX",
+        "SELECT_SIMILAR_SUFFIX",
+        "SELECT_SIMILAR_COLOR",
+        "SELECT_SIMILAR_COLLECTION"
+      ],
+      "name": "Armature",
+      "type": "ENUM"
     },
     "double_click_edit_curve_operator": {
       "default": "SELECT_LINKED",
@@ -1002,6 +1204,17 @@
       "name": "Object",
       "type": "ENUM"
     },
+    "double_click_pose_operator": {
+      "default": "SELECT_LINKED",
+      "items": [
+        "NOTHING",
+        "SELECT_LINKED",
+        "SELECT_SIMILAR_COLOR",
+        "SELECT_SIMILAR_COLLECTION"
+      ],
+      "name": "Pose",
+      "type": "ENUM"
+    },
     "enable_auto_prediction_threshold": {
       "default": true,
       "name": "Enable automatic prediction skipping",
@@ -1010,6 +1223,11 @@
     "enable_context_menu": {
       "default": false,
       "name": "Enable right-click context menu integration (requires reload)",
+      "type": "BOOLEAN"
+    },
+    "enable_double_click_edit_armature_operator": {
+      "default": true,
+      "name": "Enable Double-Click in Edit Armature Mode",
       "type": "BOOLEAN"
     },
     "enable_double_click_edit_curve_operator": {
@@ -1025,6 +1243,11 @@
     "enable_double_click_object_operator": {
       "default": true,
       "name": "Enable Double-Click in Object Mode",
+      "type": "BOOLEAN"
+    },
+    "enable_double_click_pose_operator": {
+      "default": true,
+      "name": "Enable Double-Click in Pose Mode",
       "type": "BOOLEAN"
     },
     "enable_global_pinned_items": {
@@ -1095,6 +1318,270 @@
       ],
       "subtype": "NONE",
       "type": "INT"
+    },
+    "pie_edit_armature_slot_1": {
+      "default": "MIRROR__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SIMILAR__BONE_COLLECTION",
+        "HIERARCHY__CHILD",
+        "SIMILAR__CHILDREN",
+        "SIMILAR__COLOR",
+        "SIMILAR__DIRECTION",
+        "HIERARCHY__EXTEND_CHILD",
+        "HIERARCHY__EXTEND_PARENT",
+        "SIMILAR__IMMEDIATE_CHILDREN",
+        "SELECT_ALL__INVERT",
+        "SIMILAR__LENGTH",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "HIERARCHY__PARENT",
+        "SIMILAR__PREFIX",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "SIMILAR__SHAPE",
+        "SIMILAR__SIBLINGS",
+        "SIMILAR__SUFFIX"
+      ],
+      "name": "West",
+      "type": "ENUM"
+    },
+    "pie_edit_armature_slot_2": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SIMILAR__BONE_COLLECTION",
+        "HIERARCHY__CHILD",
+        "SIMILAR__CHILDREN",
+        "SIMILAR__COLOR",
+        "SIMILAR__DIRECTION",
+        "HIERARCHY__EXTEND_CHILD",
+        "HIERARCHY__EXTEND_PARENT",
+        "SIMILAR__IMMEDIATE_CHILDREN",
+        "SELECT_ALL__INVERT",
+        "SIMILAR__LENGTH",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "HIERARCHY__PARENT",
+        "SIMILAR__PREFIX",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "SIMILAR__SHAPE",
+        "SIMILAR__SIBLINGS",
+        "SIMILAR__SUFFIX"
+      ],
+      "name": "East",
+      "type": "ENUM"
+    },
+    "pie_edit_armature_slot_3": {
+      "default": "SP_SMART_SELECT_TOGGLE__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SIMILAR__BONE_COLLECTION",
+        "HIERARCHY__CHILD",
+        "SIMILAR__CHILDREN",
+        "SIMILAR__COLOR",
+        "SIMILAR__DIRECTION",
+        "HIERARCHY__EXTEND_CHILD",
+        "HIERARCHY__EXTEND_PARENT",
+        "SIMILAR__IMMEDIATE_CHILDREN",
+        "SELECT_ALL__INVERT",
+        "SIMILAR__LENGTH",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "HIERARCHY__PARENT",
+        "SIMILAR__PREFIX",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "SIMILAR__SHAPE",
+        "SIMILAR__SIBLINGS",
+        "SIMILAR__SUFFIX"
+      ],
+      "name": "South",
+      "type": "ENUM"
+    },
+    "pie_edit_armature_slot_4": {
+      "default": "PREDICT_LIST",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SIMILAR__BONE_COLLECTION",
+        "HIERARCHY__CHILD",
+        "SIMILAR__CHILDREN",
+        "SIMILAR__COLOR",
+        "SIMILAR__DIRECTION",
+        "HIERARCHY__EXTEND_CHILD",
+        "HIERARCHY__EXTEND_PARENT",
+        "SIMILAR__IMMEDIATE_CHILDREN",
+        "SELECT_ALL__INVERT",
+        "SIMILAR__LENGTH",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "HIERARCHY__PARENT",
+        "SIMILAR__PREFIX",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "SIMILAR__SHAPE",
+        "SIMILAR__SIBLINGS",
+        "SIMILAR__SUFFIX"
+      ],
+      "name": "North",
+      "type": "ENUM"
+    },
+    "pie_edit_armature_slot_5": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SIMILAR__BONE_COLLECTION",
+        "HIERARCHY__CHILD",
+        "SIMILAR__CHILDREN",
+        "SIMILAR__COLOR",
+        "SIMILAR__DIRECTION",
+        "HIERARCHY__EXTEND_CHILD",
+        "HIERARCHY__EXTEND_PARENT",
+        "SIMILAR__IMMEDIATE_CHILDREN",
+        "SELECT_ALL__INVERT",
+        "SIMILAR__LENGTH",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "HIERARCHY__PARENT",
+        "SIMILAR__PREFIX",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "SIMILAR__SHAPE",
+        "SIMILAR__SIBLINGS",
+        "SIMILAR__SUFFIX"
+      ],
+      "name": "Northwest",
+      "type": "ENUM"
+    },
+    "pie_edit_armature_slot_6": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SIMILAR__BONE_COLLECTION",
+        "HIERARCHY__CHILD",
+        "SIMILAR__CHILDREN",
+        "SIMILAR__COLOR",
+        "SIMILAR__DIRECTION",
+        "HIERARCHY__EXTEND_CHILD",
+        "HIERARCHY__EXTEND_PARENT",
+        "SIMILAR__IMMEDIATE_CHILDREN",
+        "SELECT_ALL__INVERT",
+        "SIMILAR__LENGTH",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "HIERARCHY__PARENT",
+        "SIMILAR__PREFIX",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "SIMILAR__SHAPE",
+        "SIMILAR__SIBLINGS",
+        "SIMILAR__SUFFIX"
+      ],
+      "name": "Northeast",
+      "type": "ENUM"
+    },
+    "pie_edit_armature_slot_7": {
+      "default": "MAIN_MENU",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SIMILAR__BONE_COLLECTION",
+        "HIERARCHY__CHILD",
+        "SIMILAR__CHILDREN",
+        "SIMILAR__COLOR",
+        "SIMILAR__DIRECTION",
+        "HIERARCHY__EXTEND_CHILD",
+        "HIERARCHY__EXTEND_PARENT",
+        "SIMILAR__IMMEDIATE_CHILDREN",
+        "SELECT_ALL__INVERT",
+        "SIMILAR__LENGTH",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "HIERARCHY__PARENT",
+        "SIMILAR__PREFIX",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "SIMILAR__SHAPE",
+        "SIMILAR__SIBLINGS",
+        "SIMILAR__SUFFIX"
+      ],
+      "name": "Southwest",
+      "type": "ENUM"
+    },
+    "pie_edit_armature_slot_8": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "SIMILAR__BONE_COLLECTION",
+        "HIERARCHY__CHILD",
+        "SIMILAR__CHILDREN",
+        "SIMILAR__COLOR",
+        "SIMILAR__DIRECTION",
+        "HIERARCHY__EXTEND_CHILD",
+        "HIERARCHY__EXTEND_PARENT",
+        "SIMILAR__IMMEDIATE_CHILDREN",
+        "SELECT_ALL__INVERT",
+        "SIMILAR__LENGTH",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "HIERARCHY__PARENT",
+        "SIMILAR__PREFIX",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "SIMILAR__SHAPE",
+        "SIMILAR__SIBLINGS",
+        "SIMILAR__SUFFIX"
+      ],
+      "name": "Southeast",
+      "type": "ENUM"
     },
     "pie_edit_curve_slot_1": {
       "default": "SIMILAR__RADIUS",
@@ -3632,6 +4119,238 @@
       "name": "Southeast",
       "type": "ENUM"
     },
+    "pie_pose_slot_1": {
+      "default": "CONSTRAINT_TARGET__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "MORE_LESS__CHILD",
+        "GROUPED__CHILDREN",
+        "GROUPED__COLLECTION",
+        "GROUPED__COLOR",
+        "CONSTRAINT_TARGET__DEFAULT",
+        "MORE_LESS__EXTEND_CHILD",
+        "MORE_LESS__EXTEND_PARENT",
+        "GROUPED__CHILDREN_IMMEDIATE",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "SELECT_ALL__NONE",
+        "MORE_LESS__PARENT",
+        "GROUPED__PARENTS",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "GROUPED__SIBLINGS"
+      ],
+      "name": "West",
+      "type": "ENUM"
+    },
+    "pie_pose_slot_2": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "MORE_LESS__CHILD",
+        "GROUPED__CHILDREN",
+        "GROUPED__COLLECTION",
+        "GROUPED__COLOR",
+        "CONSTRAINT_TARGET__DEFAULT",
+        "MORE_LESS__EXTEND_CHILD",
+        "MORE_LESS__EXTEND_PARENT",
+        "GROUPED__CHILDREN_IMMEDIATE",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "SELECT_ALL__NONE",
+        "MORE_LESS__PARENT",
+        "GROUPED__PARENTS",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "GROUPED__SIBLINGS"
+      ],
+      "name": "East",
+      "type": "ENUM"
+    },
+    "pie_pose_slot_3": {
+      "default": "SP_SMART_SELECT_TOGGLE__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "MORE_LESS__CHILD",
+        "GROUPED__CHILDREN",
+        "GROUPED__COLLECTION",
+        "GROUPED__COLOR",
+        "CONSTRAINT_TARGET__DEFAULT",
+        "MORE_LESS__EXTEND_CHILD",
+        "MORE_LESS__EXTEND_PARENT",
+        "GROUPED__CHILDREN_IMMEDIATE",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "SELECT_ALL__NONE",
+        "MORE_LESS__PARENT",
+        "GROUPED__PARENTS",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "GROUPED__SIBLINGS"
+      ],
+      "name": "South",
+      "type": "ENUM"
+    },
+    "pie_pose_slot_4": {
+      "default": "PREDICT_LIST",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "MORE_LESS__CHILD",
+        "GROUPED__CHILDREN",
+        "GROUPED__COLLECTION",
+        "GROUPED__COLOR",
+        "CONSTRAINT_TARGET__DEFAULT",
+        "MORE_LESS__EXTEND_CHILD",
+        "MORE_LESS__EXTEND_PARENT",
+        "GROUPED__CHILDREN_IMMEDIATE",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "SELECT_ALL__NONE",
+        "MORE_LESS__PARENT",
+        "GROUPED__PARENTS",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "GROUPED__SIBLINGS"
+      ],
+      "name": "North",
+      "type": "ENUM"
+    },
+    "pie_pose_slot_5": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "MORE_LESS__CHILD",
+        "GROUPED__CHILDREN",
+        "GROUPED__COLLECTION",
+        "GROUPED__COLOR",
+        "CONSTRAINT_TARGET__DEFAULT",
+        "MORE_LESS__EXTEND_CHILD",
+        "MORE_LESS__EXTEND_PARENT",
+        "GROUPED__CHILDREN_IMMEDIATE",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "SELECT_ALL__NONE",
+        "MORE_LESS__PARENT",
+        "GROUPED__PARENTS",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "GROUPED__SIBLINGS"
+      ],
+      "name": "Northwest",
+      "type": "ENUM"
+    },
+    "pie_pose_slot_6": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "MORE_LESS__CHILD",
+        "GROUPED__CHILDREN",
+        "GROUPED__COLLECTION",
+        "GROUPED__COLOR",
+        "CONSTRAINT_TARGET__DEFAULT",
+        "MORE_LESS__EXTEND_CHILD",
+        "MORE_LESS__EXTEND_PARENT",
+        "GROUPED__CHILDREN_IMMEDIATE",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "SELECT_ALL__NONE",
+        "MORE_LESS__PARENT",
+        "GROUPED__PARENTS",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "GROUPED__SIBLINGS"
+      ],
+      "name": "Northeast",
+      "type": "ENUM"
+    },
+    "pie_pose_slot_7": {
+      "default": "MAIN_MENU",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "MORE_LESS__CHILD",
+        "GROUPED__CHILDREN",
+        "GROUPED__COLLECTION",
+        "GROUPED__COLOR",
+        "CONSTRAINT_TARGET__DEFAULT",
+        "MORE_LESS__EXTEND_CHILD",
+        "MORE_LESS__EXTEND_PARENT",
+        "GROUPED__CHILDREN_IMMEDIATE",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "SELECT_ALL__NONE",
+        "MORE_LESS__PARENT",
+        "GROUPED__PARENTS",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "GROUPED__SIBLINGS"
+      ],
+      "name": "Southwest",
+      "type": "ENUM"
+    },
+    "pie_pose_slot_8": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "MORE_LESS__CHILD",
+        "GROUPED__CHILDREN",
+        "GROUPED__COLLECTION",
+        "GROUPED__COLOR",
+        "CONSTRAINT_TARGET__DEFAULT",
+        "MORE_LESS__EXTEND_CHILD",
+        "MORE_LESS__EXTEND_PARENT",
+        "GROUPED__CHILDREN_IMMEDIATE",
+        "SELECT_ALL__INVERT",
+        "GROUPED__KEYINGSET",
+        "SELECT_ALL__NONE",
+        "MORE_LESS__PARENT",
+        "GROUPED__PARENTS",
+        "LINKED__DEFAULT",
+        "MIRROR__DEFAULT",
+        "PATTERN__DEFAULT",
+        "GROUPED__SIBLINGS"
+      ],
+      "name": "Southeast",
+      "type": "ENUM"
+    },
     "pie_predict_list_limit": {
       "default": 12,
       "name": "Predictions List Limit",
@@ -3641,6 +4360,11 @@
       ],
       "subtype": "NONE",
       "type": "INT"
+    },
+    "pie_show_edit_armature": {
+      "default": false,
+      "name": "Edit Armature Mode",
+      "type": "BOOLEAN"
     },
     "pie_show_edit_curve": {
       "default": false,
@@ -3666,6 +4390,21 @@
       "default": false,
       "name": "Object Mode",
       "type": "BOOLEAN"
+    },
+    "pie_show_pose": {
+      "default": false,
+      "name": "Pose Mode",
+      "type": "BOOLEAN"
+    },
+    "predict_max_bones": {
+      "default": 1000,
+      "name": "Max bones before skipping predictions",
+      "range": [
+        1,
+        2147483647
+      ],
+      "subtype": "NONE",
+      "type": "INT"
     },
     "predict_max_curve_points": {
       "default": 10000,

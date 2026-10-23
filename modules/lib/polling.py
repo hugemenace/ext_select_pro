@@ -22,7 +22,7 @@ from ...common.polling import (
 )
 
 
-SELECTION_TOGGLE_MODES = {"OBJECT", "EDIT_MESH", "EDIT_CURVE"}
+SELECTION_TOGGLE_MODES = {"OBJECT", "EDIT_MESH", "EDIT_CURVE", "EDIT_ARMATURE", "POSE"}
 
 
 def ctx_native_available(context: Context) -> bool:

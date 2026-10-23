@@ -26,6 +26,7 @@ from ...common.host import Icon
 from ..native import NATIVE_AVAILABLE
 from ...common.curves import get_object_curve, control_points
 from .predictor_base import PredictorBase, PredictionMetadata
+from ...common.bones import get_object_pose, get_object_armature
 from .simple_menu_base import MenuItem, SimpleMenuBase, set_operator_properties
 from .operator_tables import TokenMatch, OperatorEntry, OperatorTable, ModeOperators
 from ...common.polling import (
@@ -47,6 +48,8 @@ _MODE_TOKENS = {
     "OBJECT": GLOBAL.IS_OBJECT_MODE,
     "EDIT_MESH": GLOBAL.IS_EDIT_MESH_MODE,
     "EDIT_CURVE": GLOBAL.IS_EDIT_CURVE_MODE,
+    "EDIT_ARMATURE": GLOBAL.IS_EDIT_ARMATURE_MODE,
+    "POSE": GLOBAL.IS_POSE_MODE,
 }
 
 
@@ -59,6 +62,8 @@ def _execute_predictions(context: Context, predictor: PredictorBase) -> None:
         "view_layer_objects": list(context.view_layer.objects),
         "bmesh_object": None,
         "curve_data": None,
+        "armature_data": None,
+        "pose_data": None,
     }
 
     bm = None
@@ -70,6 +75,10 @@ def _execute_predictions(context: Context, predictor: PredictorBase) -> None:
             metadata["bmesh_object"] = bm
         elif mode == "EDIT_CURVE":
             metadata["curve_data"] = get_object_curve(ctx_object(context))
+        elif mode == "EDIT_ARMATURE":
+            metadata["armature_data"] = get_object_armature(ctx_object(context))
+        elif mode == "POSE":
+            metadata["pose_data"] = get_object_pose(ctx_object(context))
 
         predictor.reset()
         predictor.run_predictions(context, metadata)
@@ -148,6 +157,12 @@ def _get_mode_count(context: Context) -> int:
     if mode == "EDIT_CURVE" and context.object:
         return sum(1 for _ in control_points(get_object_curve(ctx_object(context))))
 
+    if mode == "EDIT_ARMATURE" and context.object:
+        return len(get_object_armature(context.object).edit_bones)
+
+    if mode == "POSE" and context.object:
+        return len(get_object_pose(context.object).bones)
+
     return 0
 
 
@@ -164,6 +179,8 @@ def _preference_limit(preferences: SelectProPreferences, mode: str) -> int | Non
         "OBJECT": preferences.predict_max_objects,
         "EDIT_MESH": preferences.predict_max_polygons,
         "EDIT_CURVE": preferences.predict_max_curve_points,
+        "EDIT_ARMATURE": preferences.predict_max_bones,
+        "POSE": preferences.predict_max_bones,
     }
 
     return limits.get(mode)

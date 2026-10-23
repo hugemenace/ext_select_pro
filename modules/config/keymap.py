@@ -19,6 +19,8 @@ MODES = (
     Mode("Object Mode", "Object Mode", "OBJECT_DATAMODE"),
     Mode("Mesh", "Edit Mesh Mode", "EDITMODE_HLT"),
     Mode("Curve", "Edit Curve Mode", "CURVE_DATA"),
+    Mode("Armature", "Edit Armature Mode", "ARMATURE_DATA"),
+    Mode("Pose", "Pose Mode", "POSE_HLT"),
 )
 
 # Each keymap's double-click operator, and the preference that switches it on.
@@ -26,6 +28,8 @@ DOUBLE_CLICK_OPERATORS = (
     ("Object Mode", "object.select_pro_double_click", "enable_double_click_object_operator"),
     ("Mesh", "mesh.select_pro_double_click", "enable_double_click_edit_mesh_operator"),
     ("Curve", "curve.select_pro_double_click", "enable_double_click_edit_curve_operator"),
+    ("Armature", "armature.select_pro_double_click", "enable_double_click_edit_armature_operator"),
+    ("Pose", "pose.select_pro_double_click", "enable_double_click_pose_operator"),
 )
 
 

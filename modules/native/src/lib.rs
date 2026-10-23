@@ -37,5 +37,7 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(predict::obj_analysis::levenshtein_distance, module)?)?;
     module.add_class::<predict::mesh_analysis::EditMeshAnalyser>()?;
     module.add_class::<predict::curve_analysis::EditCurveAnalyser>()?;
+    module.add_class::<predict::bone_analysis::EditArmatureAnalyser>()?;
+    module.add_class::<predict::bone_analysis::PoseArmatureAnalyser>()?;
     Ok(())
 }

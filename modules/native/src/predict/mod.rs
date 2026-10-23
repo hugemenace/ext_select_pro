@@ -8,6 +8,7 @@
 // Copyright (C) 2026 Tristan S. & Ian J. (Huge Menace)
 // ~~~
 
+pub mod bone_analysis;
 pub mod curve_analysis;
 pub mod mesh_analysis;
 pub mod obj_analysis;

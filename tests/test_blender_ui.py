@@ -17,6 +17,7 @@ from tooling.lib.blender_session import Session, run
 # that checks each property, operator, menu and list the draw names against what is registered.
 # The menus run the predictions for the mode, so each mode is drawn with something selected.
 SCRIPT = """
+import bpy
 scenes.clear_scene()
 scene = select_pro_scenes
 drawn = {}
@@ -41,6 +42,16 @@ scenes.edit([curve])
 scene.select_curve_points(curve, ["0:0"])
 draw("edit curve")
 scenes.leave_edit()
+rig = scene.armature("Rig", [("Root", (0, 0, 0), (0, 0, 1), None, False), ("A", (0, 0, 1), (0, 0, 2), "Root", True)])
+scenes.edit([rig])
+scene.select_edit_bones(rig, ["A"])
+draw("edit armature")
+scenes.leave_edit()
+scenes.make_active([rig])
+bpy.ops.object.mode_set(mode="POSE")
+scene.select_pose_bones(rig, ["A"])
+draw("pose")
+bpy.ops.object.mode_set(mode="OBJECT")
 
 scenes.record("drawn", drawn)
 """
