@@ -68,6 +68,12 @@ GROUPS: list[Group] = [
         "label": "Edit Mesh Mode",
         "subgroups": [
             {
+                "label": "General",
+                "operators": [
+                    MESH_OPERATORS["SP_GROW_SHRINK"]["DEFAULT"],
+                ],
+            },
+            {
                 "label": "Vertices",
                 "operators": [
                     MESH_OPERATORS["SP_VERTEX_PROXIMITY"]["CONNECTED"],
@@ -91,6 +97,7 @@ GROUPS: list[Group] = [
                 "operators": [
                     MESH_OPERATORS["SP_FACE_SURFACE"]["PREDICTIVE"],
                     MESH_OPERATORS["SP_FACE_SURFACE"]["BOUNDED"],
+                    MESH_OPERATORS["SP_FACE_SIMILAR_DIRECTION"]["DEFAULT"],
                     MESH_OPERATORS["SP_FACE_SIMILAR_ISLANDS"]["DEFAULT"],
                     MESH_OPERATORS["SP_FACE_SIMILAR_ISLANDS"]["EXACT"],
                 ],

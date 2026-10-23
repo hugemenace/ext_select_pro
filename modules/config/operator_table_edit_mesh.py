@@ -497,6 +497,45 @@ EDIT_MESH_OPERATORS: ModeOperators = {
             invoke=True, prediction_invoke=True,
         ),
     },
+    "SP_FACE_SIMILAR_DIRECTION": {
+        "DEFAULT": make_operator_entry(
+            "mesh.select_pro_select_similar_face_direction", "Direction", "ORIENTATION_NORMAL", 100,
+            params={
+                "angle_tolerance": radians(5), "connected_only": False, "mirror_x": False, "mirror_y": False,
+                "mirror_z": False,
+            },
+            prediction_text="Similar Direction",
+            match_tokens=[(MESH.IS_FACE_MODE, SELECTION.SUBSET)],
+            prediction_invoke=True,
+        ),
+    },
+    "SP_GROW_SHRINK": {
+        "DEFAULT": make_operator_entry(
+            "mesh.select_pro_select_grow_shrink", "Grow/Shrink", "SELECT_INTERSECT", 90,
+            params={"face_step": True, "avoid_empty_selection": True}, prediction_text=None,
+            match_tokens=[
+                (SELECTION.SUBSET, VERTICES.TARGET_IS_MANIFOLD_VERTEX), (SELECTION.SUBSET, EDGES.TARGET_IS_SHARED_EDGE),
+                (SELECTION.SUBSET, MESH.IS_FACE_MODE),
+            ],
+            invoke=True, prediction_invoke=True,
+        ),
+        "EDGE_NAKED_FACELESS": make_operator_entry(
+            "mesh.select_pro_select_grow_shrink", "Grow/Shrink", "SELECT_INTERSECT", 90,
+            params={"face_step": False, "avoid_empty_selection": True}, prediction_text=None,
+            match_tokens=[
+                (SELECTION.SUBSET, EDGES.TARGET_IS_NAKED_EDGE), (SELECTION.SUBSET, EDGES.TARGET_IS_FACELESS_EDGE),
+            ],
+            invoke=True, prediction_invoke=True, pie_menu_option=False,
+        ),
+        "VERTEX_NAKED": make_operator_entry(
+            "mesh.select_pro_select_grow_shrink", "Grow/Shrink", "SELECT_INTERSECT", 90,
+            params={"face_step": False, "avoid_empty_selection": True}, prediction_text=None,
+            match_tokens=[
+                (SELECTION.SUBSET, VERTICES.TARGET_IS_NAKED_VERTEX), (SELECTION.SUBSET, VERTICES.TARGET_HAS_WIRE_EDGES),
+            ],
+            invoke=True, prediction_invoke=True, pie_menu_option=False,
+        ),
+    },
     "SP_SMART_SELECT_TOGGLE": {
         "DEFAULT": make_operator_entry(
             "view3d.select_pro_toggle_selection", "All/None", "RESTRICT_SELECT_OFF", 0,

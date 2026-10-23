@@ -53,6 +53,66 @@ def run_cases(blender: Session, tmp_path: Path, body: str) -> dict[str, list[obj
     return outcome.results["cases"]
 
 
+def test_grow_and_shrink_step_across_faces_or_edges(blender: Session, tmp_path: Path) -> None:
+    body = """
+grid = scene.grid("Grid", 4, 4)
+strip = scene.grid("Strip", 80, 1)
+operator = "mesh.select_pro_select_grow_shrink"
+case("faces by face", grid, "FACE", [5], operator, step_count=1)
+case("faces by edge", grid, "FACE", [5], operator, step_count=1, face_step=False)
+case("vertices by face", grid, "VERTEX", [12], operator, step_count=1)
+case("vertices by edge", grid, "VERTEX", [12], operator, step_count=1, face_step=False)
+case("edges", grid, "EDGE", [(6, 7)], operator, step_count=1, face_step=False)
+case("shrink", grid, "FACE", [0, 1, 2, 4, 5, 6, 8, 9, 10], operator, step_count=-1, face_step=False)
+case("beyond 32 steps", strip, "FACE", [0], operator, step_count=40, face_step=False)
+"""
+    cases = run_cases(blender, tmp_path, body)
+
+    assert cases == {
+        "faces by face": [0, 1, 2, 4, 5, 6, 8, 9, 10],
+        "faces by edge": [1, 4, 5, 6, 9],
+        "vertices by face": [6, 7, 8, 11, 12, 13, 16, 17, 18],
+        "vertices by edge": [7, 11, 12, 13, 17],
+        "edges": [[1, 6], [2, 7], [6, 7], [6, 11], [7, 12]],
+        "shrink": [0, 1, 4, 5],
+        "beyond 32 steps": list(range(41)),
+    }
+
+
+# In face select mode, growing by vertex selects the edges between the grown vertices.
+# Growing face 0 here grows vertices 4 and 5 through two different faces, and neither
+# face of the edge between them is grown, so that edge is deselected again.
+def test_growing_faces_by_vertex_leaves_no_edge_without_a_selected_face(blender: Session, tmp_path: Path) -> None:
+    body = """
+import bmesh
+fan = scene.mesh_object("Fan", [(0, 0, 0), (2, 0, 0), (1, -1, 0), (1, 1, 0), (0, 3, 0), (2, 3, 0), (1, 2, 0),
+    (1, 4, 0)], [(0, 2, 1), (0, 1, 3), (0, 3, 4), (1, 5, 3), (4, 3, 6), (3, 5, 6), (4, 6, 5), (4, 5, 7)])
+scenes.edit([fan])
+cases["grown faces"] = scene.run(fan, "FACE", [0], "mesh.select_pro_select_grow_shrink", step_count=1)
+cases["edges without a selected face"] = [
+    sorted(vert.index for vert in edge.verts) for edge in bmesh.from_edit_mesh(fan.data).edges
+    if edge.select and not any(face.select for face in edge.link_faces)
+]
+scenes.leave_edit()
+"""
+
+    assert run_cases(blender, tmp_path, body) == {"grown faces": [0, 1, 2, 3], "edges without a selected face": []}
+
+
+# The last growth is kept, so a larger step count from the same selection continues from it,
+# as the modal tool and the redo panel do. The result must be what a fresh grow selects.
+def test_a_longer_grow_continues_from_the_last_one(blender: Session, tmp_path: Path) -> None:
+    body = """
+strip = scene.grid("Strip", 10, 1)
+scenes.edit([strip])
+scene.run(strip, "FACE", [0], "mesh.select_pro_select_grow_shrink", step_count=2, face_step=False)
+cases["continued"] = scene.run(strip, "FACE", [0], "mesh.select_pro_select_grow_shrink", step_count=3, face_step=False)
+scenes.leave_edit()
+"""
+
+    assert run_cases(blender, tmp_path, body) == {"continued": [0, 1, 2, 3]}
+
+
 def test_proximity_selects_vertices_within_the_radius(blender: Session, tmp_path: Path) -> None:
     body = """
 grid = scene.grid("Grid", 4, 4)
@@ -74,6 +134,24 @@ case("in world space", scaled, "VERTEX", [12], operator, radius=1.0)
         "across a gap": [1, 4],
         "connected only": [1],
         "in world space": [12],
+    }
+
+
+def test_similar_direction_matches_face_normals(blender: Session, tmp_path: Path) -> None:
+    body = SHAPES + """
+grid = scene.grid("Grid", 4, 4)
+operator = "mesh.select_pro_select_similar_face_direction"
+case("same direction", shapes, "FACE", [1], operator)
+case("mirrored on z", shapes, "FACE", [1], operator, mirror_z=True)
+case("connected only", shapes, "FACE", [1], operator, connected_only=True)
+case("connected flat faces", grid, "FACE", [0], operator, connected_only=True)
+"""
+
+    assert run_cases(blender, tmp_path, body) == {
+        "same direction": [1, 7, 13],
+        "mirrored on z": [0, 1, 6, 7, 12, 13],
+        "connected only": [1],
+        "connected flat faces": list(range(16)),
     }
 
 

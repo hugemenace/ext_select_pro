@@ -50,6 +50,7 @@ MENU_ITEMS: list[MenuItem] = [
     ("operator", (EDIT_MESH_OPERATORS["SP_FACE_SURFACE"]["PREDICTIVE"], ctx_is_edit_mesh_face_mode)),
     ("operator", (EDIT_MESH_OPERATORS["SP_FACE_SURFACE"]["BOUNDED"], ctx_is_edit_mesh_face_mode)),
     ("operator", (EDIT_MESH_OPERATORS["SP_FACE_SIMILAR_ISLANDS"]["DEFAULT"], ctx_is_edit_mesh_face_mode)),
+    ("operator", (EDIT_MESH_OPERATORS["SP_FACE_SIMILAR_DIRECTION"]["DEFAULT"], ctx_is_edit_mesh_face_mode)),
 ]
 
 

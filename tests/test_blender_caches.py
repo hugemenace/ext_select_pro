@@ -33,11 +33,15 @@ grid = lambda name: scene.grid(name, 4, 4)
 strip = lambda name, length: scene.grid(name, length, 1)
 middle_column = [(2, 7), (7, 12), (12, 17), (17, 22)]
 
+case("grow", strip("Grow", 10), "FACE", [0], "mesh.select_pro_select_grow_shrink", scene.split_edge((2, 13)),
+    step_count=3, face_step=False)
 case("proximity", grid("Proximity"), "VERTEX", [12], "mesh.select_pro_select_vertices_by_proximity",
     scene.move_vertices([13], (0, 0, 5)), radius=1.0)
 case("path", grid("Path"), "EDGE", [(10, 11)], "mesh.select_pro_select_contiguous_edge_path",
     scene.mark_seams([(12, 13)]), ignore_marks=False)
 case("surface", grid("Surface"), "FACE", [0], "mesh.select_pro_select_face_surface", scene.mark_seams(middle_column))
+case("direction", grid("Direction"), "FACE", [0], "mesh.select_pro_select_similar_face_direction",
+    scene.move_vertices([24], (0, 0, 5)))
 case("islands", strip("Islands", 4), "FACE", [0], "mesh.select_pro_select_similar_face_islands",
     scene.split_edge((1, 6)))
 
@@ -57,9 +61,11 @@ def test_each_operator_analyses_the_mesh_again_after_it_changes(blender: Session
 
     assert outcome.errors == []
     assert outcome.results["cases"] == {
+        "grow": [[0, 1, 2, 3], [0, 1]],
         "proximity": [[7, 11, 12, 13, 17], [7, 11, 12, 17]],
         "path": [[[10, 11], [11, 12], [12, 13], [13, 14]], [[10, 11], [11, 12]]],
         "surface": [list(range(16)), [0, 1, 4, 5, 8, 9, 12, 13]],
+        "direction": [list(range(16)), list(range(15))],
         "islands": [[0, 1, 2, 3], [0]],
         "proximity after scaling the object": [[7, 11, 12, 13, 17], [12]],
     }

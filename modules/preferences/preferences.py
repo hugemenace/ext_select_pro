@@ -36,6 +36,7 @@ DOUBLE_CLICK_OBJECT_ITEMS = [
 DOUBLE_CLICK_EDIT_MESH_VERTEX_ITEMS = [
     ("NOTHING", "Do Nothing", "Do nothing on double-click"),
     ("SELECT_VERTICES_BY_PROXIMITY", "Select Vertices by Proximity", "Run select vertices by proximity operator"),
+    ("SELECT_GROW_SHRINK", "Select Grow/Shrink", "Run select grow/shrink operator"),
     ("SELECT_VERTEX_LOOP", "Select Vertex Loop", "Run select vertex loop operator"),
 ]
 
@@ -46,6 +47,7 @@ DOUBLE_CLICK_EDIT_MESH_EDGE_ITEMS = [
     ("SELECT_CONNECTED_SIMILAR_EDGES", "Select Connected Similar Edges", "Run select connected similar edges operator"),
     ("SELECT_EDGE_BOUNDARY", "Select Edge Boundary", "Run select edge boundary operator"),
     ("SELECT_EDGE_STRIP", "Select Edge Strip", "Run select edge strip operator"),
+    ("SELECT_GROW_SHRINK", "Select Grow/Shrink", "Run select grow/shrink operator"),
     ("SMART_EDGE_SELECT", "Smart Edge Select", "Run smart edge select operator"),
     ("SELECT_EDGE_LOOP", "Select Edge Loop", "Run select edge loop operator"),
 ]
@@ -56,6 +58,8 @@ DOUBLE_CLICK_EDIT_MESH_FACE_ITEMS = [
     ("SELECT_FACE_SURFACE_BOUNDED", "Select Face Surface (Bounded)", "Run select face surface operator"),
     ("SELECT_SIMILAR_FACE_ISLANDS", "Select Similar Face Islands", "Run select similar face islands operator"),
     ("SELECT_LINKED_ISLAND", "Select Linked Island", "Run select similar linked island operator"),
+    ("SELECT_GROW_SHRINK", "Select Grow/Shrink", "Run select grow/shrink operator"),
+    ("SELECT_FACE_DIRECTION", "Select Face Direction", "Run select select face direction operator"),
     ("SELECT_FACE_LOOP", "Select Face Loop", "Run select face loop operator"),
 ]
 
@@ -348,7 +352,9 @@ class SelectProPreferences(AddonPreferences):
     pie_edit_mesh_edge_slot_8: EnumProperty(name="Southeast", items=PIE_EDIT_MESH_EDGE_SLOT_ITEMS, default="NONE")
 
     pie_edit_mesh_face_slot_1: EnumProperty(name="West", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="NONE")
-    pie_edit_mesh_face_slot_2: EnumProperty(name="East", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="NONE")
+    pie_edit_mesh_face_slot_2: EnumProperty(
+        name="East", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="SP_GROW_SHRINK__DEFAULT",
+    )
     pie_edit_mesh_face_slot_3: EnumProperty(
         name="South", items=PIE_EDIT_MESH_FACE_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT",
     )

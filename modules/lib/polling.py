@@ -17,7 +17,7 @@ from ..native import NATIVE_AVAILABLE
 from ..config.prediction_files import CONFIG_CUSTOM_NAME
 from ..predict.predictions_config_file import get_config_path
 from ...common.polling import (
-    Check, get_mode, ACTIVE_EDIT_MESH_EDGES, ACTIVE_EDIT_MESH_FACES, ACTIVE_EDIT_MESH_VERTICES,
+    Check, get_mode, ACTIVE_EDIT_MESH, ACTIVE_EDIT_MESH_EDGES, ACTIVE_EDIT_MESH_FACES, ACTIVE_EDIT_MESH_VERTICES,
     ctx_has_active_object_outside_object_mode,
 )
 
@@ -39,6 +39,7 @@ def ctx_custom_config_is_missing(context: Context) -> bool:
 
 NATIVE: tuple[Check, ...] = ((ctx_native_available, "Select Pro native module is not available"),)
 
+NATIVE_EDIT_MESH: tuple[Check, ...] = (*NATIVE, *ACTIVE_EDIT_MESH)
 NATIVE_EDIT_MESH_VERTICES: tuple[Check, ...] = (*NATIVE, *ACTIVE_EDIT_MESH_VERTICES)
 NATIVE_EDIT_MESH_EDGES: tuple[Check, ...] = (*NATIVE, *ACTIVE_EDIT_MESH_EDGES)
 NATIVE_EDIT_MESH_FACES: tuple[Check, ...] = (*NATIVE, *ACTIVE_EDIT_MESH_FACES)

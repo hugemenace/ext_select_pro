@@ -11,8 +11,10 @@
 use pyo3::prelude::*;
 
 mod contiguous_path;
+mod face_direction;
 mod face_islands;
 mod face_surface;
+mod grow_shrink;
 mod predict;
 mod quad_loop;
 #[cfg(test)]
@@ -29,9 +31,11 @@ fn version() -> &'static str {
 fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(version, module)?)?;
     module.add_class::<contiguous_path::ContiguousEdgeMesh>()?;
+    module.add_class::<grow_shrink::MeshTopology>()?;
     module.add_class::<face_islands::FaceIslands>()?;
     module.add_class::<face_surface::FaceSurface>()?;
     module.add_class::<vertex_proximity::VertexProximity>()?;
+    module.add_class::<face_direction::FaceDirection>()?;
     module.add_class::<predict::obj_analysis::ObjectAnalyser>()?;
     module.add_function(wrap_pyfunction!(predict::obj_analysis::strip_common_affixes, module)?)?;
     module.add_function(wrap_pyfunction!(predict::obj_analysis::levenshtein_distance, module)?)?;

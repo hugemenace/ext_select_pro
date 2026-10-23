@@ -22,6 +22,7 @@ MORE_OPERATORS = operator_table.OPERATORS["EDIT_MESH"]["MORE"]
 LESS_OPERATORS = operator_table.OPERATORS["EDIT_MESH"]["LESS"]
 ACTIVE_OPERATORS = operator_table.OPERATORS["EDIT_MESH"]["ACTIVE"]
 BY_PROXIMITY_OPERATORS = operator_table.OPERATORS["EDIT_MESH"]["SP_VERTEX_PROXIMITY"]
+GROW_SHRINK_OPERATORS = operator_table.OPERATORS["EDIT_MESH"]["SP_GROW_SHRINK"]
 
 MENU_ITEMS: list[MenuItem] = [
     ("operator", MORE_OPERATORS["DEFAULT"]),
@@ -30,6 +31,7 @@ MENU_ITEMS: list[MenuItem] = [
     ("operator", ACTIVE_OPERATORS["NEXT"]),
     ("operator", ACTIVE_OPERATORS["PREVIOUS"]),
     ("separator", None),
+    ("operator", GROW_SHRINK_OPERATORS["DEFAULT"]),
     ("operator", (BY_PROXIMITY_OPERATORS["DEFAULT"], ctx_is_edit_mesh_vertex_mode)),
 ]
 

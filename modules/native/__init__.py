@@ -41,6 +41,37 @@ if TYPE_CHECKING:
             self, base_edge_indices: Sequence[int], boundary_angle: float, ignore_marks: bool,
         ) -> list[int]: ...
 
+    class MeshTopology:
+        VERTICES: int
+        EDGES: int
+        FACES: int
+
+        def __init__(
+            self,
+            vert_edges: Sequence[Sequence[int]],
+            vert_faces: Sequence[Sequence[int]],
+            edge_verts: Sequence[Sequence[int]],
+            face_edges: Sequence[Sequence[int]],
+            edge_faces: Sequence[Sequence[int]],
+            face_verts: Sequence[Sequence[int]],
+            vert_hidden: Sequence[bool],
+            edge_hidden: Sequence[bool],
+            face_hidden: Sequence[bool],
+        ) -> None: ...
+
+        # Selected indices, frontier indices, steps taken.
+        def compute(
+            self,
+            selected_indices: Sequence[int],
+            frontier_indices: Sequence[int],
+            steps: int,
+            growing: bool,
+            face_step: bool,
+            avoid_empty_selection: bool,
+            mode: int,
+            visual_mode: int,
+        ) -> tuple[list[int], list[int], int]: ...
+
     class FaceIslands:
         def __init__(
             self,
@@ -101,6 +132,25 @@ if TYPE_CHECKING:
             base_indices: Sequence[int],
             base_coords: Sequence[Sequence[float]],
             radius: float,
+            connected_only: bool,
+        ) -> list[int]: ...
+
+    class FaceDirection:
+        def __init__(
+            self,
+            face_normals: Sequence[Sequence[float]],
+            face_edges: Sequence[Sequence[int]],
+            edge_faces: Sequence[Sequence[int]],
+            face_hidden: Sequence[bool],
+        ) -> None: ...
+
+        def compute(
+            self,
+            seed_indices: Sequence[int],
+            angle_tolerance: float,
+            mirror_x: bool,
+            mirror_y: bool,
+            mirror_z: bool,
             connected_only: bool,
         ) -> list[int]: ...
 

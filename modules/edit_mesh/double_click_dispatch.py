@@ -66,6 +66,11 @@ class MESH_OT_select_pro_double_click(bpy.types.Operator):
                     "mesh.select_pro_select_vertices_by_proximity", "INVOKE_DEFAULT", connected_only=False,
                     invoked_via_double_click=True,
                 )
+            case "SELECT_GROW_SHRINK":
+                return run_operator(
+                    "mesh.select_pro_select_grow_shrink", "INVOKE_DEFAULT", face_step=True,
+                    invoked_via_double_click=True,
+                )
             case "SELECT_VERTEX_LOOP":
                 result = run_operator("mesh.loop_select", "INVOKE_DEFAULT", extend=self._shift)
                 bpy.ops.ed.undo_push(message="Select Loop")
@@ -104,6 +109,11 @@ class MESH_OT_select_pro_double_click(bpy.types.Operator):
                 bpy.ops.ed.undo_push(message="Select Shortest Path")
 
                 return result
+            case "SELECT_GROW_SHRINK":
+                return run_operator(
+                    "mesh.select_pro_select_grow_shrink", "INVOKE_DEFAULT", face_step=True,
+                    invoked_via_double_click=True,
+                )
             case "SMART_EDGE_SELECT":
                 return run_operator(
                     "mesh.select_pro_smart_select_edges", "INVOKE_DEFAULT", invoked_via_double_click=True,
@@ -140,6 +150,16 @@ class MESH_OT_select_pro_double_click(bpy.types.Operator):
                 return run_operator(
                     "mesh.select_pro_select_similar_face_islands", "INVOKE_DEFAULT", only_exact_islands=True,
                     invoked_via_double_click=True,
+                )
+            case "SELECT_GROW_SHRINK":
+                return run_operator(
+                    "mesh.select_pro_select_grow_shrink", "INVOKE_DEFAULT", face_step=True,
+                    invoked_via_double_click=True,
+                )
+            case "SELECT_FACE_DIRECTION":
+                return run_operator(
+                    "mesh.select_pro_select_similar_face_direction", "INVOKE_DEFAULT", angle_tolerance=radians(5),
+                    connected_only=True, mirror_x=False, mirror_y=False, mirror_z=False, invoked_via_double_click=True,
                 )
             case "SELECT_FACE_LOOP":
                 result = run_operator("mesh.loop_select", "INVOKE_DEFAULT", extend=self._shift)
