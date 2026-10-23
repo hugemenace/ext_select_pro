@@ -137,6 +137,58 @@ pub fn levenshtein_distance_inner(first: &str, second: &str) -> i32 {
     previous_row[shorter_length]
 }
 
+// The keys are those of the constraint target operator's `_CONSTRAINT_MAP`.
+fn constraint_key_to_token(key: &str) -> Option<&'static str> {
+    match key {
+        "FOLLOW_TRACK_CAMERA" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_FOLLOW_TRACK_CAMERA),
+        "FOLLOW_TRACK_DEPTH_OBJECT" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_FOLLOW_TRACK_DEPTH_OBJECT),
+        "OBJECT_SOLVER_CAMERA" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_OBJECT_SOLVER_CAMERA),
+        "COPY_LOCATION_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_COPY_LOCATION_TARGET),
+        "COPY_ROTATION_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_COPY_ROTATION_TARGET),
+        "COPY_SCALE_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_COPY_SCALE_TARGET),
+        "COPY_TRANSFORMS_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_COPY_TRANSFORMS_TARGET),
+        "LIMIT_DISTANCE_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_LIMIT_DISTANCE_TARGET),
+        "TRANSFORM_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_TRANSFORM_TARGET),
+        "CLAMP_TO_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_CLAMP_TO_TARGET),
+        "DAMPED_TRACK_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_DAMPED_TRACK_TARGET),
+        "LOCKED_TRACK_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_LOCKED_TRACK_TARGET),
+        "STRETCH_TO_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_STRETCH_TO_TARGET),
+        "TRACK_TO_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_TRACK_TO_TARGET),
+        "ACTION_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_ACTION_TARGET),
+        "CHILD_OF_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_CHILD_OF_TARGET),
+        "FLOOR_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_FLOOR_TARGET),
+        "FOLLOW_PATH_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_FOLLOW_PATH_TARGET),
+        "GEOMETRY_ATTRIBUTE_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_GEOMETRY_ATTRIBUTE_TARGET),
+        "PIVOT_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_PIVOT_TARGET),
+        "SHRINKWRAP_TARGET" => Some(OBJECTS_TARGET_HAS_CONSTRAINT_SHRINKWRAP_TARGET),
+        _ => None,
+    }
+}
+
+// The keys are those of the modifier object operator's `_MODIFIER_MAP`.
+fn modifier_key_to_token(key: &str) -> Option<&'static str> {
+    match key {
+        "ARRAY_OFFSET_OBJECT" => Some(OBJECTS_TARGET_HAS_MOD_ARRAY_OFFSET_OBJECT),
+        "BOOLEAN_OBJECT" => Some(OBJECTS_TARGET_HAS_MOD_BOOLEAN_OBJECT),
+        "CAST_OBJECT" => Some(OBJECTS_TARGET_HAS_MOD_CAST_OBJECT),
+        "CURVE_OBJECT" => Some(OBJECTS_TARGET_HAS_MOD_CURVE_OBJECT),
+        "HOOK_OBJECT" => Some(OBJECTS_TARGET_HAS_MOD_HOOK_OBJECT),
+        "LATTICE_OBJECT" => Some(OBJECTS_TARGET_HAS_MOD_LATTICE_OBJECT),
+        "MESH_DEFORM_OBJECT" => Some(OBJECTS_TARGET_HAS_MOD_MESH_DEFORM_OBJECT),
+        "MIRROR_OBJECT" => Some(OBJECTS_TARGET_HAS_MOD_MIRROR_OBJECT),
+        "NORMAL_EDIT_TARGET" => Some(OBJECTS_TARGET_HAS_MOD_NORMAL_EDIT_TARGET),
+        "SCREW_AXIS_OBJECT" => Some(OBJECTS_TARGET_HAS_MOD_SCREW_AXIS_OBJECT),
+        "SHRINKWRAP_TARGET" => Some(OBJECTS_TARGET_HAS_MOD_SHRINKWRAP_TARGET),
+        "SIMPLE_DEFORM_ORIGIN" => Some(OBJECTS_TARGET_HAS_MOD_SIMPLE_DEFORM_ORIGIN),
+        "SURFACE_DEFORM_TARGET" => Some(OBJECTS_TARGET_HAS_MOD_SURFACE_DEFORM_TARGET),
+        "VOLUME_TO_MESH_OBJECT" => Some(OBJECTS_TARGET_HAS_MOD_VOLUME_TO_MESH_OBJECT),
+        "WARP_FROM_OBJECT" => Some(OBJECTS_TARGET_HAS_MOD_WARP_FROM_OBJECT),
+        "WARP_TO_OBJECT" => Some(OBJECTS_TARGET_HAS_MOD_WARP_TO_OBJECT),
+        "WAVE_START_OBJECT" => Some(OBJECTS_TARGET_HAS_MOD_WAVE_START_OBJECT),
+        _ => None,
+    }
+}
+
 // `substring` must be lowercase.
 fn contains_lowercase(name: &str, substring: &str) -> bool {
     let name_bytes = name.as_bytes();
@@ -212,6 +264,10 @@ pub struct ObjectAnalyser {
     active_scale_x: f32,
     active_scale_y: f32,
     active_scale_z: f32,
+
+    active_in_collection: bool,
+    active_constraint_keys: Vec<String>,
+    active_modifier_keys: Vec<String>,
 }
 
 impl Default for ObjectAnalyser {
@@ -255,6 +311,10 @@ impl Default for ObjectAnalyser {
             active_scale_x: 1.0,
             active_scale_y: 1.0,
             active_scale_z: 1.0,
+
+            active_in_collection: false,
+            active_constraint_keys: Vec::new(),
+            active_modifier_keys: Vec::new(),
         }
     }
 }
@@ -349,6 +409,18 @@ impl ObjectAnalyser {
         self.active_scale_x = x;
         self.active_scale_y = y;
         self.active_scale_z = z;
+    }
+
+    fn set_active_collection(&mut self, in_collection: bool) {
+        self.active_in_collection = in_collection;
+    }
+
+    fn set_active_constraints(&mut self, keys: Vec<String>) {
+        self.active_constraint_keys = keys;
+    }
+
+    fn set_active_modifiers(&mut self, keys: Vec<String>) {
+        self.active_modifier_keys = keys;
     }
 
     fn analyse(&self) -> Vec<String> {
@@ -524,6 +596,10 @@ impl ObjectAnalyser {
             tokens.push(OBJECTS_TARGET_HAS_SCALE.into());
         }
 
+        if self.active_in_collection {
+            tokens.push(OBJECTS_TARGET_IN_COLLECTION.into());
+        }
+
         let active_base = strip_common_affixes_inner(active_name);
         for obj_index in 0..object_count {
             if obj_index == active_object {
@@ -533,6 +609,18 @@ impl ObjectAnalyser {
             if other_base == active_base || levenshtein_distance_inner(&other_base, &active_base) <= MAX_NAME_DISTANCE {
                 tokens.push(SCENE_HAS_SIMILAR_NAMES_TO_TARGET.into());
                 break;
+            }
+        }
+
+        for key in &self.active_constraint_keys {
+            if let Some(token) = constraint_key_to_token(key) {
+                tokens.push(token.into());
+            }
+        }
+
+        for key in &self.active_modifier_keys {
+            if let Some(token) = modifier_key_to_token(key) {
+                tokens.push(token.into());
             }
         }
 

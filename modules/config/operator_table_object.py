@@ -10,7 +10,9 @@
 
 
 from ..predict.tokens import SELECTION, SCENE, OBJECTS, HIERARCHY
-from ..predict.operator_tables import ModePatch, PatchVersion, ModeOperators, make_operator_entry
+from ..predict.operator_tables import (
+    GEOMETRY_ATTRIBUTE_CONSTRAINT_ICON, ModePatch, PatchVersion, ModeOperators, make_operator_entry,
+)
 
 
 OBJECT_OPERATORS: ModeOperators = {
@@ -377,6 +379,259 @@ OBJECT_OPERATORS: ModeOperators = {
             invoke=True, prediction_invoke=True,
         ),
     },
+    "SP_COLLECTION": {
+        "DEFAULT": make_operator_entry(
+            "object.select_pro_select_collection", "Collection", "OUTLINER_COLLECTION", 75,
+            params={}, prediction_text="Objects in Collection",
+            match_tokens=[OBJECTS.TARGET_IN_COLLECTION],
+            invoke=True, prediction_invoke=True,
+        ),
+    },
+    "SP_CONSTRAINT_TARGET": {
+        "DEFAULT": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Select Constraint Target", "CONSTRAINT", 100,
+            params={}, prediction_text="Constraint Target",
+            match_tokens=[],
+            invoke=True, prediction_invoke=True,
+        ),
+        "FOLLOW_TRACK_CAMERA": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Follow Track Camera", "CON_FOLLOWTRACK", 75,
+            params={"constraint_type": "FOLLOW_TRACK_CAMERA"}, prediction_text="Select Follow Track Camera",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_FOLLOW_TRACK_CAMERA],
+            invoke=True, prediction_invoke=True,
+        ),
+        "FOLLOW_TRACK_DEPTH_OBJECT": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Follow Track Depth Object", "CON_FOLLOWTRACK", 75,
+            params={"constraint_type": "FOLLOW_TRACK_DEPTH_OBJECT"}, prediction_text="Select Follow Track Depth Object",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_FOLLOW_TRACK_DEPTH_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "OBJECT_SOLVER_CAMERA": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Object Solver Camera", "CON_OBJECTSOLVER", 75,
+            params={"constraint_type": "OBJECT_SOLVER_CAMERA"}, prediction_text="Select Object Solver Camera",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_OBJECT_SOLVER_CAMERA],
+            invoke=True, prediction_invoke=True,
+        ),
+        "COPY_LOCATION_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Copy Location Target", "CON_LOCLIKE", 75,
+            params={"constraint_type": "COPY_LOCATION_TARGET"}, prediction_text="Select Copy Location Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_COPY_LOCATION_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "COPY_ROTATION_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Copy Rotation Target", "CON_ROTLIKE", 75,
+            params={"constraint_type": "COPY_ROTATION_TARGET"}, prediction_text="Select Copy Rotation Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_COPY_ROTATION_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "COPY_SCALE_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Copy Scale Target", "CON_SIZELIKE", 75,
+            params={"constraint_type": "COPY_SCALE_TARGET"}, prediction_text="Select Copy Scale Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_COPY_SCALE_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "COPY_TRANSFORMS_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Copy Transforms Target", "CON_TRANSLIKE", 75,
+            params={"constraint_type": "COPY_TRANSFORMS_TARGET"}, prediction_text="Select Copy Transforms Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_COPY_TRANSFORMS_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "LIMIT_DISTANCE_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Limit Distance Target", "CON_DISTLIMIT", 75,
+            params={"constraint_type": "LIMIT_DISTANCE_TARGET"}, prediction_text="Select Limit Distance Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_LIMIT_DISTANCE_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "TRANSFORM_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Transform Target", "CON_TRANSFORM", 75,
+            params={"constraint_type": "TRANSFORM_TARGET"}, prediction_text="Select Transform Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_TRANSFORM_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "CLAMP_TO_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Clamp To Target", "CON_CLAMPTO", 75,
+            params={"constraint_type": "CLAMP_TO_TARGET"}, prediction_text="Select Clamp To Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_CLAMP_TO_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "DAMPED_TRACK_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Damped Track Target", "CON_TRACKTO", 75,
+            params={"constraint_type": "DAMPED_TRACK_TARGET"}, prediction_text="Select Damped Track Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_DAMPED_TRACK_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "LOCKED_TRACK_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Locked Track Target", "CON_LOCKTRACK", 75,
+            params={"constraint_type": "LOCKED_TRACK_TARGET"}, prediction_text="Select Locked Track Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_LOCKED_TRACK_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "STRETCH_TO_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Stretch To Target", "CON_STRETCHTO", 75,
+            params={"constraint_type": "STRETCH_TO_TARGET"}, prediction_text="Select Stretch To Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_STRETCH_TO_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "TRACK_TO_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Track To Target", "CON_TRACKTO", 75,
+            params={"constraint_type": "TRACK_TO_TARGET"}, prediction_text="Select Track To Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_TRACK_TO_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "ACTION_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Action Target", "CON_ACTION", 75,
+            params={"constraint_type": "ACTION_TARGET"}, prediction_text="Select Action Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_ACTION_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "CHILD_OF_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Child Of Target", "CON_CHILDOF", 75,
+            params={"constraint_type": "CHILD_OF_TARGET"}, prediction_text="Select Child Of Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_CHILD_OF_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "FLOOR_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Floor Target", "CON_FLOOR", 75,
+            params={"constraint_type": "FLOOR_TARGET"}, prediction_text="Select Floor Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_FLOOR_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "FOLLOW_PATH_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Follow Path Target", "CON_FOLLOWPATH", 75,
+            params={"constraint_type": "FOLLOW_PATH_TARGET"}, prediction_text="Select Follow Path Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_FOLLOW_PATH_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "GEOMETRY_ATTRIBUTE_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Geometry Attribute Target",
+            GEOMETRY_ATTRIBUTE_CONSTRAINT_ICON, 75,
+            params={"constraint_type": "GEOMETRY_ATTRIBUTE_TARGET"}, prediction_text="Select Geometry Attribute Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_GEOMETRY_ATTRIBUTE_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "PIVOT_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Pivot Target", "CON_PIVOT", 75,
+            params={"constraint_type": "PIVOT_TARGET"}, prediction_text="Select Pivot Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_PIVOT_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "SHRINKWRAP_TARGET": make_operator_entry(
+            "object.select_pro_select_constraint_target", "Shrinkwrap Target", "CON_SHRINKWRAP", 75,
+            params={"constraint_type": "SHRINKWRAP_TARGET"}, prediction_text="Select Shrinkwrap Target",
+            match_tokens=[OBJECTS.TARGET_HAS_CONSTRAINT_SHRINKWRAP_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+    },
+    "SP_MODIFIER_OBJECT": {
+        "DEFAULT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Select Modifier Object", "MODIFIER", 100,
+            params={}, prediction_text="Modifier Object",
+            match_tokens=[],
+            invoke=True, prediction_invoke=True,
+        ),
+        "ARRAY_OFFSET_OBJECT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Array Offset Object", "MOD_ARRAY", 75,
+            params={"modifier_type": "ARRAY_OFFSET_OBJECT"}, prediction_text="Select Array Offset Object",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_ARRAY_OFFSET_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "BOOLEAN_OBJECT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Boolean Object", "MOD_BOOLEAN", 75,
+            params={"modifier_type": "BOOLEAN_OBJECT"}, prediction_text="Select Boolean Object",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_BOOLEAN_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "MIRROR_OBJECT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Mirror Object", "MOD_MIRROR", 75,
+            params={"modifier_type": "MIRROR_OBJECT"}, prediction_text="Select Mirror Object",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_MIRROR_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "SCREW_AXIS_OBJECT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Screw Axis Object", "MOD_SCREW", 75,
+            params={"modifier_type": "SCREW_AXIS_OBJECT"}, prediction_text="Select Screw Axis Object",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_SCREW_AXIS_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "VOLUME_TO_MESH_OBJECT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Volume to Mesh Object", "MOD_FLUID", 75,
+            params={"modifier_type": "VOLUME_TO_MESH_OBJECT"}, prediction_text="Select Volume to Mesh Object",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_VOLUME_TO_MESH_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "CAST_OBJECT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Cast Object", "MOD_CAST", 75,
+            params={"modifier_type": "CAST_OBJECT"}, prediction_text="Select Cast Object",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_CAST_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "CURVE_OBJECT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Curve Object", "MOD_CURVE", 75,
+            params={"modifier_type": "CURVE_OBJECT"}, prediction_text="Select Curve Object",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_CURVE_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "HOOK_OBJECT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Hook Object", "HOOK", 75,
+            params={"modifier_type": "HOOK_OBJECT"}, prediction_text="Select Hook Object",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_HOOK_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "LATTICE_OBJECT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Lattice Object", "MOD_LATTICE", 75,
+            params={"modifier_type": "LATTICE_OBJECT"}, prediction_text="Select Lattice Object",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_LATTICE_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "MESH_DEFORM_OBJECT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Mesh Deform Object", "MOD_MESHDEFORM", 75,
+            params={"modifier_type": "MESH_DEFORM_OBJECT"}, prediction_text="Select Mesh Deform Object",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_MESH_DEFORM_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "SHRINKWRAP_TARGET": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Shrinkwrap Target", "MOD_SHRINKWRAP", 75,
+            params={"modifier_type": "SHRINKWRAP_TARGET"}, prediction_text="Select Shrinkwrap Target",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_SHRINKWRAP_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "SIMPLE_DEFORM_ORIGIN": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Simple Deform Origin", "MOD_SIMPLEDEFORM", 75,
+            params={"modifier_type": "SIMPLE_DEFORM_ORIGIN"}, prediction_text="Select Simple Deform Origin",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_SIMPLE_DEFORM_ORIGIN],
+            invoke=True, prediction_invoke=True,
+        ),
+        "SURFACE_DEFORM_TARGET": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Surface Deform Target", "MOD_MESHDEFORM", 75,
+            params={"modifier_type": "SURFACE_DEFORM_TARGET"}, prediction_text="Select Surface Deform Target",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_SURFACE_DEFORM_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+        "WARP_FROM_OBJECT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Warp From Object", "MOD_WARP", 75,
+            params={"modifier_type": "WARP_FROM_OBJECT"}, prediction_text="Select Warp From Object",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_WARP_FROM_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "WARP_TO_OBJECT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Warp To Object", "MOD_WARP", 75,
+            params={"modifier_type": "WARP_TO_OBJECT"}, prediction_text="Select Warp To Object",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_WARP_TO_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "WAVE_START_OBJECT": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Wave Start Object", "MOD_WAVE", 75,
+            params={"modifier_type": "WAVE_START_OBJECT"}, prediction_text="Select Wave Start Object",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_WAVE_START_OBJECT],
+            invoke=True, prediction_invoke=True,
+        ),
+        "NORMAL_EDIT_TARGET": make_operator_entry(
+            "object.select_pro_select_modifier_object", "Normal Edit Target", "MOD_NORMALEDIT", 75,
+            params={"modifier_type": "NORMAL_EDIT_TARGET"}, prediction_text="Select Normal Edit Target",
+            match_tokens=[OBJECTS.TARGET_HAS_MOD_NORMAL_EDIT_TARGET],
+            invoke=True, prediction_invoke=True,
+        ),
+    },
     "SP_SMART_SELECT_TOGGLE": {
         "DEFAULT": make_operator_entry(
             "view3d.select_pro_toggle_selection", "All/None", "RESTRICT_SELECT_OFF", 0,
@@ -386,4 +641,10 @@ OBJECT_OPERATORS: ModeOperators = {
     },
 }
 
-OBJECT_PATCHES: dict[PatchVersion, ModePatch] = {}
+OBJECT_PATCHES: dict[PatchVersion, ModePatch] = {
+    4: {
+        "SP_CONSTRAINT_TARGET": {
+            "GEOMETRY_ATTRIBUTE_TARGET": None,
+        },
+    },
+}

@@ -322,7 +322,7 @@ class SelectProPreferences(AddonPreferences):
     pie_show_edit_armature: BoolProperty(name="Edit Armature Mode", default=False, options={"SKIP_SAVE"})
     pie_show_pose: BoolProperty(name="Pose Mode", default=False, options={"SKIP_SAVE"})
 
-    pie_object_slot_1: EnumProperty(name="West", items=PIE_OBJECT_SLOT_ITEMS, default="NONE")
+    pie_object_slot_1: EnumProperty(name="West", items=PIE_OBJECT_SLOT_ITEMS, default="SP_COLLECTION__DEFAULT")
     pie_object_slot_2: EnumProperty(name="East", items=PIE_OBJECT_SLOT_ITEMS, default="SP_SIMILAR_SIZE__DIMENSIONS")
     pie_object_slot_3: EnumProperty(
         name="South", items=PIE_OBJECT_SLOT_ITEMS, default="SP_SMART_SELECT_TOGGLE__DEFAULT",

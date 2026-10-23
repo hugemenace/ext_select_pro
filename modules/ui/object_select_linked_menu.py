@@ -18,6 +18,7 @@ from ..predict.simple_menu_base import MenuItem, SimpleMenuBase
 
 
 LINKED_OPERATORS = operator_table.OPERATORS["OBJECT"]["LINKED"]
+COLLECTION_OPERATORS = operator_table.OPERATORS["OBJECT"]["SP_COLLECTION"]
 
 MENU_ITEMS: list[MenuItem] = [
     ("operator", LINKED_OPERATORS["OBDATA"]),
@@ -26,6 +27,8 @@ MENU_ITEMS: list[MenuItem] = [
     ("operator", LINKED_OPERATORS["PARTICLE"]),
     ("operator", LINKED_OPERATORS["LIBRARY"]),
     ("operator", LINKED_OPERATORS["LIBRARY_OBDATA"]),
+    ("separator", None),
+    ("operator", COLLECTION_OPERATORS["DEFAULT"]),
 ]
 
 

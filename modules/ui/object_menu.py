@@ -35,6 +35,8 @@ MENU_ITEMS: list[MenuItem] = [
     ("menu", {"name": "SELECT_PRO_MT_blender_obj_select_grouped", "text": None, "icon": "GROUP_VERTEX"}),
     ("menu", {"name": "SELECT_PRO_MT_blender_obj_select_linked", "text": None, "icon": "LINKED"}),
     ("menu", {"name": "SELECT_PRO_MT_obj_select_similar", "text": None, "icon": "SELECT_SUBTRACT"}),
+    ("menu", {"name": "SELECT_PRO_MT_obj_constraint_target", "text": None, "icon": "CONSTRAINT"}),
+    ("menu", {"name": "SELECT_PRO_MT_obj_modifier_object", "text": None, "icon": "MODIFIER"}),
     ("separator", None),
     ("operator", PATTERN_OPERATORS["DEFAULT"]),
 ]

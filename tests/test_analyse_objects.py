@@ -48,6 +48,9 @@ def _objects(
     scale_x: float = 1.0,
     scale_y: float = 1.0,
     scale_z: float = 1.0,
+    in_collection: bool = False,
+    constraint_keys: list[str] | None = None,
+    modifier_keys: list[str] | None = None,
 ) -> set[str]:
     names = names or []
     types = types or []
@@ -75,6 +78,9 @@ def _objects(
     analyser.set_active_location(location_x, location_y, location_z)
     analyser.set_active_rotation(rotation_mode, rotation_w, rotation_x, rotation_y, rotation_z)
     analyser.set_active_scale(scale_x, scale_y, scale_z)
+    analyser.set_active_collection(in_collection)
+    analyser.set_active_constraints(constraint_keys or [])
+    analyser.set_active_modifiers(modifier_keys or [])
 
     return set(analyser.analyse())
 
@@ -596,3 +602,87 @@ class TestAnalyseObjects:
             active_index=0,
         )
         assert OBJECTS.SELECTION_HAS_MODIFIERS not in tokens
+
+    def test_active_in_collection(self) -> None:
+        tokens = _objects(
+            names=["Cube"], types=["MESH"],
+            flags=np.array([1], dtype=np.int32),
+            active_index=0, in_collection=True,
+        )
+        assert OBJECTS.TARGET_IN_COLLECTION in tokens
+
+    def test_active_not_in_collection(self) -> None:
+        tokens = _objects(
+            names=["Cube"], types=["MESH"],
+            flags=np.array([1], dtype=np.int32),
+            active_index=0, in_collection=False,
+        )
+        assert OBJECTS.TARGET_IN_COLLECTION not in tokens
+
+
+class TestModifierObjectTokens:
+    def test_modifier_key_emits_token(self) -> None:
+        tokens = _objects(
+            names=["Cube"], types=["MESH"],
+            flags=np.array([1], dtype=np.int32),
+            active_index=0,
+            modifier_keys=["BOOLEAN_OBJECT"],
+        )
+        assert OBJECTS.TARGET_HAS_MOD_BOOLEAN_OBJECT in tokens
+
+    def test_no_modifier_key_no_token(self) -> None:
+        tokens = _objects(
+            names=["Cube"], types=["MESH"],
+            flags=np.array([1], dtype=np.int32),
+            active_index=0,
+        )
+        assert OBJECTS.TARGET_HAS_MOD_BOOLEAN_OBJECT not in tokens
+
+    def test_multiple_modifier_keys(self) -> None:
+        tokens = _objects(
+            names=["Cube"], types=["MESH"],
+            flags=np.array([1], dtype=np.int32),
+            active_index=0,
+            modifier_keys=["BOOLEAN_OBJECT", "MIRROR_OBJECT", "LATTICE_OBJECT"],
+        )
+        assert OBJECTS.TARGET_HAS_MOD_BOOLEAN_OBJECT in tokens
+        assert OBJECTS.TARGET_HAS_MOD_MIRROR_OBJECT in tokens
+        assert OBJECTS.TARGET_HAS_MOD_LATTICE_OBJECT in tokens
+
+    def test_all_modifier_keys_emit_tokens(self) -> None:
+        all_keys = [
+            ("ARRAY_OFFSET_OBJECT",   OBJECTS.TARGET_HAS_MOD_ARRAY_OFFSET_OBJECT),
+            ("BOOLEAN_OBJECT",        OBJECTS.TARGET_HAS_MOD_BOOLEAN_OBJECT),
+            ("CAST_OBJECT",           OBJECTS.TARGET_HAS_MOD_CAST_OBJECT),
+            ("CURVE_OBJECT",          OBJECTS.TARGET_HAS_MOD_CURVE_OBJECT),
+            ("HOOK_OBJECT",           OBJECTS.TARGET_HAS_MOD_HOOK_OBJECT),
+            ("LATTICE_OBJECT",        OBJECTS.TARGET_HAS_MOD_LATTICE_OBJECT),
+            ("MESH_DEFORM_OBJECT",    OBJECTS.TARGET_HAS_MOD_MESH_DEFORM_OBJECT),
+            ("MIRROR_OBJECT",         OBJECTS.TARGET_HAS_MOD_MIRROR_OBJECT),
+            ("NORMAL_EDIT_TARGET",    OBJECTS.TARGET_HAS_MOD_NORMAL_EDIT_TARGET),
+            ("SCREW_AXIS_OBJECT",     OBJECTS.TARGET_HAS_MOD_SCREW_AXIS_OBJECT),
+            ("SHRINKWRAP_TARGET",     OBJECTS.TARGET_HAS_MOD_SHRINKWRAP_TARGET),
+            ("SIMPLE_DEFORM_ORIGIN",  OBJECTS.TARGET_HAS_MOD_SIMPLE_DEFORM_ORIGIN),
+            ("SURFACE_DEFORM_TARGET", OBJECTS.TARGET_HAS_MOD_SURFACE_DEFORM_TARGET),
+            ("VOLUME_TO_MESH_OBJECT", OBJECTS.TARGET_HAS_MOD_VOLUME_TO_MESH_OBJECT),
+            ("WARP_FROM_OBJECT",      OBJECTS.TARGET_HAS_MOD_WARP_FROM_OBJECT),
+            ("WARP_TO_OBJECT",        OBJECTS.TARGET_HAS_MOD_WARP_TO_OBJECT),
+            ("WAVE_START_OBJECT",     OBJECTS.TARGET_HAS_MOD_WAVE_START_OBJECT),
+        ]
+        for key, expected_token in all_keys:
+            tokens = _objects(
+                names=["Cube"], types=["MESH"],
+                flags=np.array([1], dtype=np.int32),
+                active_index=0,
+                modifier_keys=[key],
+            )
+            assert expected_token in tokens, f"Missing {expected_token} for key {key}"
+
+    def test_modifier_tokens_not_emitted_without_active_object(self) -> None:
+        tokens = _objects(
+            names=["Cube"], types=["MESH"],
+            flags=np.array([0], dtype=np.int32),
+            active_index=-1,
+            modifier_keys=["BOOLEAN_OBJECT"],
+        )
+        assert OBJECTS.TARGET_HAS_MOD_BOOLEAN_OBJECT not in tokens

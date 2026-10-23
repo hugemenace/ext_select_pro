@@ -38,7 +38,7 @@ CUSTOM = {
                 "params": {"pattern": ["*_mine", "str"], "extend": [False, "bool"], "flags": [["A"], "set"]},
                 "match_tokens": [
                     "OBJECTS::HAS_MULTI_OBJECTS",
-                    ["OBJECTS::HAS_MULTI_OBJECTS", "SELECTION::SINGLE"],
+                    ["OBJECTS::TARGET_HAS_CON_CHILD_OF_TARGET", "SELECTION::SINGLE"],
                 ],
             },
         },
@@ -92,7 +92,7 @@ scenes.record("loaded", {
         "mine": ["object.select_pattern", 10, [["extend", "bool"], ["flags", "set"], ["pattern", "str"]]],
         "mine tokens": [
             "OBJECTS::HAS_MULTIPLE_OBJECTS",
-            ["OBJECTS::HAS_MULTIPLE_OBJECTS", "SELECTION::SINGLE"],
+            ["OBJECTS::TARGET_HAS_CONSTRAINT_CHILD_OF_TARGET", "SELECTION::SINGLE"],
         ],
         "listed": [
             ["custom.json", True, "Mine"],

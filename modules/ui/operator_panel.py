@@ -63,6 +63,13 @@ GROUPS: list[Group] = [
                     OBJ_OPERATORS["SP_SIMILAR_SIZE"]["VOLUME"],
                 ],
             },
+            {
+                "label": "Modifiers & Constraints",
+                "operators": [
+                    OBJ_OPERATORS["SP_MODIFIER_OBJECT"]["DEFAULT"],
+                    OBJ_OPERATORS["SP_CONSTRAINT_TARGET"]["DEFAULT"],
+                ],
+            },
         ],
     },
     {

@@ -84,6 +84,54 @@ cases["family active"] = scene.active_object()
     assert results["family active"] == "Child5"
 
 
+def test_collection_selects_the_rest_of_the_collection(blender: Session, tmp_path: Path) -> None:
+    body = """
+import bpy
+props = bpy.data.collections.new("Props")
+scenes.CONTEXT.scene.collection.children.link(props)
+first, second = scene.cube("Prop1"), scene.cube("Prop2")
+for obj in (first, second):
+    scenes.CONTEXT.scene.collection.objects.unlink(obj)
+    props.objects.link(obj)
+case("objects", first, [], "object.select_pro_select_collection")
+case("collection", first, [second], "object.select_pro_select_collection", select_collection_root=True)
+cases["active collection"] = scenes.CONTEXT.view_layer.active_layer_collection.name
+"""
+
+    assert run_cases(blender, tmp_path, body) == {
+        "objects": ["Prop1", "Prop2"],
+        "collection": [["Prop1"], "Prop1"],
+        "active collection": "Props",
+    }
+
+
+def test_constraint_and_modifier_targets_are_selected(blender: Session, tmp_path: Path) -> None:
+    body = """
+first, second, follower = scene.cube("Target1"), scene.cube("Target2"), scene.cube("Follower")
+enabled = follower.constraints.new("COPY_ROTATION")
+enabled.target = first
+disabled = follower.constraints.new("COPY_ROTATION")
+disabled.target = second
+disabled.enabled = False
+cutter, base = scene.cube("Cutter"), scene.cube("Base")
+base.modifiers.new("Cut", "BOOLEAN").object = cutter
+operator = "object.select_pro_select_constraint_target"
+case("enabled constraints", follower, [], operator)
+case("every constraint", follower, [], operator, only_enabled=False)
+case("extended", follower, [], operator, extend=True)
+case("no such constraint", follower, [], operator, constraint_type="TRACK_TO_TARGET")
+case("modifier", base, [], "object.select_pro_select_modifier_object")
+"""
+
+    assert run_cases(blender, tmp_path, body) == {
+        "enabled constraints": [["Target1"], "Target1"],
+        "every constraint": ["Target1", "Target2"],
+        "extended": ["Follower", "Target1"],
+        "no such constraint": [["Follower"], "Follower"],
+        "modifier": [["Cutter"], "Cutter"],
+    }
+
+
 def test_similar_name_ignores_common_affixes(blender: Session, tmp_path: Path) -> None:
     body = """
 for name in ("Bolt", "Bolt.001", "Bolt_high", "Boot", "Nut"):

@@ -26,6 +26,7 @@ EDGE_BEVEL_ICON = cast(Icon, "EDGE_BEVEL")
 EDGE_CREASE_ICON = cast(Icon, "EDGE_CREASE")
 EDGE_SEAM_ICON = cast(Icon, "EDGE_SEAM")
 EDGE_SHARP_ICON = cast(Icon, "EDGE_SHARP")
+GEOMETRY_ATTRIBUTE_CONSTRAINT_ICON = cast(Icon, "CON_GEOMETRYATTRIBUTE")
 
 VERSION_PARTS = 3
 # Higher than any part of a real Blender version.

@@ -18,6 +18,51 @@ from . import predictor_base
 from .predictor_base import PredictionMetadata
 
 
+# Each constraint target is named by its key in the constraint target operator's `_CONSTRAINT_MAP`.
+_ACTIVE_CONSTRAINT_MAP = {
+    "FOLLOW_TRACK":       {"camera": "FOLLOW_TRACK_CAMERA", "depth_object": "FOLLOW_TRACK_DEPTH_OBJECT"},
+    "OBJECT_SOLVER":      {"camera": "OBJECT_SOLVER_CAMERA"},
+    "COPY_LOCATION":      {"target": "COPY_LOCATION_TARGET"},
+    "COPY_ROTATION":      {"target": "COPY_ROTATION_TARGET"},
+    "COPY_SCALE":         {"target": "COPY_SCALE_TARGET"},
+    "COPY_TRANSFORMS":    {"target": "COPY_TRANSFORMS_TARGET"},
+    "LIMIT_DISTANCE":     {"target": "LIMIT_DISTANCE_TARGET"},
+    "TRANSFORM":          {"target": "TRANSFORM_TARGET"},
+    "CLAMP_TO":           {"target": "CLAMP_TO_TARGET"},
+    "DAMPED_TRACK":       {"target": "DAMPED_TRACK_TARGET"},
+    "LOCKED_TRACK":       {"target": "LOCKED_TRACK_TARGET"},
+    "STRETCH_TO":         {"target": "STRETCH_TO_TARGET"},
+    "TRACK_TO":           {"target": "TRACK_TO_TARGET"},
+    "ACTION":             {"target": "ACTION_TARGET"},
+    "CHILD_OF":           {"target": "CHILD_OF_TARGET"},
+    "FLOOR":              {"target": "FLOOR_TARGET"},
+    "FOLLOW_PATH":        {"target": "FOLLOW_PATH_TARGET"},
+    "GEOMETRY_ATTRIBUTE": {"target": "GEOMETRY_ATTRIBUTE_TARGET"},  # New in Blender 5.0.
+    "PIVOT":              {"target": "PIVOT_TARGET"},
+    "SHRINKWRAP":         {"target": "SHRINKWRAP_TARGET"},
+}
+
+# Each modifier object is named by its key in the modifier object operator's `_MODIFIER_MAP`.
+_ACTIVE_MODIFIER_MAP = {
+    "ARRAY":          {"offset_object": "ARRAY_OFFSET_OBJECT"},
+    "BOOLEAN":        {"object": "BOOLEAN_OBJECT"},
+    "CAST":           {"object": "CAST_OBJECT"},
+    "CURVE":          {"object": "CURVE_OBJECT"},
+    "HOOK":           {"object": "HOOK_OBJECT"},
+    "LATTICE":        {"object": "LATTICE_OBJECT"},
+    "MESH_DEFORM":    {"object": "MESH_DEFORM_OBJECT"},
+    "MIRROR":         {"mirror_object": "MIRROR_OBJECT"},
+    "NORMAL_EDIT":    {"target": "NORMAL_EDIT_TARGET"},
+    "SCREW":          {"object": "SCREW_AXIS_OBJECT"},
+    "SHRINKWRAP":     {"target": "SHRINKWRAP_TARGET"},
+    "SIMPLE_DEFORM":  {"origin": "SIMPLE_DEFORM_ORIGIN"},
+    "SURFACE_DEFORM": {"target": "SURFACE_DEFORM_TARGET"},
+    "VOLUME_TO_MESH": {"object": "VOLUME_TO_MESH_OBJECT"},
+    "WARP":           {"object_from": "WARP_FROM_OBJECT", "object_to": "WARP_TO_OBJECT"},
+    "WAVE":           {"start_position_object": "WAVE_START_OBJECT"},
+}
+
+
 def _is_visible(obj: Object) -> bool:
     return not obj.hide_get() and not obj.hide_viewport
 
@@ -73,6 +118,33 @@ class NativeObjPredictor(predictor_base.PredictorBase):
         active_rotation_mode = "XYZ"
         active_rotation_w = active_rotation_x = active_rotation_y = active_rotation_z = 0.0
         active_scale_x = active_scale_y = active_scale_z = 1.0
+
+        active_in_collection = False
+        active_constraint_keys = []
+        active_modifier_keys = []
+        if active_obj is not None:
+            scene_collection = context.scene.collection
+            active_in_collection = any(child != scene_collection for child in active_obj.users_collection)
+
+            assert context.view_layer is not None
+            view_layer_object_names = {obj.name for obj in context.view_layer.objects}
+            for constraint in active_obj.constraints:
+                property_map = _ACTIVE_CONSTRAINT_MAP.get(constraint.type)
+                if property_map is None:
+                    continue
+                for property_name, key in property_map.items():
+                    target = getattr(constraint, property_name, None)
+                    if target is not None and target.name in view_layer_object_names and target.visible_get():
+                        active_constraint_keys.append(key)
+
+            for modifier in active_obj.modifiers:
+                property_map = _ACTIVE_MODIFIER_MAP.get(modifier.type)
+                if property_map is None:
+                    continue
+                for property_name, key in property_map.items():
+                    target = getattr(modifier, property_name, None)
+                    if target is not None and target.name in view_layer_object_names and target.visible_get():
+                        active_modifier_keys.append(key)
 
         if active_obj is not None:
             data = active_obj.data
@@ -142,6 +214,9 @@ class NativeObjPredictor(predictor_base.PredictorBase):
             active_rotation_mode, active_rotation_w, active_rotation_x, active_rotation_y, active_rotation_z,
         )
         analyser.set_active_scale(active_scale_x, active_scale_y, active_scale_z)
+        analyser.set_active_collection(active_in_collection)
+        analyser.set_active_constraints(active_constraint_keys)
+        analyser.set_active_modifiers(active_modifier_keys)
         tokens = analyser.analyse()
 
         self._store_tokens(tokens)
