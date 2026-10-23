@@ -21,6 +21,7 @@ from . import prediction_cache
 _RELEVANT_TYPES = {
     "OBJECT":        (bpy.types.Object, bpy.types.Scene),
     "EDIT_MESH":     (bpy.types.Mesh,),
+    "EDIT_CURVE":    (bpy.types.Curve,),
 }
 
 

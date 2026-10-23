@@ -222,3 +222,24 @@ pub const FACES_TARGET_IS_NGON: &str = "FACES::TARGET_IS_NGON";
 pub const FACES_TARGET_HAS_MIRROR_X: &str = "FACES::TARGET_HAS_MIRROR_X";
 pub const FACES_TARGET_HAS_MIRROR_Y: &str = "FACES::TARGET_HAS_MIRROR_Y";
 pub const FACES_TARGET_HAS_MIRROR_Z: &str = "FACES::TARGET_HAS_MIRROR_Z";
+
+pub const CURVES_HAS_SINGLE_POINT: &str = "CURVES::HAS_SINGLE_POINT";
+pub const CURVES_HAS_MULTIPLE_POINTS: &str = "CURVES::HAS_MULTIPLE_POINTS";
+
+pub const CURVES_HAS_BEZIER_SPLINE: &str = "CURVES::HAS_BEZIER_SPLINE";
+pub const CURVES_HAS_NURBS_SPLINE: &str = "CURVES::HAS_NURBS_SPLINE";
+pub const CURVES_HAS_POLY_SPLINE: &str = "CURVES::HAS_POLY_SPLINE";
+// A Bezier control point is selected.
+pub const CURVES_HAS_CONTROL_POINTS_SELECTED: &str = "CURVES::HAS_CONTROL_POINTS_SELECTED";
+// A Bezier handle is selected.
+pub const CURVES_HAS_HANDLES_SELECTED: &str = "CURVES::HAS_HANDLES_SELECTED";
+// A point that is not a Bezier point is selected.
+pub const CURVES_HAS_POINTS_SELECTED: &str = "CURVES::HAS_POINTS_SELECTED";
+pub const CURVES_HAS_VARIED_RADII: &str = "CURVES::HAS_VARIED_RADII";
+pub const CURVES_HAS_VARIED_WEIGHTS: &str = "CURVES::HAS_VARIED_WEIGHTS";
+pub const CURVES_HAS_VARIED_TILTS: &str = "CURVES::HAS_VARIED_TILTS";
+// Blender's Select Similar Direction, run with its default threshold, would leave a visible point unselected.
+pub const CURVES_HAS_VARIED_DIRECTIONS: &str = "CURVES::HAS_VARIED_DIRECTIONS";
+// Two Bezier points have different handle types.
+pub const CURVES_HAS_VARIED_HANDLE_TYPES: &str = "CURVES::HAS_VARIED_HANDLE_TYPES";
+pub const CURVES_HAS_VARIED_SPLINE_TYPES: &str = "CURVES::HAS_VARIED_SPLINE_TYPES";

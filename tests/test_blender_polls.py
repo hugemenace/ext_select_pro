@@ -62,6 +62,11 @@ with patched("NATIVE_AVAILABLE", False):
     capture("edit mesh, no native module")
 scenes.leave_edit()
 
+curve = scene.curve("Path", 3)
+scenes.edit([curve])
+capture("edit curve")
+scenes.leave_edit()
+
 scenes.record("states", states)
 scenes.record("disagreements", disagreements)
 """

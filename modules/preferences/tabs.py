@@ -22,6 +22,7 @@ PIE_MODE_SECTIONS = (
     ("Edit Mesh Mode — Vertex", "edit_mesh_vertex", "pie_show_edit_mesh_vertex"),
     ("Edit Mesh Mode — Edge", "edit_mesh_edge", "pie_show_edit_mesh_edge"),
     ("Edit Mesh Mode — Face", "edit_mesh_face", "pie_show_edit_mesh_face"),
+    ("Edit Curve Mode", "edit_curve", "pie_show_edit_curve"),
 )
 
 NATIVE_MISSING = (
@@ -129,6 +130,7 @@ def _draw_predictions_settings(layout: UILayout, preferences: AddonPreferences) 
     col.label(text="Skip Thresholds (ignored if automatic skipping is enabled):")
     col.prop(preferences, "predict_max_objects")
     col.prop(preferences, "predict_max_polygons")
+    col.prop(preferences, "predict_max_curve_points")
 
 
 def _draw_double_click_settings(layout: UILayout, preferences: AddonPreferences) -> None:
@@ -144,14 +146,17 @@ def _draw_double_click_settings(layout: UILayout, preferences: AddonPreferences)
     left.use_property_decorate = False
     left.prop(preferences, "enable_double_click_object_operator")
     left.prop(preferences, "double_click_object_operator")
+    left.separator()
+    left.prop(preferences, "enable_double_click_edit_mesh_operator")
+    left.prop(preferences, "double_click_edit_mesh_vertex_operator")
+    left.prop(preferences, "double_click_edit_mesh_edge_operator")
+    left.prop(preferences, "double_click_edit_mesh_face_operator")
 
     right = split.column(align=True)
     right.use_property_split = True
     right.use_property_decorate = False
-    right.prop(preferences, "enable_double_click_edit_mesh_operator")
-    right.prop(preferences, "double_click_edit_mesh_vertex_operator")
-    right.prop(preferences, "double_click_edit_mesh_edge_operator")
-    right.prop(preferences, "double_click_edit_mesh_face_operator")
+    right.prop(preferences, "enable_double_click_edit_curve_operator")
+    right.prop(preferences, "double_click_edit_curve_operator")
 
     col.separator()
     col.prop(preferences, "remember_double_click_operator_settings")

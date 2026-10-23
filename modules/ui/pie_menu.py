@@ -26,6 +26,7 @@ from ...common.polling import get_mode, select_similar_types, ctx_is_edit_mesh_e
 PIE_SLOTS = 8
 MODE_SLOT_PREFIXES = {
     "OBJECT": "pie_object_slot_",
+    "EDIT_CURVE": "pie_edit_curve_slot_",
 }
 
 

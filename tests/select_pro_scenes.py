@@ -15,8 +15,8 @@ import blender_scenes as scenes
 
 from typing import Any
 from mathutils import Vector
-from bpy.types import Object
 from bmesh.types import BMesh
+from bpy.types import Curve, Object
 from collections.abc import Callable, Sequence
 
 
@@ -70,6 +70,23 @@ def cube(name: str, size: float = 1.0, parent: Object | None = None) -> Object:
     half = size / 2
     obj = cuboids(name, [((-half, -half, -half), (half, half, half))])
     obj.parent = parent
+
+    return obj
+
+
+# The first spline is a poly line with `points` points, and the second is a Bézier curve with `points` points.
+def curve(name: str, points: int) -> Object:
+    data = bpy.data.curves.new(name, "CURVE")
+    data.dimensions = "3D"
+    poly = data.splines.new("POLY")
+    poly.points.add(points - 1)
+
+    for index, point in enumerate(poly.points):
+        point.co = (float(index), 0.0, 0.0, 1.0)
+
+    data.splines.new("BEZIER").bezier_points.add(points - 1)
+    obj = bpy.data.objects.new(name, data)
+    scenes.CONTEXT.scene.collection.objects.link(obj)
 
     return obj
 
@@ -193,6 +210,39 @@ def mark_seams(edges: Sequence[Sequence[int]]) -> Callable[[BMesh], None]:
             bm.edges[_index(bm, "EDGE", vertices)].seam = True
 
     return change
+
+
+# A curve point is named `<spline>:<point>`.
+def select_curve_points(obj: Object, keys: Sequence[str]) -> None:
+    for spline_index, spline in enumerate(_curve(obj).splines):
+        if spline.type == "BEZIER":
+            for point_index, point in enumerate(spline.bezier_points):
+                point.select_control_point = f"{spline_index}:{point_index}" in keys
+                point.select_left_handle = point.select_right_handle = False
+        else:
+            for point_index, point in enumerate(spline.points):
+                point.select = f"{spline_index}:{point_index}" in keys
+
+
+def selected_curve_points(obj: Object) -> list[str]:
+    keys: list[str] = []
+
+    for spline_index, spline in enumerate(_curve(obj).splines):
+        if spline.type == "BEZIER":
+            points = [point.select_control_point for point in spline.bezier_points]
+        else:
+            points = [point.select for point in spline.points]
+
+        keys += [f"{spline_index}:{point_index}" for point_index, selected in enumerate(points) if selected]
+
+    return keys
+
+
+def _curve(obj: Object) -> Curve:
+    data = obj.data
+    assert isinstance(data, Curve)
+
+    return data
 
 
 def selected_objects() -> list[str]:

@@ -4,6 +4,16 @@
     "VIEW3D_MT_object_context_menu": []
   },
   "classes": {
+    "CURVE_OT_select_pro_double_click": {
+      "bl_description": "Internal dispatch operator for edit curve mode double click",
+      "bl_idname": "curve.select_pro_double_click",
+      "bl_label": "Edit Curve Mode Double Click Dispatch (Internal)",
+      "bl_options": [
+        "INTERNAL",
+        "MACRO"
+      ],
+      "properties": {}
+    },
     "MESH_OT_select_pro_double_click": {
       "bl_description": "Internal dispatch operator for edit mode double click",
       "bl_idname": "mesh.select_pro_double_click",
@@ -463,6 +473,16 @@
         }
       }
     },
+    "SELECT_PRO_MT_blender_edit_curve": {
+      "bl_idname": "SELECT_PRO_MT_blender_edit_curve",
+      "bl_label": "Edit Curve Select Menu",
+      "properties": {}
+    },
+    "SELECT_PRO_MT_blender_edit_curve_select_similar": {
+      "bl_idname": "SELECT_PRO_MT_blender_edit_curve_select_similar",
+      "bl_label": "Select Similar",
+      "properties": {}
+    },
     "SELECT_PRO_MT_blender_edit_mesh": {
       "bl_idname": "SELECT_PRO_MT_blender_edit_mesh",
       "bl_label": "Edit Mesh Select Menu",
@@ -680,6 +700,78 @@
   },
   "keymap items": [
     [
+      "Curve",
+      "curve.select_pro_double_click",
+      "",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Curve",
+      "curve.select_pro_double_click",
+      "",
+      "LEFTMOUSE",
+      "DOUBLE_CLICK",
+      1,
+      true
+    ],
+    [
+      "Curve",
+      "curve.select_pro_double_click",
+      "",
+      "RIGHTMOUSE",
+      "DOUBLE_CLICK",
+      0,
+      false
+    ],
+    [
+      "Curve",
+      "curve.select_pro_double_click",
+      "",
+      "RIGHTMOUSE",
+      "DOUBLE_CLICK",
+      1,
+      false
+    ],
+    [
+      "Curve",
+      "wm.call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Curve",
+      "wm.call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "PRESS",
+      0,
+      true
+    ],
+    [
+      "Curve",
+      "wm.call_menu_pie",
+      "SELECT_PRO_MT_pie",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      false
+    ],
+    [
+      "Curve",
+      "wm.call_menu_pie",
+      "SELECT_PRO_MT_pie",
+      "A",
+      "PRESS",
+      0,
+      false
+    ],
+    [
       "Mesh",
       "mesh.select_pro_double_click",
       "",
@@ -845,6 +937,19 @@
       "name": "Complete on Mouse Release",
       "type": "BOOLEAN"
     },
+    "double_click_edit_curve_operator": {
+      "default": "SELECT_LINKED",
+      "items": [
+        "NOTHING",
+        "SELECT_LINKED",
+        "SELECT_SIMILAR_TYPE",
+        "SELECT_SIMILAR_RADIUS",
+        "SELECT_SIMILAR_WEIGHT",
+        "SELECT_SIMILAR_DIRECTION"
+      ],
+      "name": "Curve",
+      "type": "ENUM"
+    },
     "double_click_edit_mesh_edge_operator": {
       "default": "SMART_EDGE_SELECT",
       "items": [
@@ -905,6 +1010,11 @@
     "enable_context_menu": {
       "default": false,
       "name": "Enable right-click context menu integration (requires reload)",
+      "type": "BOOLEAN"
+    },
+    "enable_double_click_edit_curve_operator": {
+      "default": true,
+      "name": "Enable Double-Click in Edit Curve Mode",
       "type": "BOOLEAN"
     },
     "enable_double_click_edit_mesh_operator": {
@@ -985,6 +1095,230 @@
       ],
       "subtype": "NONE",
       "type": "INT"
+    },
+    "pie_edit_curve_slot_1": {
+      "default": "SIMILAR__RADIUS",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "DE_SELECT__FIRST",
+        "DE_SELECT__LAST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "CHECKER__DEFAULT",
+        "SIMILAR__DIRECTION",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__RADIUS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "LINKED__DEFAULT",
+        "NEXT__DEFAULT",
+        "PREVIOUS__DEFAULT",
+        "SIMILAR__TYPE",
+        "SIMILAR__WEIGHT"
+      ],
+      "name": "West",
+      "type": "ENUM"
+    },
+    "pie_edit_curve_slot_2": {
+      "default": "SIMILAR__WEIGHT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "DE_SELECT__FIRST",
+        "DE_SELECT__LAST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "CHECKER__DEFAULT",
+        "SIMILAR__DIRECTION",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__RADIUS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "LINKED__DEFAULT",
+        "NEXT__DEFAULT",
+        "PREVIOUS__DEFAULT",
+        "SIMILAR__TYPE",
+        "SIMILAR__WEIGHT"
+      ],
+      "name": "East",
+      "type": "ENUM"
+    },
+    "pie_edit_curve_slot_3": {
+      "default": "SP_SMART_SELECT_TOGGLE__DEFAULT",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "DE_SELECT__FIRST",
+        "DE_SELECT__LAST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "CHECKER__DEFAULT",
+        "SIMILAR__DIRECTION",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__RADIUS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "LINKED__DEFAULT",
+        "NEXT__DEFAULT",
+        "PREVIOUS__DEFAULT",
+        "SIMILAR__TYPE",
+        "SIMILAR__WEIGHT"
+      ],
+      "name": "South",
+      "type": "ENUM"
+    },
+    "pie_edit_curve_slot_4": {
+      "default": "PREDICT_LIST",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "DE_SELECT__FIRST",
+        "DE_SELECT__LAST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "CHECKER__DEFAULT",
+        "SIMILAR__DIRECTION",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__RADIUS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "LINKED__DEFAULT",
+        "NEXT__DEFAULT",
+        "PREVIOUS__DEFAULT",
+        "SIMILAR__TYPE",
+        "SIMILAR__WEIGHT"
+      ],
+      "name": "North",
+      "type": "ENUM"
+    },
+    "pie_edit_curve_slot_5": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "DE_SELECT__FIRST",
+        "DE_SELECT__LAST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "CHECKER__DEFAULT",
+        "SIMILAR__DIRECTION",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__RADIUS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "LINKED__DEFAULT",
+        "NEXT__DEFAULT",
+        "PREVIOUS__DEFAULT",
+        "SIMILAR__TYPE",
+        "SIMILAR__WEIGHT"
+      ],
+      "name": "Northwest",
+      "type": "ENUM"
+    },
+    "pie_edit_curve_slot_6": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "DE_SELECT__FIRST",
+        "DE_SELECT__LAST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "CHECKER__DEFAULT",
+        "SIMILAR__DIRECTION",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__RADIUS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "LINKED__DEFAULT",
+        "NEXT__DEFAULT",
+        "PREVIOUS__DEFAULT",
+        "SIMILAR__TYPE",
+        "SIMILAR__WEIGHT"
+      ],
+      "name": "Northeast",
+      "type": "ENUM"
+    },
+    "pie_edit_curve_slot_7": {
+      "default": "MAIN_MENU",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "DE_SELECT__FIRST",
+        "DE_SELECT__LAST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "CHECKER__DEFAULT",
+        "SIMILAR__DIRECTION",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__RADIUS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "LINKED__DEFAULT",
+        "NEXT__DEFAULT",
+        "PREVIOUS__DEFAULT",
+        "SIMILAR__TYPE",
+        "SIMILAR__WEIGHT"
+      ],
+      "name": "Southwest",
+      "type": "ENUM"
+    },
+    "pie_edit_curve_slot_8": {
+      "default": "NONE",
+      "items": [
+        "NONE",
+        "MAIN_MENU",
+        "PREDICT_LIST",
+        "DE_SELECT__FIRST",
+        "DE_SELECT__LAST",
+        "SELECT_ALL__ALL",
+        "SP_SMART_SELECT_TOGGLE__DEFAULT",
+        "CHECKER__DEFAULT",
+        "SIMILAR__DIRECTION",
+        "SELECT_ALL__INVERT",
+        "LESS__DEFAULT",
+        "MORE__DEFAULT",
+        "SELECT_ALL__NONE",
+        "SIMILAR__RADIUS",
+        "RANDOM__DEFAULT",
+        "RANDOM__DESELECT",
+        "LINKED__DEFAULT",
+        "NEXT__DEFAULT",
+        "PREVIOUS__DEFAULT",
+        "SIMILAR__TYPE",
+        "SIMILAR__WEIGHT"
+      ],
+      "name": "Southeast",
+      "type": "ENUM"
     },
     "pie_edit_mesh_edge_slot_1": {
       "default": "NONE",
@@ -3308,6 +3642,11 @@
       "subtype": "NONE",
       "type": "INT"
     },
+    "pie_show_edit_curve": {
+      "default": false,
+      "name": "Edit Curve Mode",
+      "type": "BOOLEAN"
+    },
     "pie_show_edit_mesh_edge": {
       "default": false,
       "name": "Edit Mesh Mode \u2014 Edge",
@@ -3327,6 +3666,16 @@
       "default": false,
       "name": "Object Mode",
       "type": "BOOLEAN"
+    },
+    "predict_max_curve_points": {
+      "default": 10000,
+      "name": "Max curve points before skipping predictions",
+      "range": [
+        1,
+        2147483647
+      ],
+      "subtype": "NONE",
+      "type": "INT"
     },
     "predict_max_objects": {
       "default": 10000,

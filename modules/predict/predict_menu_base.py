@@ -24,6 +24,7 @@ from ...common import meshes
 from . import prediction_cache
 from ...common.host import Icon
 from ..native import NATIVE_AVAILABLE
+from ...common.curves import get_object_curve, control_points
 from .predictor_base import PredictorBase, PredictionMetadata
 from .simple_menu_base import MenuItem, SimpleMenuBase, set_operator_properties
 from .operator_tables import TokenMatch, OperatorEntry, OperatorTable, ModeOperators
@@ -45,6 +46,7 @@ MAX_COLUMN_SIZE = 5
 _MODE_TOKENS = {
     "OBJECT": GLOBAL.IS_OBJECT_MODE,
     "EDIT_MESH": GLOBAL.IS_EDIT_MESH_MODE,
+    "EDIT_CURVE": GLOBAL.IS_EDIT_CURVE_MODE,
 }
 
 
@@ -56,6 +58,7 @@ def _execute_predictions(context: Context, predictor: PredictorBase) -> None:
         "selected_objects": context.selected_objects,
         "view_layer_objects": list(context.view_layer.objects),
         "bmesh_object": None,
+        "curve_data": None,
     }
 
     bm = None
@@ -65,6 +68,8 @@ def _execute_predictions(context: Context, predictor: PredictorBase) -> None:
         if mode == "EDIT_MESH":
             bm = meshes.edit_bmesh(ctx_object(context))
             metadata["bmesh_object"] = bm
+        elif mode == "EDIT_CURVE":
+            metadata["curve_data"] = get_object_curve(ctx_object(context))
 
         predictor.reset()
         predictor.run_predictions(context, metadata)
@@ -140,6 +145,9 @@ def _get_mode_count(context: Context) -> int:
     if mode == "EDIT_MESH" and context.object:
         return _element_count(context.object)
 
+    if mode == "EDIT_CURVE" and context.object:
+        return sum(1 for _ in control_points(get_object_curve(ctx_object(context))))
+
     return 0
 
 
@@ -155,6 +163,7 @@ def _preference_limit(preferences: SelectProPreferences, mode: str) -> int | Non
     limits = {
         "OBJECT": preferences.predict_max_objects,
         "EDIT_MESH": preferences.predict_max_polygons,
+        "EDIT_CURVE": preferences.predict_max_curve_points,
     }
 
     return limits.get(mode)

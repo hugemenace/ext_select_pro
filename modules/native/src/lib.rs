@@ -36,5 +36,6 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_function(wrap_pyfunction!(predict::obj_analysis::strip_common_affixes, module)?)?;
     module.add_function(wrap_pyfunction!(predict::obj_analysis::levenshtein_distance, module)?)?;
     module.add_class::<predict::mesh_analysis::EditMeshAnalyser>()?;
+    module.add_class::<predict::curve_analysis::EditCurveAnalyser>()?;
     Ok(())
 }

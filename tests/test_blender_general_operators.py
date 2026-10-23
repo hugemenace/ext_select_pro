@@ -42,6 +42,12 @@ scene.select(grid, "VERTEX", [0])
 toggle_twice("mesh vertices", lambda: scene.selection(grid, "VERTEX"))
 scenes.leave_edit()
 
+curve = scene.curve("Curve", 2)
+scenes.edit([curve])
+scene.select_curve_points(curve, ["0:0"])
+toggle_twice("curve points", lambda: scene.selected_curve_points(curve))
+scenes.leave_edit()
+
 scenes.record("cases", cases)
 """
 
@@ -53,6 +59,7 @@ def test_smart_select_toggle_selects_everything_then_nothing_in_each_mode(blende
     assert outcome.results["cases"] == {
         "objects": [["First", "Second"], []],
         "mesh vertices": [list(range(9)), []],
+        "curve points": [["0:0", "0:1", "1:0", "1:1"], []],
     }
 
 

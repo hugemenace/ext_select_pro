@@ -42,6 +42,7 @@ RENAMED_OPERATORS = {
 # Earlier versions named some tokens differently, so the earlier names in a custom
 # file's `match_tokens` are mapped to the current ones when the file is merged.
 RENAMED_TOKENS = {
+    "CURVES::HAS_MULTI_POINTS": "CURVES::HAS_MULTIPLE_POINTS",
     "MESH::HAS_MULTI_EDGES": "MESH::HAS_MULTIPLE_EDGES",
     "MESH::HAS_MULTI_FACES": "MESH::HAS_MULTIPLE_FACES",
     "MESH::HAS_MULTI_VERTICES": "MESH::HAS_MULTIPLE_VERTICES",

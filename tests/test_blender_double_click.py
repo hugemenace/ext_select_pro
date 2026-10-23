@@ -65,6 +65,12 @@ for domain in scene.DOMAINS:
     dispatch(f"mesh {domain}", "edit_mesh", "mesh.select_pro_double_click", preference)
 scenes.leave_edit()
 
+curve = scene.curve("Path", 3)
+scenes.edit([curve])
+scene.select_curve_points(curve, ["0:0"])
+dispatch("curve", "edit_curve", "curve.select_pro_double_click", "double_click_edit_curve_operator")
+scenes.leave_edit()
+
 scenes.record("choices", choices)
 """
 
@@ -75,7 +81,7 @@ def test_every_double_click_choice_calls_an_operator_that_accepts_its_properties
 ) -> None:
     outcome = run(blender, SCRIPT, tmp_path)
     choices = outcome.results["choices"]
-    modes = ["object", "mesh VERTEX", "mesh EDGE", "mesh FACE"]
+    modes = ["object", "mesh VERTEX", "mesh EDGE", "mesh FACE", "curve"]
 
     assert outcome.errors == []
     assert {name: choice for name, choice in choices.items() if not is_expected(name, choice)} == {}

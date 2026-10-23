@@ -12,8 +12,8 @@
 import bpy
 import bmesh
 
-from bpy.types import Object, Context
 from bmesh.types import BMesh, BMVert, BMEdge, BMFace
+from bpy.types import Object, Context, BezierSplinePoint
 
 from ... import HOST
 from ...common import meshes
@@ -21,6 +21,7 @@ from ...common.errors import report_error
 from ..lib.polling import SELECTION_TOGGLE
 from ...common.operators import OperatorResult
 from ...common.polling import get_mode, get_mesh_select_mode, poll_with_message
+from ...common.curves import get_object_curve, control_points, is_control_point_selected
 
 
 class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
@@ -42,6 +43,9 @@ class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
 
             if mode == "EDIT_MESH":
                 return self._execute_edit_mesh(context)
+
+            if mode == "EDIT_CURVE":
+                return self._execute_edit_curve(context)
 
             return {"CANCELLED"}
         except Exception as exc:
@@ -80,6 +84,20 @@ class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
                     element.select = True
             bm.select_flush_mode()
             bmesh.update_edit_mesh(meshes.get_object_mesh(obj), loop_triangles=False)
+
+        return {"FINISHED"}
+
+    def _execute_edit_curve(self, context: Context) -> OperatorResult:
+        points = [point for obj in context.objects_in_mode for *_, point in control_points(get_object_curve(obj))]
+        all_selected = all(is_control_point_selected(point) for point in points)
+
+        for point in points:
+            if isinstance(point, BezierSplinePoint):
+                point.select_control_point = not all_selected
+                point.select_left_handle = not all_selected
+                point.select_right_handle = not all_selected
+            else:
+                point.select = not all_selected
 
         return {"FINISHED"}
 

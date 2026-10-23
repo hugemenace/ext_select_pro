@@ -36,6 +36,12 @@ for domain in scene.DOMAINS:
     draw(f"edit mesh, {domain.lower()} mode")
 scenes.leave_edit()
 
+curve = scene.curve("Path", 3)
+scenes.edit([curve])
+scene.select_curve_points(curve, ["0:0"])
+draw("edit curve")
+scenes.leave_edit()
+
 scenes.record("drawn", drawn)
 """
 

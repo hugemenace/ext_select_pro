@@ -80,3 +80,108 @@ def test_predictions_follow_the_scene(blender: Session, tmp_path: Path) -> None:
     assert "MESH::HAS_EDGE_SEAMS" not in tokens("a quad without marks")
     assert "FACES::SELECTION_HAS_TRIANGLES" in tokens("triangles")
     assert "FACES::SELECTION_HAS_TRIANGLES" not in tokens("a quad without marks")
+
+
+# The varied directions token is given if Blender's Select Similar Direction, run on the selection,
+# would leave a visible point unselected. Curves of every spline type that wobble more and more
+# about a straight line, on objects rotated and scaled at random, with some points hidden, are
+# compared with the operator itself. So are two curves whose points all point the same way.
+CURVE_SCRIPT = """
+import bpy
+import random
+from mathutils import Vector
+scenes.clear_scene()
+cache = scenes.addon("modules.predict.prediction_cache")
+menu = scenes.addon_classes()["SELECT_PRO_MT_predict"]
+outcomes = []
+
+def points_of(spline):
+    return spline.bezier_points if spline.type == "BEZIER" else spline.points
+
+def random_vector(size):
+    return Vector([random.uniform(-size, size) for _ in range(3)])
+
+def wobbly_curve(wobble):
+    def fill(data):
+        for kind in ("BEZIER", "POLY", "NURBS"):
+            spline = data.splines.new(kind)
+            spline.use_cyclic_u = random.random() < 0.2
+            points = points_of(spline)
+            points.add(random.randint(1, 6))
+            for index, point in enumerate(points):
+                co = Vector((index * 2, 0, 0)) + random_vector(wobble)
+                if kind == "BEZIER":
+                    point.co = co
+                    point.handle_left_type = point.handle_right_type = "FREE"
+                    point.handle_left = co - Vector((1, 0, 0)) + random_vector(wobble)
+                    point.handle_right = co + Vector((1, 0, 0)) + random_vector(wobble)
+                else:
+                    point.co = (*co, 1)
+
+    return fill
+
+def straight_curve(data, kind):
+    spline = data.splines.new(kind)
+    points = points_of(spline)
+    points.add(3)
+    for index, point in enumerate(points):
+        if kind == "BEZIER":
+            point.co = (index * 2, 0, 0)
+            point.handle_left_type = point.handle_right_type = "FREE"
+            point.handle_left = (index * 2 - 1, 0, 0)
+            point.handle_right = (index * 2 + 1, 0, 0)
+        else:
+            point.co = (index, 0, 0, 1)
+
+def select_some(obj):
+    for spline in obj.data.splines:
+        for index, point in enumerate(points_of(spline)):
+            selected = random.random() < 0.3 or index == 0
+            if spline.type == "BEZIER":
+                point.select_control_point = point.select_left_handle = point.select_right_handle = selected
+            else:
+                point.select = selected
+            point.hide = not selected and random.random() < 0.1
+
+def compare(name, fill):
+    data = bpy.data.curves.new(name, "CURVE")
+    data.dimensions = "3D"
+    fill(data)
+    obj = bpy.data.objects.new(name, data)
+    obj.rotation_euler = random_vector(3)
+    obj.scale = [random.uniform(0.3, 3) for _ in range(3)]
+    scenes.CONTEXT.scene.collection.objects.link(obj)
+    scenes.make_active([obj])
+    bpy.ops.object.mode_set(mode="EDIT")
+    select_some(obj)
+    scenes.CONTEXT.view_layer.update()
+    scenes.draw_everything()
+    scenes.plain_instance(menu)._get_predicted_operators("EDIT_CURVE")
+    varied = "CURVES::HAS_VARIED_DIRECTIONS" in cache.get_tokens("EDIT_CURVE")
+    bpy.ops.curve.select_similar(type="DIRECTION")
+    unselected = any(
+        not point.hide and not (point.select_control_point if spline.type == "BEZIER" else point.select)
+        for spline in obj.data.splines for point in points_of(spline)
+    )
+    bpy.ops.object.mode_set(mode="OBJECT")
+    outcomes.append([name, varied, unselected])
+
+for seed in range(40):
+    random.seed(seed)
+    compare(f"Wobbly{seed}", wobbly_curve(seed / 40))
+random.seed(0)
+compare("Straight poly", lambda data: straight_curve(data, "POLY"))
+compare("Straight Bezier", lambda data: straight_curve(data, "BEZIER"))
+scenes.record("outcomes", outcomes)
+"""
+
+
+def test_varied_directions_match_what_select_similar_direction_leaves_unselected(
+    blender: Session, tmp_path: Path,
+) -> None:
+    outcome = run(blender, CURVE_SCRIPT, tmp_path)
+    outcomes = outcome.results["outcomes"]
+
+    assert outcome.errors == []
+    assert [[name, varied] for name, varied, unselected in outcomes if varied != unselected] == []
+    assert sum(varied for _name, varied, _unselected in outcomes) in range(10, len(outcomes) - 10)
