@@ -1081,12 +1081,12 @@
     },
     "SELECT_PRO_MT_pie": {
       "bl_idname": "SELECT_PRO_MT_pie",
-      "bl_label": "Select Pro \u2014 v2.0.0",
+      "bl_label": "Select Pro \u2014 v<version>",
       "properties": {}
     },
     "SELECT_PRO_MT_predict": {
       "bl_idname": "SELECT_PRO_MT_predict",
-      "bl_label": "Select Pro \u2014 v2.0.0",
+      "bl_label": "Select Pro \u2014 v<version>",
       "properties": {}
     },
     "UV_OT_select_pro_double_click": {
@@ -1216,14 +1216,14 @@
     },
     "VIEW3D_PT_select_pro_config": {
       "bl_category": "HugeMenace",
-      "bl_label": "Config \u2014 Select Pro v2.0.0",
+      "bl_label": "Config \u2014 Select Pro v<version>",
       "bl_region_type": "UI",
       "bl_space_type": "VIEW_3D",
       "properties": {}
     },
     "VIEW3D_PT_select_pro_operator": {
       "bl_category": "HugeMenace",
-      "bl_label": "Operators \u2014 Select Pro v2.0.0",
+      "bl_label": "Operators \u2014 Select Pro v<version>",
       "bl_region_type": "UI",
       "bl_space_type": "VIEW_3D",
       "properties": {}
