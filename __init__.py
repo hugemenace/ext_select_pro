@@ -23,9 +23,9 @@ METADATA: Metadata = {
 HOST = Host(
     name="Select Pro",
     metadata=METADATA,
-    support_url="https://docs.select-pro.hugemenace.co/#/getting-started/support",
+    support_url="https://extensions.hugemenace.co/select-pro/docs/support",
     links=(
-        Link("Documentation", "HELP", "https://docs.select-pro.hugemenace.co/"),
+        Link("Documentation", "HELP", "https://extensions.hugemenace.co/select-pro/docs"),
         Link("YouTube", "URL", "https://www.hugemenace.co/youtube"),
         Link("Discord", "COMMUNITY", "https://www.hugemenace.co/discord"),
         Link("Patreon", "FUND", "https://www.hugemenace.co/patreon"),
