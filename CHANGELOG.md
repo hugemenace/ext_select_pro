@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.1 — 2026-10-24
+
+### Bug Fixes
+
+- Load only one copy when the add-on is installed from two repositories
+
 ## 2.0.0 — 2026-10-23
 
 ### Features

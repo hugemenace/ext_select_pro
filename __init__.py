@@ -15,7 +15,7 @@ from .common.host import Host, Link, Metadata
 
 
 METADATA: Metadata = {
-    "version": (2, 0, 0),
+    "version": (2, 0, 1),
     "hash": None,
     "rev": None,
 }
