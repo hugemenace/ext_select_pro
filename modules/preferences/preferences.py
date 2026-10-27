@@ -21,6 +21,7 @@ from ...common.preferences import get_preferences
 from ...common.polling import SELECT_SIMILAR_TYPES
 from ..predict.operator_tables import OperatorEntry
 from ...common.preference_store import PreferenceStore
+from ...common.usage_stats import UsageStatsPreferences
 
 
 DOUBLE_CLICK_OBJECT_ITEMS = [
@@ -179,7 +180,7 @@ def _keymaps_update(self: AddonPreferences, context: Context) -> None:
     keymaps.refresh()
 
 
-class SelectProPreferences(AddonPreferences):
+class SelectProPreferences(UsageStatsPreferences, AddonPreferences):
     bl_idname = package()
 
     tab: ui.tab_property(TABS)

@@ -134,4 +134,5 @@ Then update the poll and registration snapshots, and check that the Blender test
 
 - **The preference store** saves every preference to `select_pro_preferences.json`. It reads the `pie_slots` and `double_click` sections that earlier versions wrote, so their settings carry over.
 - **The keymap** is `config/keymap.py`'s binding table, registered by `postload`. The menu, the pie menu and each mode's double-click bindings are switched on and off by their preferences, through `common.keymaps.refresh()`. The menu and pie menu bindings open them through `wm.select_pro_call_menu`, whose `pie` setting picks `wm.call_menu_pie`.
+- **Usage stats.** `wm.select_pro_call_menu` opts out of being counted and counts the menu it opens with `common.usage_stats.count_menu`. `SelectProPreferences` inherits `UsageStatsPreferences`, which adds the setting to the About tab.
 - **Preferences that need a reload,** such as the sidebar panels and the context menu entries, are read when their module registers.

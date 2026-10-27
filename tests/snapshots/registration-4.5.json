@@ -6891,6 +6891,11 @@
       "name": "Use Right Mouse Double-Click Select",
       "type": "BOOLEAN"
     },
+    "send_usage_stats": {
+      "default": true,
+      "name": "Send anonymous usage stats",
+      "type": "BOOLEAN"
+    },
     "show_options_menu": {
       "default": true,
       "name": "Show options menu",
