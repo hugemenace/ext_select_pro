@@ -60,14 +60,14 @@ DOUBLE_CLICK_BUTTONS: tuple[tuple[Key, bool], ...] = (("LEFTMOUSE", False), ("RI
 
 
 def _menu_bindings() -> Iterator[Binding]:
-    menu, pie = {"name": "SELECT_PRO_MT_predict"}, {"name": "SELECT_PRO_MT_pie"}
+    menu, pie = {"name": "SELECT_PRO_MT_predict"}, {"name": "SELECT_PRO_MT_pie", "pie": True}
 
     uses_menu, uses_pie = _uses_pie_menu(False), _uses_pie_menu(True)
 
     for mode in MODES:
         for value, suffix in MENU_VALUES:
-            yield Binding(f"Menu{suffix}", "wm.call_menu", mode.keymap, "A", value, {}, menu, uses_menu)
-            yield Binding(f"Pie Menu{suffix}", "wm.call_menu_pie", mode.keymap, "A", value, {}, pie, uses_pie)
+            yield Binding(f"Menu{suffix}", "wm.select_pro_call_menu", mode.keymap, "A", value, {}, menu, uses_menu)
+            yield Binding(f"Pie Menu{suffix}", "wm.select_pro_call_menu", mode.keymap, "A", value, {}, pie, uses_pie)
 
 
 def _double_click_bindings() -> Iterator[Binding]:

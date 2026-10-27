@@ -161,3 +161,23 @@ def test_each_select_mode_offers_and_draws_only_the_items_it_accepts(blender: Se
     assert {name: result["disabled"] for name, result in results.items()} == {
         name: result["not offered"] for name, result in results.items()
     }
+
+
+# Opening a menu in a background Blender crashes it, so the operator's `bpy` records the operators it calls instead.
+CALL_MENU_SCRIPT = """
+calls = scenes.OperatorCalls()
+scenes.addon("modules.ui.call_menu").bpy = calls
+scenes.call("wm.select_pro_call_menu", name="SELECT_PRO_MT_predict")
+scenes.call("wm.select_pro_call_menu", name="SELECT_PRO_MT_pie", pie=True)
+scenes.record("calls", calls.calls)
+pie = scenes.operator("wm.select_pro_call_menu").get_rna_type().properties["pie"]
+scenes.record("pie remembered", not pie.is_skip_save)
+"""
+
+
+def test_the_menu_operator_opens_the_menu_or_the_pie_menu(blender: Session, tmp_path: Path) -> None:
+    outcome = run(blender, CALL_MENU_SCRIPT, tmp_path)
+
+    assert outcome.errors == []
+    assert outcome.results["calls"] == [["wm.call_menu", []], ["wm.call_menu_pie", []]]
+    assert outcome.results["pie remembered"] is False

@@ -1248,6 +1248,26 @@
         }
       }
     },
+    "WM_OT_select_pro_call_menu": {
+      "bl_description": "Open the named Select Pro menu, or pie menu",
+      "bl_idname": "wm.select_pro_call_menu",
+      "bl_label": "Open Select Pro Menu",
+      "bl_options": [
+        "INTERNAL"
+      ],
+      "properties": {
+        "name": {
+          "default": "",
+          "name": "Name",
+          "type": "STRING"
+        },
+        "pie": {
+          "default": false,
+          "name": "Pie Menu",
+          "type": "BOOLEAN"
+        }
+      }
+    },
     "WM_OT_select_pro_edit_config_path": {
       "bl_description": "Edit the selected file path",
       "bl_idname": "wm.select_pro_edit_config_path",
@@ -1386,25 +1406,7 @@
     ],
     [
       "Armature",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "DOUBLE_CLICK",
-      0,
-      true
-    ],
-    [
-      "Armature",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "PRESS",
-      0,
-      true
-    ],
-    [
-      "Armature",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "DOUBLE_CLICK",
@@ -1413,12 +1415,30 @@
     ],
     [
       "Armature",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "PRESS",
       0,
       false
+    ],
+    [
+      "Armature",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Armature",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "PRESS",
+      0,
+      true
     ],
     [
       "Curve",
@@ -1458,25 +1478,7 @@
     ],
     [
       "Curve",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "DOUBLE_CLICK",
-      0,
-      true
-    ],
-    [
-      "Curve",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "PRESS",
-      0,
-      true
-    ],
-    [
-      "Curve",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "DOUBLE_CLICK",
@@ -1485,12 +1487,30 @@
     ],
     [
       "Curve",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "PRESS",
       0,
       false
+    ],
+    [
+      "Curve",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Curve",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "PRESS",
+      0,
+      true
     ],
     [
       "Lattice",
@@ -1530,25 +1550,7 @@
     ],
     [
       "Lattice",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "DOUBLE_CLICK",
-      0,
-      true
-    ],
-    [
-      "Lattice",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "PRESS",
-      0,
-      true
-    ],
-    [
-      "Lattice",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "DOUBLE_CLICK",
@@ -1557,12 +1559,30 @@
     ],
     [
       "Lattice",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "PRESS",
       0,
       false
+    ],
+    [
+      "Lattice",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Lattice",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "PRESS",
+      0,
+      true
     ],
     [
       "Mesh",
@@ -1602,25 +1622,7 @@
     ],
     [
       "Mesh",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "DOUBLE_CLICK",
-      0,
-      true
-    ],
-    [
-      "Mesh",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "PRESS",
-      0,
-      true
-    ],
-    [
-      "Mesh",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "DOUBLE_CLICK",
@@ -1629,12 +1631,30 @@
     ],
     [
       "Mesh",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "PRESS",
       0,
       false
+    ],
+    [
+      "Mesh",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Mesh",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "PRESS",
+      0,
+      true
     ],
     [
       "Object Mode",
@@ -1674,25 +1694,7 @@
     ],
     [
       "Object Mode",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "DOUBLE_CLICK",
-      0,
-      true
-    ],
-    [
-      "Object Mode",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "PRESS",
-      0,
-      true
-    ],
-    [
-      "Object Mode",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "DOUBLE_CLICK",
@@ -1701,12 +1703,30 @@
     ],
     [
       "Object Mode",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "PRESS",
       0,
       false
+    ],
+    [
+      "Object Mode",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Object Mode",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "PRESS",
+      0,
+      true
     ],
     [
       "Pose",
@@ -1746,25 +1766,7 @@
     ],
     [
       "Pose",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "DOUBLE_CLICK",
-      0,
-      true
-    ],
-    [
-      "Pose",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "PRESS",
-      0,
-      true
-    ],
-    [
-      "Pose",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "DOUBLE_CLICK",
@@ -1773,12 +1775,30 @@
     ],
     [
       "Pose",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "PRESS",
       0,
       false
+    ],
+    [
+      "Pose",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "Pose",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "PRESS",
+      0,
+      true
     ],
     [
       "UV Editor",
@@ -1818,25 +1838,7 @@
     ],
     [
       "UV Editor",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "DOUBLE_CLICK",
-      0,
-      true
-    ],
-    [
-      "UV Editor",
-      "wm.call_menu",
-      "SELECT_PRO_MT_predict",
-      "A",
-      "PRESS",
-      0,
-      true
-    ],
-    [
-      "UV Editor",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "DOUBLE_CLICK",
@@ -1845,12 +1847,30 @@
     ],
     [
       "UV Editor",
-      "wm.call_menu_pie",
+      "wm.select_pro_call_menu",
       "SELECT_PRO_MT_pie",
       "A",
       "PRESS",
       0,
       false
+    ],
+    [
+      "UV Editor",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "DOUBLE_CLICK",
+      0,
+      true
+    ],
+    [
+      "UV Editor",
+      "wm.select_pro_call_menu",
+      "SELECT_PRO_MT_predict",
+      "A",
+      "PRESS",
+      0,
+      true
     ]
   ],
   "preferences": {

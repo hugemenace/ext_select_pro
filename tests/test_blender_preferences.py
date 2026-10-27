@@ -25,7 +25,7 @@ def active_bindings():
     bindings = []
     for keymap in scenes.CONTEXT.window_manager.keyconfigs.addon.keymaps:
         for item in keymap.keymap_items:
-            menu = getattr(item.properties, "name", "") if item.idname.startswith("wm.call_menu") else ""
+            menu = getattr(item.properties, "name", "") if item.idname == "wm.select_pro_call_menu" else ""
             ours = menu.startswith("SELECT_PRO_") or item.idname.endswith(".select_pro_double_click")
             if ours and item.active:
                 bindings.append([keymap.name, item.idname, menu, item.type, item.value, item.shift])
@@ -92,16 +92,18 @@ scenes.record("switched", active_bindings())
     outcome = run(blender, script, tmp_path)
 
     assert outcome.results == {
-        "default": bindings("wm.call_menu", "SELECT_PRO_MT_predict", "LEFTMOUSE", KEYMAPS),
-        "switched": bindings("wm.call_menu_pie", "SELECT_PRO_MT_pie", "RIGHTMOUSE", KEYMAPS[:-1]),
+        "default": bindings("SELECT_PRO_MT_predict", "LEFTMOUSE", KEYMAPS),
+        "switched": bindings("SELECT_PRO_MT_pie", "RIGHTMOUSE", KEYMAPS[:-1]),
     }
 
 
-def bindings(menu_operator: str, menu: str, button: str, double_click_keymaps: list[str]) -> list[list[str | bool]]:
+def bindings(menu: str, button: str, double_click_keymaps: list[str]) -> list[list[str | bool]]:
     dispatches = {"Object Mode": "object", "Mesh": "mesh", "Curve": "curve", "Armature": "armature"}
     dispatches |= {"Lattice": "lattice", "UV Editor": "uv", "Pose": "pose"}
     menus = [
-        [keymap, menu_operator, menu, "A", value, False] for keymap in KEYMAPS for value in ("PRESS", "DOUBLE_CLICK")
+        [keymap, "wm.select_pro_call_menu", menu, "A", value, False]
+        for keymap in KEYMAPS
+        for value in ("PRESS", "DOUBLE_CLICK")
     ]
     double_clicks = [
         [keymap, f"{dispatches[keymap]}.select_pro_double_click", "", button, "DOUBLE_CLICK", shift]
