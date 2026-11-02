@@ -72,7 +72,7 @@ class SelectProRadialModalBase(SelectProModalBase):
         self.modal_speed = preferences.modal_speed
         self.modal_step_distance = preferences.modal_step_distance
 
-        theme = context.preferences.themes["Default"].view_3d
+        theme = context.preferences.themes[0].view_3d
         self.line_color = (*theme.view_overlay[:3], 1.0)
 
         self._line_handle = None

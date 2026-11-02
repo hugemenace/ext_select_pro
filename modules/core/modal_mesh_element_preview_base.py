@@ -46,7 +46,7 @@ class SelectProMeshElementPreviewModalBase(SelectProModalBase):
         self._handle = None
 
         assert context.preferences is not None
-        theme = context.preferences.themes["Default"].view_3d
+        theme = context.preferences.themes[0].view_3d
         self.vertex_color = (*theme.vertex_select[:3], 1.0)
 
         self.edge_color = (*theme.edge_mode_select[:3], 1.0)
