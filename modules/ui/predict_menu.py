@@ -21,7 +21,7 @@ import bpy
 
 from ... import HOST
 from ..config import operator_table
-from ...common.bootstrap import version_string
+from ...common.ui import menu_title
 from ..predict.simple_menu_base import MenuItem
 from .pose_menu import MENU_ITEMS as POSE_MENU_ITEMS
 from .object_menu import MENU_ITEMS as OBJ_MENU_ITEMS
@@ -64,7 +64,7 @@ def create_pinned_items(mode: str) -> list[MenuItem]:
 
 
 class SELECT_PRO_MT_predict(PredictMenuBase):
-    bl_label = f"Select Pro — v{version_string(HOST.metadata)}"
+    bl_label = menu_title(HOST)
     bl_idname = "SELECT_PRO_MT_predict"
 
     operators = operator_table.OPERATORS

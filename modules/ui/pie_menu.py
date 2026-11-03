@@ -24,7 +24,7 @@ from bpy.types import Context, UILayout
 from ... import HOST
 from . import predict_menu
 from ..config import operator_table
-from ...common.bootstrap import version_string
+from ...common.ui import menu_title
 from ..preferences.preferences import select_pro_preferences
 from ..predict.predict_menu_base import draw_predictions_into
 from ..predict.simple_menu_base import set_operator_properties
@@ -141,7 +141,7 @@ def _draw_slot(pie: UILayout, value: str, mode: str, context: Context) -> None:
 
 class SELECT_PRO_MT_pie(bpy.types.Menu):
     bl_idname = "SELECT_PRO_MT_pie"
-    bl_label = f"Select Pro — v{version_string(HOST.metadata)}"
+    bl_label = menu_title(HOST)
 
     @classmethod
     def poll(cls, context: Context) -> bool:

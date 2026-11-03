@@ -1081,12 +1081,12 @@
     },
     "SELECT_PRO_MT_pie": {
       "bl_idname": "SELECT_PRO_MT_pie",
-      "bl_label": "Select Pro \u2014 v<version>",
+      "bl_label": "Select Pro",
       "properties": {}
     },
     "SELECT_PRO_MT_predict": {
       "bl_idname": "SELECT_PRO_MT_predict",
-      "bl_label": "Select Pro \u2014 v<version>",
+      "bl_label": "Select Pro",
       "properties": {}
     },
     "UV_OT_select_pro_double_click": {
