@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.0 — 2026-11-03
+
+### Features
+
+- Open the menu and pie menu on A through Select Pro's own operator, which resets any changes made to those keymap entries
+
+### Bug Fixes
+
+- Stop the radial and preview tools failing when a theme preset other than the default is loaded
+
 ## 2.0.1 — 2026-10-24
 
 ### Bug Fixes
