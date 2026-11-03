@@ -30,7 +30,7 @@ from bpy.types import Panel, UIList, Operator, Context, Event, UILayout
 
 from ... import HOST
 from ...common.host import log
-from ...common.bootstrap import version_string
+from ...common.ui import sidebar_tab
 from ...common.operators import OperatorResult
 from ..lib.polling import CUSTOM_CONFIG_MISSING
 from ...common.polling import poll_with_message
@@ -43,9 +43,6 @@ from ..config.prediction_files import CONFIG_CUSTOM_NAME, CONFIG_VERSION, PREFER
 from ..predict.predictions_config_file import (
     get_config_path, create as create_config_file, verify as verify_config_file, merge_config,
 )
-
-
-LABEL = f"Config — Select Pro v{version_string(HOST.metadata)}"
 
 
 def _read_display_name(filepath: str) -> str:
@@ -313,10 +310,10 @@ class WM_OT_select_pro_reload_predictions(Operator):
 
 
 class VIEW3D_PT_select_pro_config(Panel):
-    bl_label = LABEL
+    bl_label = "Config"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "HugeMenace"
+    bl_category = sidebar_tab(HOST)
 
     def draw(self, context: Context) -> None:
         layout = self.layout

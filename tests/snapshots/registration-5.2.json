@@ -1215,15 +1215,15 @@
       "properties": {}
     },
     "VIEW3D_PT_select_pro_config": {
-      "bl_category": "HugeMenace",
-      "bl_label": "Config \u2014 Select Pro v<version>",
+      "bl_category": "Select Pro",
+      "bl_label": "Config",
       "bl_region_type": "UI",
       "bl_space_type": "VIEW_3D",
       "properties": {}
     },
     "VIEW3D_PT_select_pro_operator": {
-      "bl_category": "HugeMenace",
-      "bl_label": "Operators \u2014 Select Pro v<version>",
+      "bl_category": "Select Pro",
+      "bl_label": "Operators",
       "bl_region_type": "UI",
       "bl_space_type": "VIEW_3D",
       "properties": {}

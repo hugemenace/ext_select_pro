@@ -24,12 +24,11 @@ from bpy.types import Panel, Context
 
 from ... import HOST
 from ..config import operator_table
-from ...common.bootstrap import version_string
+from ...common.ui import sidebar_tab
 from ..predict.operator_tables import OperatorEntry
 from ..preferences.preferences import select_pro_preferences
 
 
-LABEL = f"Operators — Select Pro v{version_string(HOST.metadata)}"
 OPERATOR_BUTTON_SCALE = 1.2
 
 OBJ_OPERATORS = operator_table.OPERATORS["OBJECT"]
@@ -151,10 +150,10 @@ GROUPS: list[Group] = [
 
 
 class VIEW3D_PT_select_pro_operator(Panel):
-    bl_label = LABEL
+    bl_label = "Operators"
     bl_space_type = "VIEW_3D"
     bl_region_type = "UI"
-    bl_category = "HugeMenace"
+    bl_category = sidebar_tab(HOST)
 
     def draw(self, context: Context) -> None:
         layout = self.layout
