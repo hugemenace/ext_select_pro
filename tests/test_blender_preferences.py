@@ -105,6 +105,88 @@ scenes.record("switched", active_bindings())
     }
 
 
+# Each mode's double-click preference switches off that mode's double-click bindings and no others.
+def test_each_double_click_preference_switches_off_its_own_bindings(blender: Session, tmp_path: Path) -> None:
+    script = ACTIVE_BINDINGS + """
+preferences = scenes.preferences()
+switched = {}
+for name in sorted(preferences.bl_rna.properties.keys()):
+    if name.startswith("enable_double_click_"):
+        setattr(preferences, name, False)
+        switched[name] = active_bindings()
+        setattr(preferences, name, True)
+scenes.record("switched", switched)
+"""
+    outcome = run(blender, script, tmp_path)
+    modes = {"object": "Object Mode", "edit_mesh": "Mesh", "edit_curve": "Curve", "edit_armature": "Armature"}
+    modes |= {"edit_lattice": "Lattice", "edit_uv": "UV Editor", "pose": "Pose"}
+
+    assert outcome.results["switched"] == {
+        f"enable_double_click_{mode}_operator": bindings(
+            "SELECT_PRO_MT_predict", "LEFTMOUSE", [keymap for keymap in KEYMAPS if keymap != switched_off],
+        )
+        for mode, switched_off in modes.items()
+    }
+
+
+# The sidebar panels, the context menu entries and the Smart Select Toggle are read when their modules
+# register, so changing them asks for a reload. Every other setting takes effect straight away.
+def test_only_the_settings_read_on_registration_ask_for_a_reload(blender: Session, tmp_path: Path) -> None:
+    script = """
+bootstrap = scenes.addon("common.bootstrap")
+preferences = scenes.preferences()
+reloads = []
+for prop in preferences.bl_rna.properties:
+    if prop.type != "BOOLEAN" or prop.is_readonly or prop.is_skip_save:
+        continue
+    value = getattr(preferences, prop.identifier)
+    setattr(preferences, prop.identifier, not value)
+    if bootstrap.reload_pending():
+        reloads.append(prop.identifier)
+    setattr(preferences, prop.identifier, value)
+    bootstrap._reload_pending = False
+scenes.record("reloads", sorted(reloads))
+"""
+    outcome = run(blender, script, tmp_path)
+
+    assert outcome.results["reloads"] == [
+        "enable_context_menu", "enable_sidebar_configuration", "enable_sidebar_integration",
+        "enable_smart_select_toggle",
+    ]
+
+
+# Every saved preference is drawn on one of the tabs, with each of the pie menu's modes expanded.
+DRAWN_PREFERENCES_SCRIPT = """
+preferences = scenes.preferences()
+properties = [prop for prop in preferences.bl_rna.properties if not prop.is_readonly]
+for prop in properties:
+    if prop.identifier.startswith("pie_show_"):
+        setattr(preferences, prop.identifier, True)
+drawn, problems = set(), []
+
+def collect(items):
+    for item in items:
+        if "prop" in item:
+            drawn.add(item["prop"])
+        collect(item.get("items", []))
+
+for tab in scenes.addon("modules.preferences.tabs").TABS:
+    items = []
+    tab.draw(scenes.LayoutRecorder(scenes.CONTEXT, problems, tab.key, items), preferences)
+    collect(items)
+saved = [prop.identifier for prop in properties if not prop.is_skip_save and prop.identifier != "bl_idname"]
+scenes.record("not drawn", sorted(set(saved) - drawn))
+scenes.record("problems", problems)
+"""
+
+
+def test_every_saved_preference_is_drawn_on_a_tab(blender: Session, tmp_path: Path) -> None:
+    outcome = run(blender, DRAWN_PREFERENCES_SCRIPT, tmp_path)
+
+    assert outcome.errors == []
+    assert outcome.results == {"not drawn": [], "problems": []}
+
+
 def bindings(menu: str, button: str, double_click_keymaps: list[str]) -> list[list[str | bool]]:
     dispatches = {"Object Mode": "object", "Mesh": "mesh", "Curve": "curve", "Armature": "armature"}
     dispatches |= {"Lattice": "lattice", "UV Editor": "uv", "Pose": "pose"}
