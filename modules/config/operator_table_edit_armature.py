@@ -17,8 +17,8 @@
 # ~~~
 
 
-from ..predict.tokens import SELECTION, HIERARCHY, BONES
-from ..predict.operator_tables import ModePatch, PatchVersion, ModeOperators, make_operator_entry
+from ...common.predict_tokens import SELECTION, HIERARCHY, BONES
+from ...common.predict_tables import ModePatch, PatchVersion, ModeOperators, make_operator_entry
 
 
 EDIT_ARMATURE_OPERATORS: ModeOperators = {

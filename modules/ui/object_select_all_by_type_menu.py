@@ -22,7 +22,7 @@ import bpy
 from bpy.types import Context
 
 from ..config import operator_table
-from ..predict.simple_menu_base import MenuItem, SimpleMenuBase
+from ...common.predict_menus import MenuItem, SimpleMenuBase
 
 
 BY_TYPE_OPERATORS = operator_table.OPERATORS["OBJECT"]["BY_TYPE"]

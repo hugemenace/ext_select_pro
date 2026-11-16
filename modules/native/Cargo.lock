@@ -56,6 +56,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "48c757948c5ede0e46177b7add2e67155f70e33c07fea8284df6576da70b3719"
 
 [[package]]
+name = "extension-common"
+version = "0.1.0"
+dependencies = [
+ "numpy",
+ "pyo3",
+ "rayon",
+]
+
+[[package]]
 name = "find-msvc-tools"
 version = "0.1.9"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -312,6 +321,7 @@ checksum = "b39cdef0fa800fc44525c84ccb54a029961a8215f9619753635a9c0d2538d46d"
 name = "select-pro-native"
 version = "2.1.1"
 dependencies = [
+ "extension-common",
  "numpy",
  "pyo3",
  "rayon",

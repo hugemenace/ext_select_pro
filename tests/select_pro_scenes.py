@@ -402,9 +402,30 @@ def active_object() -> str:
     return scenes.CONTEXT.view_layer.objects.active.name
 
 
-# The main menu caches the tokens it predicted, so after the main menu is drawn, this returns them.
-# The cache is cleared before each state, so while predictions are turned off, there are no tokens.
+# The predictor's tokens are cached, so after the main menu is drawn, this returns the tokens it used without running
+# the predictor again. The main menu runs no predictions while they are turned off, so then there are no tokens.
 def predicted_tokens(editor: str = "VIEW_3D") -> list[str]:
-    mode = scenes.addon("common.polling").get_mode(scenes.ContextProxy(editor))
+    settings = scenes.addon("modules.preferences.preferences").prediction_settings()
 
-    return scenes.addon("modules.predict.prediction_cache").get_tokens(mode) or []
+    if not settings.enabled:
+        return []
+
+    menu = scenes.addon_classes()["SELECT_PRO_MT_predict"]
+    context = scenes.ContextProxy(editor)
+    mode = scenes.addon("common.polling").get_mode(context)
+    groups = scenes.addon("common.predict_menus").mode_groups(menu.groups, mode)
+    families = scenes.addon("common.predict_tables").referenced_families(groups)
+    prediction_run = scenes.addon("common.predict_engine").run(
+        context, menu.mode_config[mode]["predictors"], settings, families,
+    )
+
+    return prediction_run.tokens or []
+
+
+def predicted_operators(tokens: Sequence[str], editor: str = "VIEW_3D") -> list[str]:
+    menu = scenes.addon_classes()["SELECT_PRO_MT_predict"]
+    mode = scenes.addon("common.polling").get_mode(scenes.ContextProxy(editor))
+    groups = scenes.addon("common.predict_menus").mode_groups(menu.groups, mode)
+    predictions = scenes.addon("common.predict_tables").menu_predictions(groups, tokens, False)
+
+    return sorted({prediction["operator"] for prediction in predictions})

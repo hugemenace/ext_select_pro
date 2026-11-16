@@ -37,8 +37,8 @@ import contextlib
 scenes.clear_scene()
 scene = select_pro_scenes
 preferences = scenes.preferences()
-cache = scenes.addon("modules.predict.prediction_cache")
-engine = scenes.addon("modules.predict.predict_menu_base")
+cache = scenes.addon("common.predict_cache")
+engine = scenes.addon("common.predict_engine")
 predict_menu = scenes.addon("modules.ui.predict_menu")
 classes = scenes.addon_classes()
 menu, pie = classes["SELECT_PRO_MT_predict"], classes["SELECT_PRO_MT_pie"]

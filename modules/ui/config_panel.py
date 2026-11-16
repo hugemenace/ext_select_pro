@@ -35,14 +35,13 @@ from ...common.operators import OperatorResult
 from ..lib.polling import CUSTOM_CONFIG_MISSING
 from ...common.polling import poll_with_message
 from ..config.operator_table import BASE_OPERATORS
+from ...common.predict_tables import OperatorTable
 from ..properties.accessors import scene_properties
-from ..predict.operator_tables import OperatorTable
 from ..properties.config_paths import save_config_paths
 from ..preferences.preferences import select_pro_preferences
+from ..predict.predictions_config_file import merge_config, get_config_path
 from ..config.prediction_files import CONFIG_CUSTOM_NAME, CONFIG_VERSION, PREFERENCES_NAME
-from ..predict.predictions_config_file import (
-    get_config_path, create as create_config_file, verify as verify_config_file, merge_config,
-)
+from ...common.predict_files import write as create_config_file, verify as verify_config_file
 
 
 def _read_display_name(filepath: str) -> str:

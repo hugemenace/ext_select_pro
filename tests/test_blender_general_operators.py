@@ -105,12 +105,14 @@ def test_smart_select_toggle_selects_everything_then_nothing_in_each_mode(blende
 
 def test_resetting_the_prediction_cache_clears_tokens_and_thresholds(blender: Session, tmp_path: Path) -> None:
     script = """
-cache = scenes.addon("modules.predict.prediction_cache")
-menu_base = scenes.addon("modules.predict.predict_menu_base")
-cache.update("OBJECT", ["SCENE::HAS_CAMERAS"])
-menu_base.AUTOMATIC_LIMITS["OBJECT"] = 10
+cache = scenes.addon("common.predict_cache")
+engine = scenes.addon("common.predict_engine")
+predictor = scenes.addon("modules.ui.predict_menu").object_mode_predictor
+cache.update("OBJECT", predictor, ["SCENE::HAS_CAMERAS"])
+engine.AUTOMATIC_LIMITS["OBJECT"] = 10
 scenes.call("wm.select_pro_reset_prediction_cache")
-scenes.record("reset", [cache.get_tokens("OBJECT"), cache.is_stale("OBJECT"), menu_base.AUTOMATIC_LIMITS])
+tokens, stale = cache.get_tokens("OBJECT", predictor), cache.is_stale("OBJECT", predictor)
+scenes.record("reset", [tokens, stale, engine.AUTOMATIC_LIMITS])
 """
     outcome = run(blender, script, tmp_path)
 

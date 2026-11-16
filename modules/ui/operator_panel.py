@@ -25,7 +25,7 @@ from bpy.types import Panel, Context
 from ... import HOST
 from ..config import operator_table
 from ...common.ui import sidebar_tab
-from ..predict.operator_tables import OperatorEntry
+from ...common.predict_tables import OperatorEntry
 from ..preferences.preferences import select_pro_preferences
 
 

@@ -25,11 +25,11 @@ from .. import native
 from . import predictor_base
 from ...common.polling import ctx_object
 from ...common.bones import get_object_pose
-from .predictor_base import PredictionMetadata
+from ...common.predict_engine import PredictionMetadata
 from .bone_analysis_helpers import build_name_to_index, build_parent_indices, build_child_counts
 
 
-class NativeEditArmaturePredictor(predictor_base.PredictorBase):
+class NativeEditArmaturePredictor(predictor_base.NativePredictorBase):
     def run_predictions(self, context: Context, metadata: PredictionMetadata) -> None:
         armature = metadata["armature_data"]
         assert armature is not None

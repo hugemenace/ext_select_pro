@@ -1360,7 +1360,7 @@
       "common.caches.handler",
       "common.caches.handler",
       "common.caches.handler",
-      "modules.predict.depsgraph_watcher._on_depsgraph_update"
+      "common.predict_cache._on_depsgraph_update"
     ],
     "load_post": [
       "modules.properties.saved_selection_migration._on_load_post",

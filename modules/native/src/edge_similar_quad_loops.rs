@@ -16,10 +16,10 @@
 // Copyright (C) 2026 Tristan S. & Ian J. (Huge Menace)
 // ~~~
 
-use crate::quad_loop::quad_loop_step;
 use crate::vector::{
     vector_add, vector_cross, vector_dot, vector_length, vector_normalize, vector_scale, vector_subtract, vector_zero,
 };
+use common::quad_loop::quad_loop_step;
 use pyo3::prelude::*;
 use rayon::prelude::*;
 use std::collections::HashSet;

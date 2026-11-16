@@ -27,8 +27,9 @@ from ...common.host import package
 from ..config import operator_table
 from ...common.preferences import get_preferences
 from ...common.polling import SELECT_SIMILAR_TYPES
-from ..predict.operator_tables import OperatorEntry
+from ...common.predict_tables import OperatorEntry
 from ...common.preference_store import PreferenceStore
+from ...common.predict_engine import PredictionSettings
 from ...common.usage_stats import UsageStatsPreferences
 
 
@@ -677,6 +678,31 @@ STORE = PreferenceStore(SelectProPreferences, previous_sections=("pie_slots", "d
 
 def select_pro_preferences() -> SelectProPreferences:
     return get_preferences(SelectProPreferences)
+
+
+# Lattices have no limit of their own, so they use the limit on bones.
+def prediction_settings() -> PredictionSettings:
+    preferences = select_pro_preferences()
+
+    return PredictionSettings(
+        enabled=preferences.enable_predictions,
+        show_pinned_items=preferences.enable_global_pinned_items,
+        group_menus=preferences.enable_menu_prediction_grouping,
+        collapse_submenus=preferences.collapse_mode_submenu,
+        show_skipped_notice=preferences.show_predictions_skipped_notice,
+        expand_submenus_when_skipped=preferences.force_mode_submenu_expansion_on_predictions_skip,
+        automatic_limits=preferences.enable_auto_prediction_threshold,
+        max_time=preferences.auto_prediction_max_time,
+        limits={
+            "OBJECT": preferences.predict_max_objects,
+            "EDIT_MESH": preferences.predict_max_polygons,
+            "EDIT_UV": preferences.predict_max_polygons,
+            "EDIT_CURVE": preferences.predict_max_curve_points,
+            "EDIT_ARMATURE": preferences.predict_max_bones,
+            "POSE": preferences.predict_max_bones,
+            "EDIT_LATTICE": preferences.predict_max_bones,
+        },
+    )
 
 
 def register() -> None:

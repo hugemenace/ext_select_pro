@@ -25,14 +25,14 @@ from bmesh.types import BMLoopUV, BMLayerItem
 
 from .. import native
 from . import predictor_base
-from .predictor_base import PredictionMetadata
 from ...common.polling import get_uv_select_mode
+from ...common.predict_engine import PredictionMetadata
 from ...common.uv_selection import (
     active_uv_layer, visible_uv_faces, is_uv_vertex_selected, is_uv_edge_selected, is_uv_face_selected,
 )
 
 
-class NativeEditUvPredictor(predictor_base.PredictorBase):
+class NativeEditUvPredictor(predictor_base.NativePredictorBase):
     def run_predictions(self, context: Context, metadata: PredictionMetadata) -> None:
         bm = metadata["bmesh_object"]
         assert bm is not None

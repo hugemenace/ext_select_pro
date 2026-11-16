@@ -17,9 +17,13 @@
 # ~~~
 
 
+import tomllib
+
 from pathlib import Path
 from tooling.lib.blender_session import Session, run
 
+
+MANIFEST = Path(__file__).resolve().parents[1] / "blender_manifest.toml"
 
 # Background Blender cannot draw, so every panel, menu and preference tab is drawn into a recorder
 # that checks each property, operator, menu and list the draw names against what is registered.
@@ -189,3 +193,53 @@ def test_the_menu_operator_opens_the_menu_or_the_pie_menu(blender: Session, tmp_
     assert outcome.errors == []
     assert outcome.results["calls"] == [["wm.call_menu", []], ["wm.call_menu_pie", []]]
     assert outcome.results["pie remembered"] is False
+
+
+# The General tab starts with the native module's state, up to the first separator. Without
+# the module, it names the binary it expected, so a user can report what is missing.
+NATIVE_STATE_SCRIPT = """
+from pathlib import Path
+native = scenes.addon("modules.native")
+tabs = scenes.addon("modules.preferences.tabs")
+binary = scenes.addon("common.native").binary_path(Path(native.__file__).parent)
+loaded = native.NATIVE_AVAILABLE
+states = {}
+
+def capture(name):
+    items, problems = [], []
+    tabs.draw_general(scenes.LayoutRecorder(scenes.CONTEXT, problems, name, items), scenes.preferences())
+    end = next(index for index, item in enumerate(items) if item.get("item") == "separator")
+    states[name] = {"items": items[: end + 1], "problems": problems}
+
+capture("loaded")
+native.NATIVE_AVAILABLE = False
+capture("missing")
+native.NATIVE_AVAILABLE = loaded
+scenes.record("states", states)
+scenes.record("binary", str(binary))
+"""
+
+
+def label(text: str, **options: object) -> dict[str, object]:
+    return {"item": "label", "text": text, **options}
+
+
+def test_the_general_tab_shows_whether_the_native_module_loaded(blender: Session, tmp_path: Path) -> None:
+    outcome = run(blender, NATIVE_STATE_SCRIPT, tmp_path)
+    states, binary = outcome.results["states"], outcome.results["binary"]
+    version = tomllib.loads(MANIFEST.read_text(encoding="utf-8"))["version"]
+    missing = (
+        "Select Pro's native module failed to load — predictions and the tools that need it are disabled until it does."
+    )
+    row = {"layout": "row", "settings": {"alert": True}, "items": [label(missing, icon="ERROR")]}
+    column = {"layout": "column", "align": True, "settings": {}, "items": [row, label(f"Expected: {binary}")]}
+
+    assert outcome.errors == []
+    assert {name: state["problems"] for name, state in states.items()} == {"loaded": [], "missing": []}
+    assert states["loaded"]["items"] == [
+        label(f"Native module loaded — v{version}", icon="CHECKMARK"), {"item": "separator"},
+    ]
+    assert states["missing"]["items"] == [
+        {"layout": "box", "settings": {}, "items": [column]},
+        {"item": "separator"},
+    ]

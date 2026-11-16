@@ -43,6 +43,8 @@ def _declared_names(body: list[ast.stmt]) -> set[str]:
             names.add(statement.name)
         elif isinstance(statement, ast.AnnAssign) and isinstance(statement.target, ast.Name):
             names.add(statement.target.id)
+        elif isinstance(statement, ast.ImportFrom):
+            names.update(alias.name for alias in statement.names if alias.asname == alias.name)
 
     return {name for name in names if not name.startswith("_")}
 
@@ -66,6 +68,7 @@ def _parameters(function: Any) -> list[str]:
     return [name for name in inspect.signature(function).parameters if name != "self"]
 
 
+# The analysers' stubs are imported from `common`, which checks their members against its own build of them.
 def test_the_stubs_declare_every_export_and_nothing_else() -> None:
     exported = {name for name in dir(native) if not name.startswith("_")}
 

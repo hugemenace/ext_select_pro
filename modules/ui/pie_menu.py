@@ -25,9 +25,8 @@ from ... import HOST
 from . import predict_menu
 from ..config import operator_table
 from ...common.ui import menu_title
-from ..preferences.preferences import select_pro_preferences
-from ..predict.predict_menu_base import draw_predictions_into
-from ..predict.simple_menu_base import set_operator_properties
+from ..preferences.preferences import prediction_settings, select_pro_preferences
+from ...common.predict_menus import mode_groups, draw_predictions_into, set_operator_properties
 from ...common.polling import (
     get_mode, get_uv_select_mode, select_similar_types, ctx_is_edit_mesh_edge_mode, ctx_is_edit_mesh_face_mode,
 )
@@ -94,7 +93,8 @@ def _draw_slot(pie: UILayout, value: str, mode: str, context: Context) -> None:
         preferences = select_pro_preferences()
         limit = preferences.pie_predict_list_limit
         col = pie.column()
-        draw_predictions_into(col, context, mode_config["predictor"], operator_table.OPERATORS.get(mode, {}), limit)
+        groups = mode_groups([operator_table.OPERATORS], mode)
+        draw_predictions_into(col, context, mode_config["predictors"], groups, prediction_settings(), limit)
 
         return
 

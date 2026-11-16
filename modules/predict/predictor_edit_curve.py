@@ -26,13 +26,13 @@ from numpy.typing import NDArray
 from .. import native
 from . import predictor_base
 from ...common.polling import ctx_object
-from .predictor_base import PredictionMetadata
+from ...common.predict_engine import PredictionMetadata
 
 
 _HANDLE_TYPE_MAP = {"FREE": 0, "AUTO": 1, "VECTOR": 2, "ALIGNED": 3, "AUTO_CLAMPED": 4}
 
 
-class NativeEditCurvePredictor(predictor_base.PredictorBase):
+class NativeEditCurvePredictor(predictor_base.NativePredictorBase):
     def run_predictions(self, context: Context, metadata: PredictionMetadata) -> None:
         curve = metadata["curve_data"]
         assert curve is not None

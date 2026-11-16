@@ -23,7 +23,7 @@ from bpy.types import Object, Context
 
 from .. import native
 from . import predictor_base
-from .predictor_base import PredictionMetadata
+from ...common.predict_engine import PredictionMetadata
 
 
 # Each constraint target is named by its key in the constraint target operator's `_CONSTRAINT_MAP`.
@@ -75,7 +75,7 @@ def _is_visible(obj: Object) -> bool:
     return not obj.hide_get() and not obj.hide_viewport
 
 
-class NativeObjPredictor(predictor_base.PredictorBase):
+class NativeObjPredictor(predictor_base.NativePredictorBase):
     def run_predictions(self, context: Context, metadata: PredictionMetadata) -> None:
         view_layer_objects = [obj for obj in metadata["view_layer_objects"] if _is_visible(obj)]
         active_obj = metadata["active_object"]

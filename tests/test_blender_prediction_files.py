@@ -164,11 +164,12 @@ def test_verification_names_the_first_problem_in_a_file(blender: Session, tmp_pa
     script = f"""
 from pathlib import Path
 files = scenes.addon("modules.predict.predictions_config_file")
+verify = scenes.addon("common.predict_files").verify
 base = scenes.addon("modules.config.operator_table").BASE_OPERATORS
 folder = Path({str(folder)!r})
 names = sorted(folder.glob("*.json"), key=lambda path: path.stem)
-scenes.record("messages", {{path.stem: files.verify(base, str(path), 1) for path in names}})
-scenes.record("missing", files.verify(base, str(folder / "absent.json"), 1))
+scenes.record("messages", {{path.stem: verify(base, str(path), 1) for path in names}})
+scenes.record("missing", verify(base, str(folder / "absent.json"), 1))
 """
     outcome = run(blender, script, tmp_path)
     messages = outcome.results["messages"]
@@ -215,6 +216,7 @@ import copy
 import json
 from pathlib import Path
 files = scenes.addon("modules.predict.predictions_config_file")
+verify = scenes.addon("common.predict_files").verify
 table = scenes.addon("modules.config.operator_table")
 config = Path(scenes.addon("modules.predict.predictions_config_file").get_config_path(""))
 original = copy.deepcopy(table.BASE_OPERATORS)
@@ -240,7 +242,7 @@ scenes.record("generated", {
     "polls after": scenes.polls(idname),
     "listed": [item.filepath == str(custom) for item in scenes.CONTEXT.scene.select_pro.config_paths],
     "saved": preferences["filepaths"] == [{"filepath": str(custom), "enabled": True}],
-    "verified": files.verify(original, str(custom), 1),
+    "verified": verify(original, str(custom), 1),
     "table unchanged": table.BASE_OPERATORS == original,
     "loads back unchanged": grouped_as_tuples(loaded) == grouped_as_tuples(original),
 })

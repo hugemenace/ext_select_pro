@@ -24,6 +24,11 @@ version = "0.23"
 [dependencies.rayon]
 version = "1"
 
+# The analysers that the predictions share with other add-ons.
+[dependencies.common]
+package = "extension-common"
+path = "../../common/crate"
+
 [profile.release]
 lto = true
 codegen-units = 1

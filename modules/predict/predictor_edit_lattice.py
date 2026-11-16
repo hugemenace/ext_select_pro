@@ -23,10 +23,10 @@ from bpy.types import Context
 
 from .. import native
 from . import predictor_base
-from .predictor_base import PredictionMetadata
+from ...common.predict_engine import PredictionMetadata
 
 
-class NativeEditLatticePredictor(predictor_base.PredictorBase):
+class NativeEditLatticePredictor(predictor_base.NativePredictorBase):
     def run_predictions(self, context: Context, metadata: PredictionMetadata) -> None:
         lattice = metadata["lattice_data"]
         assert lattice is not None

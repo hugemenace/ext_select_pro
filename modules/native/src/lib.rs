@@ -27,8 +27,6 @@ mod face_islands;
 mod face_similar_element;
 mod face_surface;
 mod grow_shrink;
-mod predict;
-mod quad_loop;
 mod similar_element;
 #[cfg(test)]
 mod test_meshes;
@@ -57,14 +55,6 @@ fn _native(module: &Bound<'_, PyModule>) -> PyResult<()> {
     module.add_class::<uv_island_shape::UvIslandShape>()?;
     module.add_class::<edge_similar_quad_loops::EdgeSimilarQuadLoops>()?;
     module.add_class::<element_pattern::ElementPattern>()?;
-    module.add_class::<predict::obj_analysis::ObjectAnalyser>()?;
-    module.add_function(wrap_pyfunction!(predict::obj_analysis::strip_common_affixes, module)?)?;
-    module.add_function(wrap_pyfunction!(predict::obj_analysis::levenshtein_distance, module)?)?;
-    module.add_class::<predict::mesh_analysis::EditMeshAnalyser>()?;
-    module.add_class::<predict::curve_analysis::EditCurveAnalyser>()?;
-    module.add_class::<predict::bone_analysis::EditArmatureAnalyser>()?;
-    module.add_class::<predict::bone_analysis::PoseArmatureAnalyser>()?;
-    module.add_class::<predict::lattice_analysis::EditLatticeAnalyser>()?;
-    module.add_class::<predict::uv_analysis::EditUvAnalyser>()?;
+    common::register(module)?;
     Ok(())
 }

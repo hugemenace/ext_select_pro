@@ -28,44 +28,41 @@ SCRIPT = """
 import bpy
 scenes.clear_scene()
 scene = select_pro_scenes
-cache = scenes.addon("modules.predict.prediction_cache")
-menu = scenes.addon_classes()["SELECT_PRO_MT_predict"]
 predictions = {}
 
-def predict(name, mode):
+def predict(name):
     scenes.CONTEXT.view_layer.update()
     scenes.draw_everything()
-    operators = scenes.plain_instance(menu)._get_predicted_operators(mode)
-    predictions[name] = {"tokens": sorted(cache.get_tokens(mode)), "operators": sorted({entry["operator"] for entry in
-        operators})}
+    tokens = scene.predicted_tokens()
+    predictions[name] = {"tokens": sorted(tokens), "operators": scene.predicted_operators(tokens)}
 
 root = scene.cube("Root")
 child = scene.cube("Child", parent=root)
 loose = scene.cube("Loose")
 scenes.make_active([child])
-predict("a child", "OBJECT")
+predict("a child")
 scenes.make_active([loose])
-predict("a loose object", "OBJECT")
+predict("a loose object")
 scenes.clear_scene()
 
 grid = scene.grid("Grid", 4, 4)
 scene.mark_edges(grid, "SEAM", [(10, 11), (11, 12)])
 scenes.edit([grid])
 scene.select(grid, "EDGE", [(10, 11)])
-predict("a seam", "EDIT_MESH")
+predict("a seam")
 scene.select(grid, "EDGE", [(0, 1)])
-predict("an open edge", "EDIT_MESH")
+predict("an open edge")
 scenes.leave_edit()
 
 plain = scene.grid("Plain", 2, 2)
 triangles = scene.mesh_object("Triangles", [(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0)], [(0, 1, 2), (1, 3, 2)])
 scenes.edit([plain])
 scene.select(plain, "FACE", [0])
-predict("a quad without marks", "EDIT_MESH")
+predict("a quad without marks")
 scenes.leave_edit()
 scenes.edit([triangles])
 scene.select(triangles, "FACE", [0, 1])
-predict("triangles", "EDIT_MESH")
+predict("triangles")
 scenes.leave_edit()
 
 rig = scene.armature("Rig", [(name, (index, 0, 0), (index, 0, 1), None, False) for index, name in enumerate("ABC")])
@@ -76,7 +73,7 @@ for name, shape in zip("ABC", (shapes[0], shapes[0], shapes[1])):
 scenes.make_active([rig])
 scenes.edit([rig])
 scene.select_edit_bones(rig, ["A"])
-predict("a bone sharing its shape", "EDIT_ARMATURE")
+predict("a bone sharing its shape")
 scenes.leave_edit()
 collection = rig.data.collections.new("Arms")
 for name in "AB":
@@ -85,7 +82,7 @@ for name in "AB":
 rig.pose.bones["C"].color.palette = "THEME02"
 bpy.ops.object.mode_set(mode="POSE")
 scene.select_pose_bones(rig, ["A"])
-predict("a pose bone sharing its shape, colour and collection", "POSE")
+predict("a pose bone sharing its shape, colour and collection")
 bpy.ops.object.mode_set(mode="OBJECT")
 
 for bone in rig.pose.bones:
@@ -95,7 +92,7 @@ rig.pose.bones["B"].color.palette = "THEME03"
 rig.pose.bones["C"].color.palette = "THEME02"
 bpy.ops.object.mode_set(mode="POSE")
 scene.select_pose_bones(rig, ["A"])
-predict("a pose bone with the bone colour of an overridden one", "POSE")
+predict("a pose bone with the bone colour of an overridden one")
 bpy.ops.object.mode_set(mode="OBJECT")
 
 scenes.record("predictions", predictions)
@@ -136,8 +133,6 @@ import bpy
 import random
 from mathutils import Vector
 scenes.clear_scene()
-cache = scenes.addon("modules.predict.prediction_cache")
-menu = scenes.addon_classes()["SELECT_PRO_MT_predict"]
 outcomes = []
 
 def points_of(spline):
@@ -201,8 +196,7 @@ def compare(name, fill):
     select_some(obj)
     scenes.CONTEXT.view_layer.update()
     scenes.draw_everything()
-    scenes.plain_instance(menu)._get_predicted_operators("EDIT_CURVE")
-    varied = "CURVES::HAS_VARIED_DIRECTIONS" in cache.get_tokens("EDIT_CURVE")
+    varied = "CURVES::HAS_VARIED_DIRECTIONS" in select_pro_scenes.predicted_tokens()
     bpy.ops.curve.select_similar(type="DIRECTION")
     unselected = any(
         not point.hide and not (point.select_control_point if spline.type == "BEZIER" else point.select)

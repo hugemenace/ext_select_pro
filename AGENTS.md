@@ -23,7 +23,7 @@ ext_select_pro/
 ├── ext.toml                  year, crate, platforms and the files the zip includes
 ├── modules/
 │   ├── native/               the Rust crate, the typed stubs for its module, and the loader for its binary
-│   ├── predict/              the prediction engine: predictors, tokens, cache, table format, custom files, menu bases
+│   ├── predict/              the predictors, building the table, and the custom files' names, paths and renames
 │   ├── config/               the operator table, one file per mode, the keymap table, and constants several modules use
 │   ├── preferences/          SelectProPreferences, with its General, Pie Menu, Keymap and About tabs
 │   ├── properties/           the scene, object and window manager properties, and the saved selection migration
@@ -46,17 +46,14 @@ The crate, in `modules/native/`:
 
 ```
 modules/native/src/
-├── lib.rs                    the Python module: its classes and functions
+├── lib.rs                    the Python module: its classes and functions, and `common::register` for the analysers
 ├── <tool>.rs                 one file per selection tool, such as contiguous_path.rs and face_surface.rs
 ├── similar_element.rs        the element graph and patch search the three similar element finders share
-├── quad_loop.rs, vector.rs   Blender's quad loop step, and vector maths
-├── test_meshes.rs            test meshes, for the crate's tests only
-└── predict/
-    ├── tokens.rs             every token the analysers produce
-    ├── <data>_analysis.rs    the object, curve, bone and lattice analysers
-    ├── mesh_analysis/        mesh, vertex, edge and face tokens
-    └── uv_analysis/          island, overlap and similarity tokens
+├── vector.rs                 vector maths
+└── test_meshes.rs            test meshes, for the crate's tests only
 ```
+
+The analysers and Blender's quad loop step are in `common/crate`, which the crate depends on by path. See `common`'s `AGENTS.md`.
 
 
 ## Rules for This Repository
@@ -64,9 +61,9 @@ modules/native/src/
 - **Generic code goes in `common`.** Polls, mesh, edge, UV, bone and curve helpers, object caches and keymaps live there. `lib` keeps only the poll bundles for the native module, saved selections, the selection toggle and the custom prediction file.
 - **The operator table is the one list of operators.** The mode menus, the pie slots, the predictions, the custom prediction files and the sidebar's operator panel all read their entries from `config.operator_table.OPERATORS`. A mode menu lists table entries, not idnames of its own.
 - **The operator table is written for Blender 5.0.** Each `config/operator_table_<mode>.py` holds the mode's entries and its version patches. A patch for an earlier version applies to every version before it, and one for a later version to every version after it, so each change is patched once, at the version nearest to 5.0. A patch for a version before 4.5 never applies, since 4.5.0 is the minimum.
-- **Analysis happens in Rust.** A predictor in `predict/predictor_<mode>.py` only reads data from Blender and passes it to its Rust analyser through the analyser's `set_*` methods. Only the mode tokens and the prediction state tokens, in `GLOBAL`, are added in Python, by `predict_menu_base`.
-- **A new token** is a string `GROUP::NAME`, defined in its group in `predict/tokens.py` as `NAME`, and in `src/predict/tokens.rs` as a constant named `GROUP_NAME`. `tests/test_tokens.py` checks both names, that every token string in the crate is defined in `tokens.py`, and that every token `tokens.py` defines is in the crate or used in `modules/predict`. Add a test of the analyser that produces it.
-- **A group never imports a later group when it loads.** Importing any module of a group runs that group's discovery, which imports every module in the group before the group's turn to load. Where an earlier group needs the preferences, it imports them inside a function, with a comment: `config/keymap.py` and `predict/predict_menu_base.py`.
+- **Analysis happens in Rust.** A predictor in `predict/predictor_<mode>.py` only reads data from Blender and passes it to its Rust analyser through the analyser's `set_*` methods. The edit mesh predictor reads through `common.predict_edit_mesh`, which Huge Menace's other extensions share. Only the mode tokens and the prediction state tokens, in `GLOBAL`, are added in Python, by `common.predict_engine`.
+- **A new token** is added to `common`, in `predict_tokens.py` and the analyser in `common/crate` that produces it. Add a test of the analyser to `common`'s `tests/test_analyse_<mode>.py`. `tests/test_tokens.py` checks that every token Select Pro's modules name, and every renamed token, is defined.
+- **A group never imports a later group when it loads.** Importing any module of a group runs that group's discovery, which imports every module in the group before the group's turn to load. Where an earlier group needs the preferences, it imports them inside a function, with a comment, as `config/keymap.py` does.
 - **Remembered settings.** An operator declares its settings in `_properties`, and `core.register_operator` adds them as properties. A setting marked `pinned` is also added to `window_manager.select_pro`. If `remember_double_click_operator_settings` is on, a double-click run starts from the settings of the last one.
 - **The stubs follow the Rust API.** `modules/native/__init__.py` declares every class and function the module exports. `tests/test_native_module.py` checks that the stubs and the binary agree on each export, each class member, and the parameters of each constructor, method and function, in order.
 - **Every operator idname, menu, panel and property name is permanent.** See Compatibility in the conventions. Select Pro also stores these names, so they are permanent too:
@@ -85,7 +82,8 @@ A mode touches many files outside its own group. Search the code for an existing
 - **`config`:** `operator_table_<mode>.py`, added to `BASE_OPERATORS` and `MODE_PATCHES` in `operator_table.py`; a `Mode` and a double-click row in `keymap.py`.
 - **`preferences`:** the double-click items and preferences, and the pie slot items and preferences, in `preferences.py`; their rows in the Pie Menu and Keymap tabs, in `tabs.py`.
 - **`ui`:** `<mode>_menu.py`, an entry in `predict_menu.py`'s `mode_config`, and a prefix in `pie_menu.py`'s `MODE_SLOT_PREFIXES`. Add a group to `operator_panel.py` if the mode has Select Pro operators to list there.
-- **`predict`:** `predictor_<mode>.py` and its analyser in the crate, exported in `lib.rs` and declared in the stubs; `GLOBAL.IS_<MODE>_MODE` in `tokens.py`; the mode in `prediction_cache.MODES` and `depsgraph_watcher._RELEVANT_TYPES`; its data in `predictor_base.PredictionMetadata`; and its token, data, element count and limit in `predict_menu_base.py`.
+- **`predict`:** `predictor_<mode>.py`, with its analyser declared in the stubs; and the mode's limit in `prediction_settings` in `preferences.py`.
+- **`common`:** the engine knows each mode's `GLOBAL` token, data-blocks, data and element count, in `predict_tokens`, `predict_cache` and `predict_engine`, and the mode's analyser is in `common/crate`, added to the module by `register`. A new mode needs them there first.
 - **Saved selections and the selection toggle,** if the mode supports them: `config/saved_selections.py`, `lib/polling.py`, and the mode's branches in `general/save_selection.py`, `recall_selection.py` and `smart_select_toggle.py`.
 
 Then update the poll and registration snapshots, and check that the Blender tests that loop over every mode include it.
@@ -93,9 +91,9 @@ Then update the poll and registration snapshots, and check that the Blender test
 
 ## Testing
 
-- **pytest without Blender** loads the native module with `tooling.lib.native.load_binary`, so build it first with `build_native.py`. These tests cover every analyser's tokens, the element pattern finder, the name helpers, the prediction cache and the tokens.
+- **pytest without Blender** loads the native module with `tooling.lib.native.load_binary`, so build it first with `build_native.py`. These tests cover the element pattern finder, the native module's stubs and the tokens Select Pro names. The analysers' own tests are in `common`. `tests/module_files.py` loads a module without its packages' `__init__`, which imports `bpy`.
 - **The Blender tests** (`tests/test_blender_*.py`) zip the working tree as `package.py` would, install it into a throwaway profile on each of `BLENDER_MIN` and `BLENDER_LATEST`, and run each test's script in a background Blender, through `ext_tooling`'s harness (see the conventions). Select Pro's own helpers, such as `grid`, `armature` and `select`, are in `tests/select_pro_scenes.py`. The Blender tests run Select Pro's operators in their modes, and also cover every double-click choice, the predictions, custom prediction files, saved selections and their migration, the preferences, the caches and every menu, panel and tab. They skip if neither variable is set.
-- **Snapshots.** `tests/snapshots/polls.json` holds every operator's poll message in each tested state. `registration-<version>.json` holds everything Select Pro registers, one file per Blender minor version, because the pie slot items follow the operator table's version patches. A new Blender version needs its own file. If a change is intended, rewrite them with `EXT_UPDATE_SNAPSHOTS=1` and check the diff.
+- **Snapshots.** `tests/snapshots/polls.json` holds every operator's poll message in each tested state. `registration-<version>.json` holds everything Select Pro registers, one file per Blender minor version, because the pie slot items follow the operator table's version patches. `predictions-<version>.json` holds the tokens, the main menu and the pie menu drawn in each tested state, also one file per Blender minor version, because the predictions come from the operator table. A new Blender version needs its own files. If a change is intended, rewrite them with `EXT_UPDATE_SNAPSHOTS=1` and check the diff.
 - **Rust** runs through `check.py`'s `rust` check.
 - **The radial tools** (Select Element Pattern, Grow/Shrink Selection, Parent/Child, Select Similar Faces by Direction and Select Vertices by Proximity) are driven through their events in `tests/test_blender_modal.py`, with their drawing recorded. Each must end with the selection that running it with its final settings gives, and a cancel must restore the starting selection.
 - **Checked by hand** in a running Blender: Select Edge Boundary; what the modal tools look like, with their header text and keys; double clicks with the mouse; and the pie menu.
@@ -106,16 +104,16 @@ Then update the poll and registration snapshots, and check that the Blender test
 ### Predictions
 
 - **The menus.** `ui/predict_menu.py` and `ui/pie_menu.py` are the menus on A. The predict menu draws the pinned items, the predictions, then the mode's submenus, and the Manage Selections and Options menus. A pie slot holds an operator table entry, a menu, or an inline list of predictions, as the pie slot preferences choose.
-- **Tokens.** Drawing the predict menu, or a pie slot that lists predictions, runs the mode's predictor if the mode's cached tokens are stale. The predictor passes the mode's data to its Rust analyser, which returns tokens such as `SELECTION::SINGLE` or `MESH::HAS_EDGE_SEAMS`. `predict_menu_base` adds the `GLOBAL` tokens for the mode and select mode.
+- **Tokens.** Drawing the predict menu, or a pie slot that lists predictions, runs the mode's predictor if the mode's cached tokens are stale. The predictor passes the mode's data to its Rust analyser, which returns tokens such as `SELECTION::SINGLE` or `MESH::HAS_EDGE_SEAMS`. `common.predict_engine` adds the `GLOBAL` tokens for the mode and select mode.
 - **Matching.** Each operator table entry has `match_tokens`, a list in which each item is a token, or a tuple of tokens that must all be present. An entry that any item matches is a prediction. Predictions are sorted by their `score`, highest first.
-- **The cache.** `predict/prediction_cache.py` keeps each mode's tokens until they are marked stale. `predict/depsgraph_watcher.py` marks a mode stale when the data it edits changes. A UV selection without sync does not reach the depsgraph, so the UV predictions are also stale when the last registered operator changes.
+- **The engine.** The predict menu subclasses `common.predict_menus.PredictMenuBase`, and the cache, the heavy-scene limits and the matching are `common`'s. See the Predictions section of `common`'s `AGENTS.md`. Select Pro passes its preferences to the engine through `prediction_settings` in `preferences.py`, and its predictors subclass `predict.predictor_base.NativePredictorBase`, which is only available if the native module loaded.
 - **Heavy scenes.** Each mode has a limit on its element count, such as the elements of the edited mesh or the objects in the view layer. With automatic prediction skipping on, a mode only gets a limit once a prediction run takes longer than the preference allows. Above the limit, the predictions are skipped. Reset Prediction Cache clears the automatic limits.
 
 ### The Operator Table
 
-- **Entries** are made with `predict.operator_tables.make_operator_entry`: the operator, its label, icon, score and properties, its prediction text, its `match_tokens`, and whether it is invoked and offered in the pie slots. Entries are grouped by mode, then by operator set, then by variant.
+- **Entries** are made with `common.predict_tables.make_operator_entry`: the operator, its label, icon, score and properties, its prediction text, its `match_tokens`, and whether it is invoked and offered in the pie slots. Entries are grouped by mode, then by operator set, then by variant.
 - **Building.** `config/operator_table.py` applies the version patches for the running Blender, then merges the custom prediction files.
-- **Custom prediction files** are JSON copies of the table. Generate Custom Config writes one, and the sidebar's Config panel lists the files to load, in the `filepaths` section of the preferences file. A file's entries change or add to the table's, and a file that fails verification is skipped. Idnames and token names from earlier versions are mapped to the current ones when a file is merged. Reload Predictions reloads the scripts so the table is built again.
+- **Custom prediction files** are JSON copies of the table. Generate Custom Config writes one, and the sidebar's Config panel lists the files to load, in the `filepaths` section of the preferences file. A file's entries change or add to the table's, and a file that fails verification is skipped. Idnames and token names from earlier versions are mapped to the current ones when a file is merged, through the rename maps in `predict/predictions_config_file.py`. Reload Predictions reloads the scripts so the table is built again.
 
 ### Operators
 

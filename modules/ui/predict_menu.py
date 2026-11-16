@@ -22,14 +22,13 @@ import bpy
 from ... import HOST
 from ..config import operator_table
 from ...common.ui import menu_title
-from ..predict.simple_menu_base import MenuItem
+from ...common import predict_cache
 from .pose_menu import MENU_ITEMS as POSE_MENU_ITEMS
 from .object_menu import MENU_ITEMS as OBJ_MENU_ITEMS
 from ..predict.predictor_obj import NativeObjPredictor
-from ..predict.predict_menu_base import PredictMenuBase
+from ...common.predict_engine import PredictionSettings
 from ..predict.predictor_pose import NativePosePredictor
 from .edit_uv_menu import MENU_ITEMS as EDIT_UV_MENU_ITEMS
-from ..preferences.preferences import select_pro_preferences
 from ..predict.predictor_edit_uv import NativeEditUvPredictor
 from .edit_mesh_menu import MENU_ITEMS as EDIT_MESH_MENU_ITEMS
 from .edit_curve_menu import MENU_ITEMS as EDIT_CURVE_MENU_ITEMS
@@ -38,7 +37,9 @@ from ..predict.predictor_edit_curve import NativeEditCurvePredictor
 from .edit_lattice_menu import MENU_ITEMS as EDIT_LATTICE_MENU_ITEMS
 from .edit_armature_menu import MENU_ITEMS as EDIT_ARMATURE_MENU_ITEMS
 from ..predict.predictor_edit_lattice import NativeEditLatticePredictor
+from ...common.predict_menus import MenuItem, FooterMenu, PredictMenuBase
 from ..predict.predictor_edit_armature import NativeEditArmaturePredictor
+from ..preferences.preferences import prediction_settings, select_pro_preferences
 
 
 object_mode_predictor = NativeObjPredictor()
@@ -48,6 +49,14 @@ edit_armature_mode_predictor = NativeEditArmaturePredictor()
 edit_lattice_mode_predictor = NativeEditLatticePredictor()
 edit_uv_mode_predictor = NativeEditUvPredictor()
 pose_mode_predictor = NativePosePredictor()
+
+
+def _shows_saved_selections() -> bool:
+    return bool(select_pro_preferences().enable_saved_selections)
+
+
+def _shows_options_menu() -> bool:
+    return bool(select_pro_preferences().show_options_menu)
 
 
 def create_pinned_items(mode: str) -> list[MenuItem]:
@@ -67,17 +76,17 @@ class SELECT_PRO_MT_predict(PredictMenuBase):
     bl_label = menu_title(HOST)
     bl_idname = "SELECT_PRO_MT_predict"
 
-    operators = operator_table.OPERATORS
+    groups = [operator_table.OPERATORS]
 
     mode_config = {
         "OBJECT": {
-            "predictor": object_mode_predictor,
+            "predictors": [object_mode_predictor],
             "submenus": [
                 {"idname": "SELECT_PRO_MT_blender_obj", "label": "Object Selection...", "items": OBJ_MENU_ITEMS},
             ],
         },
         "EDIT_MESH": {
-            "predictor": edit_mesh_mode_predictor,
+            "predictors": [edit_mesh_mode_predictor],
             "submenus": [
                 {
                     "idname": "SELECT_PRO_MT_blender_edit_mesh", "label": "Mesh Selection...",
@@ -86,7 +95,7 @@ class SELECT_PRO_MT_predict(PredictMenuBase):
             ],
         },
         "EDIT_CURVE": {
-            "predictor": edit_curve_mode_predictor,
+            "predictors": [edit_curve_mode_predictor],
             "submenus": [
                 {
                     "idname": "SELECT_PRO_MT_blender_edit_curve", "label": "Curve Selection...",
@@ -95,7 +104,7 @@ class SELECT_PRO_MT_predict(PredictMenuBase):
             ],
         },
         "EDIT_ARMATURE": {
-            "predictor": edit_armature_mode_predictor,
+            "predictors": [edit_armature_mode_predictor],
             "submenus": [
                 {
                     "idname": "SELECT_PRO_MT_blender_edit_armature", "label": "Armature Selection...",
@@ -104,7 +113,7 @@ class SELECT_PRO_MT_predict(PredictMenuBase):
             ],
         },
         "EDIT_LATTICE": {
-            "predictor": edit_lattice_mode_predictor,
+            "predictors": [edit_lattice_mode_predictor],
             "submenus": [
                 {
                     "idname": "SELECT_PRO_MT_blender_edit_lattice", "label": "Lattice Selection...",
@@ -113,21 +122,27 @@ class SELECT_PRO_MT_predict(PredictMenuBase):
             ],
         },
         "EDIT_UV": {
-            "predictor": edit_uv_mode_predictor,
+            "predictors": [edit_uv_mode_predictor],
             "submenus": [
                 {"idname": "SELECT_PRO_MT_blender_edit_uv", "label": "UV Selection...", "items": EDIT_UV_MENU_ITEMS},
             ],
         },
         "POSE": {
-            "predictor": pose_mode_predictor,
+            "predictors": [pose_mode_predictor],
             "submenus": [
                 {"idname": "SELECT_PRO_MT_blender_pose", "label": "Pose Selection...", "items": POSE_MENU_ITEMS},
             ],
         },
     }
 
-    manage_selections_menu = ("SELECT_PRO_MT_manage_selections", "Manage Selections...", "BOOKMARKS")
-    options_menu = ("SELECT_PRO_MT_options", "Options...", "TOOL_SETTINGS")
+    footer_menus = [
+        FooterMenu("SELECT_PRO_MT_manage_selections", "Manage Selections...", "BOOKMARKS", _shows_saved_selections),
+        FooterMenu("SELECT_PRO_MT_options", "Options...", "TOOL_SETTINGS", _shows_options_menu),
+    ]
+
+    @classmethod
+    def _settings(cls) -> PredictionSettings:
+        return prediction_settings()
 
 
 # The pinned items depend on a preference, which only exists once the preferences are registered.
@@ -136,7 +151,9 @@ def register() -> None:
         config["pinned_items"] = create_pinned_items(mode)
 
     bpy.utils.register_class(SELECT_PRO_MT_predict)
+    predict_cache.register()
 
 
 def unregister() -> None:
+    predict_cache.unregister()
     bpy.utils.unregister_class(SELECT_PRO_MT_predict)

@@ -23,7 +23,7 @@ from bpy.types import Context
 
 from ..config import operator_table
 from ...common.polling import ctx_is_edit_mesh_face_mode
-from ..predict.simple_menu_base import MenuItem, SimpleMenuBase
+from ...common.predict_menus import MenuItem, SimpleMenuBase
 
 
 TRAIT_OPERATORS = operator_table.OPERATORS["EDIT_MESH"]["TRAIT"]

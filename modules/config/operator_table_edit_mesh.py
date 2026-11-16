@@ -19,11 +19,9 @@
 
 from math import radians
 
-from ..predict.tokens import SELECTION, MESH, VERTICES, EDGES, FACES
-from ..predict.operator_tables import (
-    EDGE_BEVEL_ICON, EDGE_CREASE_ICON, EDGE_SEAM_ICON, EDGE_SHARP_ICON, ModePatch, PatchVersion, ModeOperators,
-    make_operator_entry,
-)
+from ...common.predict_tokens import SELECTION, MESH, VERTICES, EDGES, FACES
+from ...common.predict_tables import ModePatch, PatchVersion, ModeOperators, make_operator_entry
+from ..predict.operator_tables import EDGE_BEVEL_ICON, EDGE_CREASE_ICON, EDGE_SEAM_ICON, EDGE_SHARP_ICON
 
 
 EDIT_MESH_OPERATORS: ModeOperators = {

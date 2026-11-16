@@ -22,7 +22,7 @@ import bpy
 from bpy.types import Context
 
 from ..config import operator_table
-from ..predict.simple_menu_base import MenuItem, SimpleMenuBase
+from ...common.predict_menus import MenuItem, SimpleMenuBase
 from ...common.polling import (
     ctx_is_edit_uv_vertex_mode, ctx_is_edit_uv_edge_mode, ctx_is_edit_uv_face_mode, ctx_is_edit_uv_island_mode,
 )

@@ -17,10 +17,9 @@
 # ~~~
 
 
-from ..predict.tokens import SELECTION, SCENE, OBJECTS, HIERARCHY
-from ..predict.operator_tables import (
-    GEOMETRY_ATTRIBUTE_CONSTRAINT_ICON, ModePatch, PatchVersion, ModeOperators, make_operator_entry,
-)
+from ..predict.operator_tables import GEOMETRY_ATTRIBUTE_CONSTRAINT_ICON
+from ...common.predict_tokens import SELECTION, SCENE, OBJECTS, HIERARCHY
+from ...common.predict_tables import ModePatch, PatchVersion, ModeOperators, make_operator_entry
 
 
 OBJECT_OPERATORS: ModeOperators = {

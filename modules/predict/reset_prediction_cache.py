@@ -21,8 +21,7 @@ import bpy
 
 from bpy.types import Context
 
-from . import prediction_cache
-from . import predict_menu_base
+from ...common import predict_engine
 from ...common.operators import OperatorResult
 
 
@@ -33,8 +32,7 @@ class WM_OT_select_pro_reset_prediction_cache(bpy.types.Operator):
     bl_options = {"REGISTER"}
 
     def execute(self, context: Context) -> OperatorResult:
-        predict_menu_base.AUTOMATIC_LIMITS.clear()
-        prediction_cache.clear()
+        predict_engine.reset()
 
         return {"FINISHED"}
 

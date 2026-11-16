@@ -40,34 +40,11 @@ PIE_MODE_SECTIONS = (
     ("Pose Mode", "pose", "pie_show_pose"),
 )
 
-NATIVE_MISSING = (
-    "Select Pro's native module failed to load — predictions and the tools that need it are disabled until it does."
-)
-
-
-def draw_native(layout: UILayout) -> None:
-    if native.NATIVE_AVAILABLE:
-        layout.label(text=f"Native module loaded — v{native.version()}", icon="CHECKMARK")
-        layout.separator()
-
-        return
-
-    column = layout.box().column(align=True)
-    row = column.row()
-    row.alert = True
-    row.label(text=NATIVE_MISSING, icon="ERROR")
-
-    # If Blender extensions do not support this platform, there is no binary path to show.
-    try:
-        column.label(text=f"Expected: {native.native_path()}")
-    except ImportError as error:
-        column.label(text=str(error))
-
-    layout.separator()
+NATIVE_UNAVAILABLE = "predictions and the tools that need it are disabled"
 
 
 def draw_general(layout: UILayout, preferences: AddonPreferences) -> None:
-    draw_native(layout)
+    ui.draw_native_state(layout, HOST, native, NATIVE_UNAVAILABLE)
 
     split = layout.split(factor=0.5)
     _draw_predictions_settings(split.column(), preferences)
