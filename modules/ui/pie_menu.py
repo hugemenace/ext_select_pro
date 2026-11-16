@@ -25,7 +25,8 @@ from ... import HOST
 from . import predict_menu
 from ..config import operator_table
 from ...common.ui import menu_title
-from ..preferences.preferences import prediction_settings, select_pro_preferences
+from ..preferences.predictions import prediction_settings
+from ..preferences.preferences import select_pro_preferences
 from ...common.predict_menus import mode_groups, draw_predictions_into, set_operator_properties
 from ...common.polling import (
     get_mode, get_uv_select_mode, select_similar_types, ctx_is_edit_mesh_edge_mode, ctx_is_edit_mesh_face_mode,

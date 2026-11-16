@@ -20,6 +20,8 @@
 from typing import Any
 from collections.abc import Callable, Iterator
 
+from . import double_click
+from . import pie_menu as pie_config
 from ...common.keymaps import Key, Mode, Value, Binding
 
 
@@ -35,13 +37,13 @@ MODES = (
 
 # Each keymap's double-click operator, and the preference that switches it on.
 DOUBLE_CLICK_OPERATORS = (
-    ("Object Mode", "object.select_pro_double_click", "enable_double_click_object_operator"),
-    ("Mesh", "mesh.select_pro_double_click", "enable_double_click_edit_mesh_operator"),
-    ("Curve", "curve.select_pro_double_click", "enable_double_click_edit_curve_operator"),
-    ("Armature", "armature.select_pro_double_click", "enable_double_click_edit_armature_operator"),
-    ("Lattice", "lattice.select_pro_double_click", "enable_double_click_edit_lattice_operator"),
-    ("UV Editor", "uv.select_pro_double_click", "enable_double_click_edit_uv_operator"),
-    ("Pose", "pose.select_pro_double_click", "enable_double_click_pose_operator"),
+    ("Object Mode", "object.select_pro_double_click", double_click.OBJECT.toggle.attribute),
+    ("Mesh", "mesh.select_pro_double_click", double_click.EDIT_MESH.toggle.attribute),
+    ("Curve", "curve.select_pro_double_click", double_click.EDIT_CURVE.toggle.attribute),
+    ("Armature", "armature.select_pro_double_click", double_click.EDIT_ARMATURE.toggle.attribute),
+    ("Lattice", "lattice.select_pro_double_click", double_click.EDIT_LATTICE.toggle.attribute),
+    ("UV Editor", "uv.select_pro_double_click", double_click.EDIT_UV.toggle.attribute),
+    ("Pose", "pose.select_pro_double_click", double_click.POSE.toggle.attribute),
 )
 
 
@@ -53,11 +55,13 @@ def _preference(name: str) -> Any:
 
 
 def _uses_pie_menu(pie_menu: bool) -> Callable[[], bool]:
-    return lambda: _preference("enable_pie_menu") == pie_menu
+    return lambda: _preference(pie_config.ENABLED.attribute) == pie_menu
 
 
 def _uses_double_click(enable_attribute: str, right_click: bool) -> Callable[[], bool]:
-    return lambda: bool(_preference(enable_attribute)) and _preference("right_click_select") == right_click
+    right_click_attribute = double_click.RIGHT_CLICK_SELECT.attribute
+
+    return lambda: bool(_preference(enable_attribute)) and _preference(right_click_attribute) == right_click
 
 
 # Pressing A twice quickly sends a double click instead of a second press, so each menu is bound to both.

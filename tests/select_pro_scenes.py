@@ -405,7 +405,7 @@ def active_object() -> str:
 # The predictor's tokens are cached, so after the main menu is drawn, this returns the tokens it used without running
 # the predictor again. The main menu runs no predictions while they are turned off, so then there are no tokens.
 def predicted_tokens(editor: str = "VIEW_3D") -> list[str]:
-    settings = scenes.addon("modules.preferences.preferences").prediction_settings()
+    settings = scenes.addon("modules.preferences.predictions").prediction_settings()
 
     if not settings.enabled:
         return []

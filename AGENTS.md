@@ -24,8 +24,10 @@ ext_select_pro/
 ├── modules/
 │   ├── native/               the Rust crate, the typed stubs for its module, and the loader for its binary
 │   ├── predict/              the predictors, building the table, and the custom files' names, paths and renames
-│   ├── config/               the operator table, one file per mode, the keymap table, and constants several modules use
-│   ├── preferences/          SelectProPreferences, with its General, Pie Menu, Keymap and About tabs
+│   ├── config/               the operator table, one file per mode, the keymap table, each setting's label, description
+│   │                         and default, and constants several modules use
+│   ├── preferences/          SelectProPreferences, its General, Pie Menu, Double Click, Keymap and About tabs, and
+│   │                         `prediction_settings`
 │   ├── properties/           the scene, object and window manager properties, and the saved selection migration
 │   ├── lib/                  the poll bundles only Select Pro uses
 │   ├── core/                 the operator base and the modal bases
@@ -80,9 +82,10 @@ A mode touches many files outside its own group. Search the code for an existing
 
 - **Its group,** `modules/<mode>/`, with a `double_click_dispatch.py` and the mode's own operators.
 - **`config`:** `operator_table_<mode>.py`, added to `BASE_OPERATORS` and `MODE_PATCHES` in `operator_table.py`; a `Mode` and a double-click row in `keymap.py`.
-- **`preferences`:** the double-click items and preferences, and the pie slot items and preferences, in `preferences.py`; their rows in the Pie Menu and Keymap tabs, in `tabs.py`.
+- **`config`, for the preferences:** the mode's double-click items, `Choice` and `DoubleClickMode` in `double_click.py`, and its `PieMode` in `pie_menu.py`, from which the pie slot preferences are built.
+- **`preferences`:** the mode's double-click preferences in `preferences.py`. The Double Click and Pie Menu tabs draw every mode in `config`'s tables.
 - **`ui`:** `<mode>_menu.py`, an entry in `predict_menu.py`'s `mode_config`, and a prefix in `pie_menu.py`'s `MODE_SLOT_PREFIXES`. Add a group to `operator_panel.py` if the mode has Select Pro operators to list there.
-- **`predict`:** `predictor_<mode>.py`, with its analyser declared in the stubs; and the mode's limit in `prediction_settings` in `preferences.py`.
+- **`predict`:** `predictor_<mode>.py`, with its analyser declared in the stubs; and the mode's limit in `prediction_settings` in `preferences/predictions.py`.
 - **`common`:** the engine knows each mode's `GLOBAL` token, data-blocks, data and element count, in `predict_tokens`, `predict_cache` and `predict_engine`, and the mode's analyser is in `common/crate`, added to the module by `register`. A new mode needs them there first.
 - **Saved selections and the selection toggle,** if the mode supports them: `config/saved_selections.py`, `lib/polling.py`, and the mode's branches in `general/save_selection.py`, `recall_selection.py` and `smart_select_toggle.py`.
 
@@ -106,7 +109,7 @@ Then update the poll and registration snapshots, and check that the Blender test
 - **The menus.** `ui/predict_menu.py` and `ui/pie_menu.py` are the menus on A. The predict menu draws the pinned items, the predictions, then the mode's submenus, and the Manage Selections and Options menus. A pie slot holds an operator table entry, a menu, or an inline list of predictions, as the pie slot preferences choose.
 - **Tokens.** Drawing the predict menu, or a pie slot that lists predictions, runs the mode's predictor if the mode's cached tokens are stale. The predictor passes the mode's data to its Rust analyser, which returns tokens such as `SELECTION::SINGLE` or `MESH::HAS_EDGE_SEAMS`. `common.predict_engine` adds the `GLOBAL` tokens for the mode and select mode.
 - **Matching.** Each operator table entry has `match_tokens`, a list in which each item is a token, or a tuple of tokens that must all be present. An entry that any item matches is a prediction. Predictions are sorted by their `score`, highest first.
-- **The engine.** The predict menu subclasses `common.predict_menus.PredictMenuBase`, and the cache, the heavy-scene limits and the matching are `common`'s. See the Predictions section of `common`'s `AGENTS.md`. Select Pro passes its preferences to the engine through `prediction_settings` in `preferences.py`, and its predictors subclass `predict.predictor_base.NativePredictorBase`, which is only available if the native module loaded.
+- **The engine.** The predict menu subclasses `common.predict_menus.PredictMenuBase`, and the cache, the heavy-scene limits and the matching are `common`'s. See the Predictions section of `common`'s `AGENTS.md`. Select Pro passes its preferences to the engine through `prediction_settings` in `preferences/predictions.py`, and its predictors subclass `predict.predictor_base.NativePredictorBase`, which is only available if the native module loaded.
 - **Heavy scenes.** Each mode has a limit on its element count, such as the elements of the edited mesh or the objects in the view layer. With automatic prediction skipping on, a mode only gets a limit once a prediction run takes longer than the preference allows. Above the limit, the predictions are skipped. Reset Prediction Cache clears the automatic limits.
 
 ### The Operator Table
@@ -130,6 +133,7 @@ Then update the poll and registration snapshots, and check that the Blender test
 
 ### Preferences and the Keymap
 
+- **Settings.** Each setting's label, description and default are a record in `config`: `Toggle`, `Limit`, `Amount` or `Choice` from `common.preferences`, or the prediction settings in `common.predict_preferences`. The pie slot preferences are built from `config/pie_menu.py`'s `MODES` when `preferences` registers. The tabs draw their sections of settings with `common.ui.draw_settings`.
 - **The preference store** saves every preference to `select_pro_preferences.json`. It reads the `pie_slots` and `double_click` sections that earlier versions wrote, so their settings carry over.
 - **The keymap** is `config/keymap.py`'s binding table, registered by `postload`. The menu, the pie menu and each mode's double-click bindings are switched on and off by their preferences, through `common.keymaps.refresh()`. The menu and pie menu bindings open them through `wm.select_pro_call_menu`, whose `pie` setting picks `wm.call_menu_pie`.
 - **Usage stats.** `wm.select_pro_call_menu` opts out of being counted and counts the menu it opens with `common.usage_stats.count_menu`. `SelectProPreferences` inherits `UsageStatsPreferences`, which adds the setting to the About tab.

@@ -1876,7 +1876,7 @@
   "preferences": {
     "auto_prediction_max_time": {
       "default": 250,
-      "name": "Max prediction time (ms)",
+      "name": "Time Limit (ms)",
       "range": [
         50,
         2147483647
@@ -1886,12 +1886,12 @@
     },
     "collapse_mode_submenu": {
       "default": true,
-      "name": "Keep all mode specific selection tools in a submenu",
+      "name": "Tools in Submenus",
       "type": "BOOLEAN"
     },
     "complete_on_mouse_release": {
       "default": false,
-      "name": "Complete on Mouse Release",
+      "name": "Finish on Release",
       "type": "BOOLEAN"
     },
     "double_click_edit_armature_operator": {
@@ -1905,7 +1905,7 @@
         "SELECT_SIMILAR_COLLECTION",
         "SELECT_PARENT_CHILD"
       ],
-      "name": "Armature",
+      "name": "Bone",
       "type": "ENUM"
     },
     "double_click_edit_curve_operator": {
@@ -1918,7 +1918,7 @@
         "SELECT_SIMILAR_WEIGHT",
         "SELECT_SIMILAR_DIRECTION"
       ],
-      "name": "Curve",
+      "name": "Point",
       "type": "ENUM"
     },
     "double_click_edit_lattice_operator": {
@@ -1927,7 +1927,7 @@
         "NOTHING",
         "SELECT_ALONG_AXIS"
       ],
-      "name": "Lattice",
+      "name": "Point",
       "type": "ENUM"
     },
     "double_click_edit_mesh_edge_operator": {
@@ -1983,7 +1983,7 @@
         "SELECT_SIMILAR_LENGTH",
         "SELECT_SIMILAR_LENGTH_3D"
       ],
-      "name": "UV Edge",
+      "name": "Edge",
       "type": "ENUM"
     },
     "double_click_edit_uv_face_operator": {
@@ -1997,7 +1997,7 @@
         "SELECT_SIMILAR_OBJECT",
         "SELECT_SIMILAR_SIDES"
       ],
-      "name": "UV Face",
+      "name": "Face",
       "type": "ENUM"
     },
     "double_click_edit_uv_island_operator": {
@@ -2006,7 +2006,7 @@
         "NOTHING",
         "SELECT_SIMILAR_ISLAND_SHAPE"
       ],
-      "name": "UV Island",
+      "name": "Island",
       "type": "ENUM"
     },
     "double_click_edit_uv_vertex_operator": {
@@ -2015,7 +2015,7 @@
         "NOTHING",
         "SELECT_LINKED"
       ],
-      "name": "UV Vertex",
+      "name": "Vertex",
       "type": "ENUM"
     },
     "double_click_object_operator": {
@@ -2041,102 +2041,102 @@
         "SELECT_SIMILAR_COLLECTION",
         "SELECT_PARENT_CHILD"
       ],
-      "name": "Pose",
+      "name": "Bone",
       "type": "ENUM"
     },
     "enable_auto_prediction_threshold": {
       "default": true,
-      "name": "Enable automatic prediction skipping",
+      "name": "Automatic Skipping",
       "type": "BOOLEAN"
     },
     "enable_context_menu": {
       "default": false,
-      "name": "Enable right-click context menu integration (requires reload)",
+      "name": "Context Menu Entry",
       "type": "BOOLEAN"
     },
     "enable_double_click_edit_armature_operator": {
       "default": true,
-      "name": "Enable Double-Click in Edit Armature Mode",
+      "name": "Double Click",
       "type": "BOOLEAN"
     },
     "enable_double_click_edit_curve_operator": {
       "default": true,
-      "name": "Enable Double-Click in Edit Curve Mode",
+      "name": "Double Click",
       "type": "BOOLEAN"
     },
     "enable_double_click_edit_lattice_operator": {
       "default": true,
-      "name": "Enable Double-Click in Edit Lattice Mode",
+      "name": "Double Click",
       "type": "BOOLEAN"
     },
     "enable_double_click_edit_mesh_operator": {
       "default": true,
-      "name": "Enable Double-Click in Edit Mesh Mode",
+      "name": "Double Click",
       "type": "BOOLEAN"
     },
     "enable_double_click_edit_uv_operator": {
       "default": true,
-      "name": "Enable Double-Click in Edit UV Mode",
+      "name": "Double Click",
       "type": "BOOLEAN"
     },
     "enable_double_click_object_operator": {
       "default": true,
-      "name": "Enable Double-Click in Object Mode",
+      "name": "Double Click",
       "type": "BOOLEAN"
     },
     "enable_double_click_pose_operator": {
       "default": true,
-      "name": "Enable Double-Click in Pose Mode",
+      "name": "Double Click",
       "type": "BOOLEAN"
     },
     "enable_global_pinned_items": {
       "default": true,
-      "name": "Enable global pinned items",
+      "name": "Pinned Items",
       "type": "BOOLEAN"
     },
     "enable_menu_prediction_grouping": {
       "default": true,
-      "name": "Enable menu prediction grouping",
+      "name": "Menus After Tools",
       "type": "BOOLEAN"
     },
     "enable_pie_menu": {
       "default": false,
-      "name": "Enable pie menu",
+      "name": "Pie Menu",
       "type": "BOOLEAN"
     },
     "enable_predictions": {
       "default": true,
-      "name": "Enable context-aware predictions",
+      "name": "Context-Aware Predictions",
       "type": "BOOLEAN"
     },
     "enable_saved_selections": {
       "default": true,
-      "name": "Enable saved selections",
+      "name": "Saved Selections",
       "type": "BOOLEAN"
     },
     "enable_sidebar_configuration": {
       "default": true,
-      "name": "Enable the sidebar configuration panel (requires reload)",
+      "name": "Config Panel",
       "type": "BOOLEAN"
     },
     "enable_sidebar_integration": {
       "default": true,
-      "name": "Enable the sidebar / N-panel (requires reload)",
+      "name": "Sidebar Panels",
       "type": "BOOLEAN"
     },
     "enable_smart_select_toggle": {
       "default": true,
-      "name": "Enable Smart Select Toggle (requires reload)",
+      "name": "Smart Select Toggle",
       "type": "BOOLEAN"
     },
     "force_mode_submenu_expansion_on_predictions_skip": {
       "default": true,
-      "name": "Force mode submenu expansion on predictions skip",
+      "name": "List Tools When Skipped",
       "type": "BOOLEAN"
     },
     "modal_speed": {
       "default": 0.1,
-      "name": "Modal Operator Sensitivity",
+      "name": "Sensitivity",
       "range": [
         0.001,
         10.0
@@ -2150,12 +2150,12 @@
         "SHIFT",
         "CTRL"
       ],
-      "name": "Modal Speed Control Key",
+      "name": "Slow Down Key",
       "type": "ENUM"
     },
     "modal_step_distance": {
       "default": 50,
-      "name": "Modal Step Distance",
+      "name": "Step Distance",
       "range": [
         1,
         2147483647
@@ -6877,7 +6877,7 @@
     },
     "pie_predict_list_limit": {
       "default": 12,
-      "name": "Predictions List Limit",
+      "name": "Predictions Listed",
       "range": [
         1,
         12
@@ -6947,7 +6947,7 @@
     },
     "predict_max_bones": {
       "default": 1000,
-      "name": "Max bones before skipping predictions",
+      "name": "Bones and Lattice Points",
       "range": [
         1,
         2147483647
@@ -6957,7 +6957,7 @@
     },
     "predict_max_curve_points": {
       "default": 10000,
-      "name": "Max curve points before skipping predictions",
+      "name": "Curve Points",
       "range": [
         1,
         2147483647
@@ -6967,7 +6967,7 @@
     },
     "predict_max_objects": {
       "default": 10000,
-      "name": "Max objects before skipping predictions",
+      "name": "Objects",
       "range": [
         1,
         2147483647
@@ -6977,7 +6977,7 @@
     },
     "predict_max_polygons": {
       "default": 10000,
-      "name": "Max polygons before skipping predictions",
+      "name": "Mesh Elements",
       "range": [
         1,
         2147483647
@@ -6987,12 +6987,12 @@
     },
     "remember_double_click_operator_settings": {
       "default": true,
-      "name": "Remember Double-Click operator settings",
+      "name": "Remember Settings",
       "type": "BOOLEAN"
     },
     "right_click_select": {
       "default": false,
-      "name": "Use Right Mouse Double-Click Select",
+      "name": "Right Click Select",
       "type": "BOOLEAN"
     },
     "send_usage_stats": {
@@ -7002,12 +7002,12 @@
     },
     "show_options_menu": {
       "default": true,
-      "name": "Show options menu",
+      "name": "Options Menu",
       "type": "BOOLEAN"
     },
     "show_predictions_skipped_notice": {
       "default": true,
-      "name": "Show predictions skipped notice",
+      "name": "Skipped Notice",
       "type": "BOOLEAN"
     },
     "tab": {
@@ -7015,6 +7015,7 @@
       "items": [
         "GENERAL",
         "PIE_MENU",
+        "DOUBLE_CLICK",
         "KEYMAP",
         "ABOUT"
       ],

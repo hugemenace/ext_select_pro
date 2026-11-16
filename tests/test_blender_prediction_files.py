@@ -123,7 +123,7 @@ def test_a_new_entry_without_prediction_text_uses_its_text_in_the_pie_slots(blen
         "custom.json": json.dumps(custom),
     }
     script = """
-items = scenes.addon("modules.preferences.preferences").PIE_OBJECT_SLOT_ITEMS
+items = scenes.addon("modules.preferences.preferences").PIE_SLOT_ITEMS["object"]
 scenes.record("item", [list(item) for item in items if item[0] == "CUSTOM__MINE"])
 """
     outcome = run(blender, script, tmp_path, files)

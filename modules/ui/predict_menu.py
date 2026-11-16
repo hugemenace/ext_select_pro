@@ -28,7 +28,9 @@ from .object_menu import MENU_ITEMS as OBJ_MENU_ITEMS
 from ..predict.predictor_obj import NativeObjPredictor
 from ...common.predict_engine import PredictionSettings
 from ..predict.predictor_pose import NativePosePredictor
+from ..preferences.predictions import prediction_settings
 from .edit_uv_menu import MENU_ITEMS as EDIT_UV_MENU_ITEMS
+from ..preferences.preferences import select_pro_preferences
 from ..predict.predictor_edit_uv import NativeEditUvPredictor
 from .edit_mesh_menu import MENU_ITEMS as EDIT_MESH_MENU_ITEMS
 from .edit_curve_menu import MENU_ITEMS as EDIT_CURVE_MENU_ITEMS
@@ -39,7 +41,6 @@ from .edit_armature_menu import MENU_ITEMS as EDIT_ARMATURE_MENU_ITEMS
 from ..predict.predictor_edit_lattice import NativeEditLatticePredictor
 from ...common.predict_menus import MenuItem, FooterMenu, PredictMenuBase
 from ..predict.predictor_edit_armature import NativeEditArmaturePredictor
-from ..preferences.preferences import prediction_settings, select_pro_preferences
 
 
 object_mode_predictor = NativeObjPredictor()
