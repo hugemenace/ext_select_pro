@@ -22,7 +22,6 @@ from tooling.lib.blender_session import Session, run, snapshot
 
 
 SNAPSHOTS = Path(__file__).resolve().parent / "snapshots"
-CONSOLE = "no operator wm.console_toggle"
 
 # Each state records the tokens the main menu's predictions give, and everything the main menu and the pie menu draw.
 # The first pie slot of every mode shows the predictions list, so the pie's predictions are drawn too. The cache is
@@ -239,12 +238,8 @@ scenes.record("states", states)
 def test_what_each_state_predicts_and_draws_matches_the_snapshot(blender: Session, tmp_path: Path) -> None:
     outcome = run(blender, SCRIPT, tmp_path)
     states = outcome.results["states"]
-    # Blender only has `wm.console_toggle` on Windows, so it is reported
-    # missing when the failed predictions are drawn on any other platform.
     drawn = {
-        f"{name}: {menu}": [
-            state[menu]["state"], [problem for problem in state[menu]["problems"] if CONSOLE not in problem],
-        ]
+        f"{name}: {menu}": [state[menu]["state"], state[menu]["problems"]]
         for name, state in states.items()
         for menu in ("menu", "pie")
     }

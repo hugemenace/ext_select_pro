@@ -6175,6 +6175,13 @@
         "item": "separator"
       },
       {
+        "context": "EXEC_DEFAULT",
+        "icon": "MOD_MIRROR",
+        "operator": "object.select_mirror",
+        "properties": {},
+        "text": "L/R Mirror"
+      },
+      {
         "context": "INVOKE_DEFAULT",
         "icon": "SORTALPHA",
         "operator": "object.select_pro_select_similar_name",
@@ -6270,6 +6277,13 @@
                       {
                         "items": [
                           {
+                            "context": "EXEC_DEFAULT",
+                            "icon": "MOD_MIRROR",
+                            "operator": "object.select_mirror",
+                            "properties": {},
+                            "text": "L/R Mirror"
+                          },
+                          {
                             "context": "INVOKE_DEFAULT",
                             "icon": "DRIVER_DISTANCE",
                             "operator": "object.select_pro_select_similar_size",
@@ -6296,13 +6310,6 @@
                               "size_method": "VOLUME"
                             },
                             "text": "Similar Volume"
-                          },
-                          {
-                            "context": "EXEC_DEFAULT",
-                            "icon": "OUTLINER_OB_CAMERA",
-                            "operator": "object.select_camera",
-                            "properties": {},
-                            "text": "Active Camera"
                           }
                         ],
                         "layout": "column",
@@ -6310,6 +6317,13 @@
                       },
                       {
                         "items": [
+                          {
+                            "context": "EXEC_DEFAULT",
+                            "icon": "OUTLINER_OB_CAMERA",
+                            "operator": "object.select_camera",
+                            "properties": {},
+                            "text": "Active Camera"
+                          },
                           {
                             "context": "EXEC_DEFAULT",
                             "icon": "OUTLINER_OB_MESH",
@@ -6378,6 +6392,13 @@
                       {
                         "items": [
                           {
+                            "context": "EXEC_DEFAULT",
+                            "icon": "MOD_MIRROR",
+                            "operator": "object.select_mirror",
+                            "properties": {},
+                            "text": "L/R Mirror"
+                          },
+                          {
                             "context": "INVOKE_DEFAULT",
                             "icon": "DRIVER_DISTANCE",
                             "operator": "object.select_pro_select_similar_size",
@@ -6404,13 +6425,6 @@
                               "size_method": "VOLUME"
                             },
                             "text": "Similar Volume"
-                          },
-                          {
-                            "context": "EXEC_DEFAULT",
-                            "icon": "OUTLINER_OB_CAMERA",
-                            "operator": "object.select_camera",
-                            "properties": {},
-                            "text": "Active Camera"
                           }
                         ],
                         "layout": "column",
@@ -6418,6 +6432,13 @@
                       },
                       {
                         "items": [
+                          {
+                            "context": "EXEC_DEFAULT",
+                            "icon": "OUTLINER_OB_CAMERA",
+                            "operator": "object.select_camera",
+                            "properties": {},
+                            "text": "Active Camera"
+                          },
                           {
                             "context": "EXEC_DEFAULT",
                             "icon": "OUTLINER_OB_MESH",
@@ -6497,6 +6518,7 @@
       "GLOBAL::PREDICTIONS_EXECUTED",
       "OBJECTS::HAS_MULTIPLE_OBJECTS",
       "OBJECTS::TARGET_HAS_DIMENSIONS",
+      "OBJECTS::TARGET_HAS_MIRROR_AFFIX",
       "OBJECTS::TARGET_HAS_VOLUME",
       "OBJECTS::TARGET_IS_TYPE_MESH",
       "SCENE::HAS_ACTIVE_CAMERA",
@@ -7675,13 +7697,6 @@
         "text": "Predictions Failed"
       },
       {
-        "context": "EXEC_DEFAULT",
-        "icon": "CONSOLE",
-        "operator": "wm.console_toggle",
-        "properties": {},
-        "text": "Open System Console"
-      },
-      {
         "item": "separator"
       },
       {
@@ -7835,104 +7850,9 @@
               {
                 "items": [
                   {
-                    "items": [
-                      {
-                        "items": [
-                          {
-                            "context": "INVOKE_DEFAULT",
-                            "icon": "TRIA_UP",
-                            "operator": "object.select_pro_select_hierarchy",
-                            "properties": {
-                              "direction": "PARENT",
-                              "extend": false
-                            },
-                            "text": "Parent"
-                          },
-                          {
-                            "context": "INVOKE_DEFAULT",
-                            "icon": "GROUP",
-                            "operator": "object.select_pro_select_hierarchy",
-                            "properties": {
-                              "direction": "FAMILY",
-                              "extend": true
-                            },
-                            "text": "Family"
-                          },
-                          {
-                            "context": "INVOKE_DEFAULT",
-                            "icon": "ARROW_LEFTRIGHT",
-                            "operator": "object.select_pro_select_hierarchy",
-                            "properties": {
-                              "direction": "SIBLINGS",
-                              "extend": true
-                            },
-                            "text": "Siblings"
-                          },
-                          {
-                            "context": "INVOKE_DEFAULT",
-                            "icon": "DRIVER_DISTANCE",
-                            "operator": "object.select_pro_select_similar_size",
-                            "properties": {
-                              "size_method": "DIMENSIONS"
-                            },
-                            "text": "Similar Dimensions"
-                          },
-                          {
-                            "context": "INVOKE_DEFAULT",
-                            "icon": "MESH_UVSPHERE",
-                            "operator": "object.select_pro_select_similar_size",
-                            "properties": {
-                              "size_method": "VOLUME"
-                            },
-                            "text": "Similar Volume"
-                          }
-                        ],
-                        "layout": "column",
-                        "settings": {}
-                      },
-                      {
-                        "items": [
-                          {
-                            "context": "EXEC_DEFAULT",
-                            "icon": "OUTLINER_OB_CAMERA",
-                            "operator": "object.select_camera",
-                            "properties": {},
-                            "text": "Active Camera"
-                          },
-                          {
-                            "context": "EXEC_DEFAULT",
-                            "icon": "OUTLINER_OB_MESH",
-                            "operator": "object.select_by_type",
-                            "properties": {
-                              "type": "MESH"
-                            },
-                            "text": "All Meshes"
-                          },
-                          {
-                            "context": "EXEC_DEFAULT",
-                            "icon": "OUTLINER_OB_CAMERA",
-                            "operator": "object.select_by_type",
-                            "properties": {
-                              "type": "CAMERA"
-                            },
-                            "text": "All Cameras"
-                          },
-                          {
-                            "context": "EXEC_DEFAULT",
-                            "icon": "OUTLINER_OB_LIGHT",
-                            "operator": "object.select_by_type",
-                            "properties": {
-                              "type": "LIGHT"
-                            },
-                            "text": "All Lights"
-                          }
-                        ],
-                        "layout": "column",
-                        "settings": {}
-                      }
-                    ],
-                    "layout": "row",
-                    "settings": {}
+                    "icon": "INFO",
+                    "item": "label",
+                    "text": "Predictions Off"
                   }
                 ],
                 "layout": "box",
@@ -7963,104 +7883,9 @@
               {
                 "items": [
                   {
-                    "items": [
-                      {
-                        "items": [
-                          {
-                            "context": "INVOKE_DEFAULT",
-                            "icon": "TRIA_UP",
-                            "operator": "object.select_pro_select_hierarchy",
-                            "properties": {
-                              "direction": "PARENT",
-                              "extend": false
-                            },
-                            "text": "Parent"
-                          },
-                          {
-                            "context": "INVOKE_DEFAULT",
-                            "icon": "GROUP",
-                            "operator": "object.select_pro_select_hierarchy",
-                            "properties": {
-                              "direction": "FAMILY",
-                              "extend": true
-                            },
-                            "text": "Family"
-                          },
-                          {
-                            "context": "INVOKE_DEFAULT",
-                            "icon": "ARROW_LEFTRIGHT",
-                            "operator": "object.select_pro_select_hierarchy",
-                            "properties": {
-                              "direction": "SIBLINGS",
-                              "extend": true
-                            },
-                            "text": "Siblings"
-                          },
-                          {
-                            "context": "INVOKE_DEFAULT",
-                            "icon": "DRIVER_DISTANCE",
-                            "operator": "object.select_pro_select_similar_size",
-                            "properties": {
-                              "size_method": "DIMENSIONS"
-                            },
-                            "text": "Similar Dimensions"
-                          },
-                          {
-                            "context": "INVOKE_DEFAULT",
-                            "icon": "MESH_UVSPHERE",
-                            "operator": "object.select_pro_select_similar_size",
-                            "properties": {
-                              "size_method": "VOLUME"
-                            },
-                            "text": "Similar Volume"
-                          }
-                        ],
-                        "layout": "column",
-                        "settings": {}
-                      },
-                      {
-                        "items": [
-                          {
-                            "context": "EXEC_DEFAULT",
-                            "icon": "OUTLINER_OB_CAMERA",
-                            "operator": "object.select_camera",
-                            "properties": {},
-                            "text": "Active Camera"
-                          },
-                          {
-                            "context": "EXEC_DEFAULT",
-                            "icon": "OUTLINER_OB_MESH",
-                            "operator": "object.select_by_type",
-                            "properties": {
-                              "type": "MESH"
-                            },
-                            "text": "All Meshes"
-                          },
-                          {
-                            "context": "EXEC_DEFAULT",
-                            "icon": "OUTLINER_OB_CAMERA",
-                            "operator": "object.select_by_type",
-                            "properties": {
-                              "type": "CAMERA"
-                            },
-                            "text": "All Cameras"
-                          },
-                          {
-                            "context": "EXEC_DEFAULT",
-                            "icon": "OUTLINER_OB_LIGHT",
-                            "operator": "object.select_by_type",
-                            "properties": {
-                              "type": "LIGHT"
-                            },
-                            "text": "All Lights"
-                          }
-                        ],
-                        "layout": "column",
-                        "settings": {}
-                      }
-                    ],
-                    "layout": "row",
-                    "settings": {}
+                    "icon": "INFO",
+                    "item": "label",
+                    "text": "Predictions Off"
                   }
                 ],
                 "layout": "box",
