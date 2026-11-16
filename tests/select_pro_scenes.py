@@ -400,3 +400,11 @@ def selected_objects() -> list[str]:
 
 def active_object() -> str:
     return scenes.CONTEXT.view_layer.objects.active.name
+
+
+# The main menu caches the tokens it predicted, so after the main menu is drawn, this returns them.
+# The cache is cleared before each state, so while predictions are turned off, there are no tokens.
+def predicted_tokens(editor: str = "VIEW_3D") -> list[str]:
+    mode = scenes.addon("common.polling").get_mode(scenes.ContextProxy(editor))
+
+    return scenes.addon("modules.predict.prediction_cache").get_tokens(mode) or []
