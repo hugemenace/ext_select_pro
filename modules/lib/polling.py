@@ -21,21 +21,18 @@ import os
 
 from bpy.types import Context
 
-from ..native import NATIVE_AVAILABLE
+from ... import HOST
+from .. import native
 from ..config.prediction_files import CONFIG_CUSTOM_NAME
 from ..config.saved_selections import SAVED_SELECTION_MODES
 from ..predict.predictions_config_file import get_config_path
 from ...common.polling import (
     Check, get_mode, ACTIVE_EDIT_UV, ACTIVE_EDIT_MESH, ACTIVE_EDIT_MESH_EDGES, ACTIVE_EDIT_MESH_FACES,
-    ACTIVE_EDIT_MESH_VERTICES, ctx_has_active_object_outside_object_mode,
+    ACTIVE_EDIT_MESH_VERTICES, native_checks, ctx_has_active_object_outside_object_mode,
 )
 
 
 SELECTION_TOGGLE_MODES = {"OBJECT", "EDIT_MESH", "EDIT_CURVE", "EDIT_ARMATURE", "EDIT_LATTICE", "EDIT_UV", "POSE"}
-
-
-def ctx_native_available(context: Context) -> bool:
-    return NATIVE_AVAILABLE
 
 
 def ctx_is_selection_toggle_mode(context: Context) -> bool:
@@ -50,7 +47,7 @@ def ctx_is_saved_selection_mode(context: Context) -> bool:
     return get_mode(context) in SAVED_SELECTION_MODES
 
 
-NATIVE: tuple[Check, ...] = ((ctx_native_available, "Select Pro native module is not available"),)
+NATIVE: tuple[Check, ...] = native_checks(HOST, lambda: native.NATIVE_AVAILABLE)
 
 NATIVE_EDIT_MESH: tuple[Check, ...] = (*NATIVE, *ACTIVE_EDIT_MESH)
 NATIVE_EDIT_MESH_VERTICES: tuple[Check, ...] = (*NATIVE, *ACTIVE_EDIT_MESH_VERTICES)
