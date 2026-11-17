@@ -178,7 +178,7 @@ class MESH_OT_select_pro_select_edge_boundary(SelectProMeshElementPreviewModalBa
         if not active_edge:
             self.report({"WARNING"}, "No active edge found")
 
-            return {"FINISHED"}
+            return {"CANCELLED"}
 
         if len(self._visible_faces(active_edge)) > 2:
             self.report({"WARNING"}, "Active edge is non-manifold")
@@ -188,22 +188,23 @@ class MESH_OT_select_pro_select_edge_boundary(SelectProMeshElementPreviewModalBa
         matching_edges: set[BMEdge] = set()
         obj = ctx_object(context)
 
-        if self.invoked_via_double_click:
-            if len(self._visible_faces(active_edge)) == 2:
-                cursor_face = self._get_face_under_cursor(context, bm, bvh_tree(bm), obj)
-                view_direction = self._get_local_view_direction(context, obj)
-                assert view_direction is not None
-                view_aligned_face, _ = self._best_aligned_face(active_edge, view_direction)
-                matching_edges.update(self._walk_surface_boundary(active_edge, cursor_face, view_aligned_face))
-            else:
-                matching_edges.update(self._walk_boundary(active_edge))
-        elif self.all_boundaries or len(self._visible_faces(active_edge)) != 2:
+        # The surface boundary is picked by which side of the edge faces the view. Without a 3D view, as
+        # when the operator runs from a script, there is no view direction, so the full boundary is
+        # selected, as for `all_boundaries`. A double click picks a surface even with `all_boundaries` set.
+        two_faces = len(self._visible_faces(active_edge)) == 2
+        view_direction = self._get_local_view_direction(context, obj) if two_faces else None
+
+        if view_direction is None or (self.all_boundaries and not self.invoked_via_double_click):
             matching_edges.update(self._walk_boundary(active_edge))
         else:
-            view_direction = self._get_local_view_direction(context, obj)
-            assert view_direction is not None
             view_aligned_face, _ = self._best_aligned_face(active_edge, view_direction)
-            matching_edges.update(self._walk_surface_boundary(active_edge, view_aligned_face, view_aligned_face))
+
+            if self.invoked_via_double_click:
+                cursor_face = self._get_face_under_cursor(context, bm, bvh_tree(bm), obj)
+            else:
+                cursor_face = view_aligned_face
+
+            matching_edges.update(self._walk_surface_boundary(active_edge, cursor_face, view_aligned_face))
 
         for edge in matching_edges:
             edge.select = True
