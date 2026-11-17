@@ -30,7 +30,7 @@ usage_stats._in_background = lambda: False
 usage_stats._packaged = lambda host: True
 usage_stats._send = lambda url, beacon, done: done(usage_stats.Outcome.FAILED)
 usage_stats.start(scenes.addon().HOST)
-scenes.addon("modules.ui.call_menu").bpy = scenes.OperatorCalls()
+scenes.addon("common.menus").bpy = scenes.OperatorCalls()
 
 scenes.call("wm.select_pro_reset_double_click_defaults")
 scenes.call("wm.select_pro_call_menu", name="SELECT_PRO_MT_pie", pie=True)

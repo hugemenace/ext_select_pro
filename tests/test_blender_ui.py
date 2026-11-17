@@ -175,10 +175,11 @@ def test_each_select_mode_offers_and_draws_only_the_items_it_accepts(blender: Se
     }
 
 
-# Opening a menu in a background Blender crashes it, so the operator's `bpy` records the operators it calls instead.
+# Opening a menu in a background Blender crashes it, so the `bpy` of `common.menus`,
+# where the operator opens the menu, records the operators it calls instead.
 CALL_MENU_SCRIPT = """
 calls = scenes.OperatorCalls()
-scenes.addon("modules.ui.call_menu").bpy = calls
+scenes.addon("common.menus").bpy = calls
 scenes.call("wm.select_pro_call_menu", name="SELECT_PRO_MT_predict")
 scenes.call("wm.select_pro_call_menu", name="SELECT_PRO_MT_pie", pie=True)
 scenes.record("calls", calls.calls)
