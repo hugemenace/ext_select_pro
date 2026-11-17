@@ -118,3 +118,11 @@ scenes.record("reset", [tokens, stale, engine.AUTOMATIC_LIMITS])
 
     assert outcome.errors == []
     assert outcome.results["reset"] == [None, True, {}]
+
+
+# Each operator, run from a script in each scene where its poll passes, finishes or reports
+# a message. Opening the config folder starts the system's file manager, so it is left out.
+def test_no_operator_lets_an_exception_escape_when_run_from_a_script(blender: Session, tmp_path: Path) -> None:
+    script = 'scenes.record("escaped", scenes.sweep_operators(skipped=["wm.select_pro_open_config_folder"]))\n'
+
+    assert run(blender, script, tmp_path).results["escaped"] == []
