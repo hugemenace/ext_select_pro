@@ -173,7 +173,7 @@ SHIFT — Use all selected islands instead of just the active island"""
             object_index, face = faces[index]
             object_faces[object_index].append(face)
 
-        for (obj, bm, uv_layer), matched_faces in zip(objects, object_faces):
+        for (obj, bm, uv_layer), matched_faces in zip(objects, object_faces, strict=True):
             if not matched_faces:
                 continue
             select_uv_faces(bm, matched_faces, uv_layer, sync)

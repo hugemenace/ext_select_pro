@@ -21,6 +21,7 @@ import math
 import pytest
 import random
 
+from itertools import pairwise
 from collections import defaultdict
 from tests.native_module import native
 from collections.abc import Callable, Sequence
@@ -187,7 +188,7 @@ def _failures(
             continue
         if any(
             other in later
-            for earlier, later in zip(chain, chain[1:])
+            for earlier, later in pairwise(chain)
             for element in earlier
             for other in neighbours[element]
         ):
@@ -330,7 +331,7 @@ def test_mirrored_steps(shift_x: int, mirror_y: float, kind: str, draw: str) -> 
             return 2 * middle[0] - point[0], 2 * middle[1] - point[1], point[2]
 
         across = _symmetry(grid, lambda point: glide(turn(point)))[kind]
-        if all({across.get(element) for element in earlier} == set(later) for earlier, later in zip(chain, chain[1:])):
+        if all({across.get(element) for element in earlier} == set(later) for earlier, later in pairwise(chain)):
             twice_across = _symmetry(grid, lambda point: glide(turn(glide(turn(point)))))[kind]
             alternatives += [(chain[0], across), (chain[0] + chain[1], twice_across)]
 

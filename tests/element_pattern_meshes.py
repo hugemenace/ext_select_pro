@@ -34,7 +34,7 @@ def replay(pattern: native.ElementPattern, order: list[int]) -> dict[int, int]:
 
 def _normal(points: list[list[float]]) -> list[float]:
     x = y = z = 0.0
-    for (x0, y0, z0), (x1, y1, z1) in zip(points, points[1:] + points[:1]):
+    for (x0, y0, z0), (x1, y1, z1) in zip(points, points[1:] + points[:1], strict=True):
         x += (y0 - y1) * (z0 + z1)
         y += (z0 - z1) * (x0 + x1)
         z += (x0 - x1) * (y0 + y1)
@@ -108,10 +108,10 @@ class Mesh:
         vert_normals = [[0.0, 0.0, 0.0] for _ in range(vert_count)]
         vert_face_counts = [0] * vert_count
         vert_corners: list[list[list[int]]] = [[] for _ in range(vert_count)]
-        for verts, normal in zip(self.face_verts, self._face_normals()):
+        for verts, normal in zip(self.face_verts, self._face_normals(), strict=True):
             for index, vert in enumerate(verts):
                 vert_face_counts[vert] += 1
-                vert_normals[vert] = [sum(pair) for pair in zip(vert_normals[vert], normal)]
+                vert_normals[vert] = [sum(pair) for pair in zip(vert_normals[vert], normal, strict=True)]
                 after = self.edge(vert, verts[(index + 1) % len(verts)])
                 vert_corners[vert].append([after, self.edge(verts[index - 1], vert), len(verts)])
         for normal in vert_normals:

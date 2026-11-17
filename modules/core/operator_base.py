@@ -19,9 +19,10 @@
 
 import bpy
 
+from collections.abc import Callable
 from bpy.types import Context, Event, Operator
+from typing import TYPE_CHECKING, Any, TypedDict, NotRequired
 from bpy.props import BoolProperty, EnumProperty, StringProperty
-from typing import TYPE_CHECKING, Any, Callable, TypedDict, NotRequired
 
 from ... import HOST
 from ...common.errors import report_error
