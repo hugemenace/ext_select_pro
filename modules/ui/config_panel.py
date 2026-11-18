@@ -21,8 +21,6 @@ import os
 import bpy
 import copy
 import json
-import platform
-import subprocess
 
 from typing import Any
 from bpy.props import StringProperty
@@ -242,18 +240,13 @@ class WM_OT_select_pro_open_config_folder(Operator):
         os.makedirs(config_directory, exist_ok=True)
 
         try:
-            system = platform.system()
-            if system == "Windows":
-                os.startfile(config_directory)
-            elif system == "Darwin":
-                subprocess.Popen(["open", config_directory])
-            else:
-                subprocess.Popen(["xdg-open", config_directory])
-            self.report({"INFO"}, f"Opened: {config_directory}")
-        except Exception as e:
-            self.report({"ERROR"}, f"Failed to open folder: {e}")
+            bpy.ops.wm.path_open(filepath=config_directory)
+        except RuntimeError as error:
+            self.report({"ERROR"}, f"Failed to open folder: {error}")
 
             return {"CANCELLED"}
+
+        self.report({"INFO"}, f"Opened: {config_directory}")
 
         return {"FINISHED"}
 

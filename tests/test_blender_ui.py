@@ -196,6 +196,22 @@ def test_the_menu_operator_opens_the_menu_or_the_pie_menu(blender: Session, tmp_
     assert outcome.results["pie remembered"] is False
 
 
+# The `bpy` of the config panel records the operators it calls, so that the folder is not opened in a file browser.
+OPEN_CONFIG_FOLDER_SCRIPT = """
+calls = scenes.OperatorCalls()
+scenes.addon("modules.ui.config_panel").bpy = calls
+scenes.call("wm.select_pro_open_config_folder")
+scenes.record("calls", calls.calls)
+"""
+
+
+def test_open_config_folder_opens_the_folder_through_blender(blender: Session, tmp_path: Path) -> None:
+    outcome = run(blender, OPEN_CONFIG_FOLDER_SCRIPT, tmp_path)
+
+    assert outcome.errors == []
+    assert outcome.results["calls"] == [["wm.path_open", []]]
+
+
 # The General tab starts with the native module's state, up to the first separator. Without
 # the module, it names the binary it expected, so a user can report what is missing.
 NATIVE_STATE_SCRIPT = """
