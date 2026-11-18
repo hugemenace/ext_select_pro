@@ -241,8 +241,8 @@ def run_in_edit_mode(obj: Object, domain: str, elements: Sequence[Any], idname: 
     return scenes.in_edit_mode([obj], lambda: run(obj, domain, elements, idname, **properties))
 
 
-# This runs in edit mode only. The mesh is changed outside the
-# add-on, and the depsgraph is updated so the add-on's handlers run.
+# This runs in edit mode only. The mesh is changed outside the extension,
+# and the depsgraph is updated so the extension's handlers run.
 def change_mesh(obj: Object, change: Callable[[BMesh], None]) -> None:
     change(edit_bmesh(obj))
     bmesh.update_edit_mesh(scenes.mesh_of(obj))

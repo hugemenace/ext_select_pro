@@ -100,7 +100,7 @@ def _on_load_post(*_arguments: Any) -> None:
     migrate_saved_selections()
 
 
-# Blender restricts `bpy.data` while an add-on registers, so the file that is already open is migrated by a timer.
+# Blender restricts `bpy.data` while an extension registers, so the file that is already open is migrated by a timer.
 def register() -> None:
     bpy.app.handlers.load_post.append(_on_load_post)
     bpy.app.timers.register(migrate_saved_selections, first_interval=0.0)

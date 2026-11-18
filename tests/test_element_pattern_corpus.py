@@ -268,7 +268,7 @@ def test_wire_circle_rotation(step: int, kind: str, draw: str) -> None:
 
 OFFSETS: list[tuple[int, int]] = [(1, 0), (2, 0), (3, 0), (0, 2), (2, 1), (3, -1), (2, 2)]
 
-# Irregular grids keep a regular twin's layout, whose symmetry says where each copy should land.
+# Irregular grids keep a regular twin's layout, whose symmetry shows where each copy should be.
 GRIDS: list[tuple[str, Callable[[], Mesh], Callable[[], Mesh] | None]] = [
     ("grid", lambda: Grid(12, 8), None),
     ("jittered", lambda: Grid(12, 8), lambda: jitter(Grid(12, 8), amount=0.15, seed=3)),

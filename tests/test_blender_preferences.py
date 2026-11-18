@@ -27,7 +27,7 @@ PREFERENCES_FILE = "select_pro_preferences.json"
 
 KEYMAPS = ["Object Mode", "Mesh", "Curve", "Armature", "Lattice", "UV Editor", "Pose"]
 
-# Only the add-on's own items are listed: the ones that call its menus or its double-click operators.
+# Only the extension's own items are listed: the ones that call its menus or its double-click operators.
 ACTIVE_BINDINGS = """
 def active_bindings():
     bindings = []

@@ -22,8 +22,8 @@ from tooling.lib.blender_session import Session, run
 
 
 # The mesh operators keep their analysis of the last mesh, keyed by the object's name, and a depsgraph handler clears
-# it when that object's geometry changes. Each case runs an operator, changes the mesh outside the add-on, then runs
-# the operator again. The mesh data is named differently from its object, so the handler has to match the object.
+# it when that object's geometry changes. Each case runs an operator, changes the mesh outside the extension, then
+# runs the operator again. The mesh data is named differently from its object, so the handler has to match the object.
 SCRIPT = """
 scenes.clear_scene()
 scene = select_pro_scenes
