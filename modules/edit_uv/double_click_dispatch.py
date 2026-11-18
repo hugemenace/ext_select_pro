@@ -21,6 +21,8 @@ import bpy
 
 from bpy.types import Context
 
+from ... import HOST
+from ...common.errors import reports_errors
 from ..config.double_click import DOUBLE_CLICK_FAILED
 from ...common.operators import OperatorResult, run_operator
 from ..preferences.preferences import select_pro_preferences
@@ -37,6 +39,7 @@ class UV_OT_select_pro_double_click(bpy.types.Operator):
     def poll(cls, context: Context) -> bool:
         return poll_with_message(cls, context, *IN_EDIT_UV_MODE)
 
+    @reports_errors(HOST)
     def execute(self, context: Context) -> OperatorResult:
         uv_select_mode = get_uv_select_mode(context)
 
@@ -49,7 +52,7 @@ class UV_OT_select_pro_double_click(bpy.types.Operator):
                 return self._run_edit_uv_face_operator(context)
             else:
                 return self._run_edit_uv_island_operator(context)
-        except Exception:
+        except RuntimeError:
             self.report({"WARNING"}, DOUBLE_CLICK_FAILED)
 
             return {"FINISHED"}

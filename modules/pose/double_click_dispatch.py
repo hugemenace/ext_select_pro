@@ -21,6 +21,8 @@ import bpy
 
 from bpy.types import Context
 
+from ... import HOST
+from ...common.errors import reports_errors
 from ..config.double_click import DOUBLE_CLICK_FAILED
 from ...common.operators import OperatorResult, run_operator
 from ..preferences.preferences import select_pro_preferences
@@ -37,6 +39,7 @@ class POSE_OT_select_pro_double_click(bpy.types.Operator):
     def poll(cls, context: Context) -> bool:
         return poll_with_message(cls, context, *IN_POSE_MODE)
 
+    @reports_errors(HOST)
     def execute(self, context: Context) -> OperatorResult:
         preference = select_pro_preferences().double_click_pose_operator
         try:
@@ -64,7 +67,7 @@ class POSE_OT_select_pro_double_click(bpy.types.Operator):
                     )
                 case _:
                     return {"PASS_THROUGH"}
-        except Exception:
+        except RuntimeError:
             self.report({"WARNING"}, DOUBLE_CLICK_FAILED)
 
             return {"FINISHED"}

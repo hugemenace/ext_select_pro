@@ -22,6 +22,8 @@ import bpy
 from math import radians
 from bpy.types import Context, Event
 
+from ... import HOST
+from ...common.errors import reports_errors
 from ..config.double_click import DOUBLE_CLICK_FAILED
 from ...common.operators import OperatorResult, run_operator
 from ..preferences.preferences import select_pro_preferences
@@ -46,6 +48,7 @@ class MESH_OT_select_pro_double_click(bpy.types.Operator):
 
         return self.execute(context)
 
+    @reports_errors(HOST)
     def execute(self, context: Context) -> OperatorResult:
         assert context.tool_settings is not None
         vertex_mode, edge_mode, face_mode = list(context.tool_settings.mesh_select_mode)
@@ -59,7 +62,7 @@ class MESH_OT_select_pro_double_click(bpy.types.Operator):
                 return self._run_edit_mode_face_operator(context)
 
             return {"PASS_THROUGH"}
-        except Exception:
+        except RuntimeError:
             self.report({"WARNING"}, DOUBLE_CLICK_FAILED)
 
             return {"FINISHED"}
