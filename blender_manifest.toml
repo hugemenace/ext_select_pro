@@ -9,6 +9,8 @@ type = "add-on"
 
 website = "https://extensions.hugemenace.co/select-pro"
 
+tags = ["3D View", "Mesh", "Modeling", "Object", "Rigging", "UV"]
+
 blender_version_min = "4.5.0"
 
 license = [
