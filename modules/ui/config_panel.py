@@ -22,7 +22,7 @@ import bpy
 import copy
 import json
 
-from typing import Any
+from typing import Any, cast
 from bpy.props import StringProperty
 from bpy.types import Panel, UIList, Operator, Context, Event, UILayout
 
@@ -47,10 +47,13 @@ def _read_display_name(filepath: str) -> str:
     try:
         with open(filepath, "r") as file:
             data = json.load(file)
-
-        return data.get("__NAME__", "") or ""
-    except Exception:
+    except (OSError, ValueError):
         return ""
+
+    if not isinstance(data, dict):
+        return ""
+
+    return cast(dict[str, Any], data).get("__NAME__", "") or ""
 
 
 class VIEW3D_UL_select_pro_config_paths(UIList):
@@ -94,7 +97,7 @@ class ConfigPathOperatorBase(Operator):
             try:
                 with open(item.filepath, "r") as file:
                     user_config = json.load(file) or {}
-            except Exception:
+            except (OSError, ValueError):
                 continue
             merge_config(operators, user_config)
 
@@ -281,8 +284,8 @@ class WM_OT_select_pro_generate_custom_config(Operator):
             self.report({"INFO"}, f"Custom config generated: {CONFIG_CUSTOM_NAME}")
 
             return {"FINISHED"}
-        except Exception as e:
-            self.report({"ERROR"}, f"Failed to generate custom config: {e}")
+        except OSError as error:
+            self.report({"ERROR"}, f"Failed to generate custom config: {error}")
 
             return {"CANCELLED"}
 
@@ -340,6 +343,8 @@ def load_config() -> None:
         return
     config_path = get_config_path(PREFERENCES_NAME)
 
+    # The preferences file can be edited by hand, so if any part of it cannot
+    # be read, the error is logged and the list keeps the files read before it.
     if os.path.exists(config_path):
         try:
             with open(config_path, "r") as file:
@@ -365,7 +370,7 @@ def load_config() -> None:
                 if len(collection) > 0:
                     properties.config_path_index = 0
 
-        except Exception as error:
+        except Exception as error:  # noqa: BLE001
             log(f"Error loading config: {error}")
 
 

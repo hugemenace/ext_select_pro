@@ -39,7 +39,7 @@ def save_config_paths(scene: Scene | None) -> None:
     try:
         with open(config_path, "r") as file:
             data: dict[str, Any] = json.load(file)
-    except Exception:
+    except (OSError, ValueError):
         data = {}
 
     data["filepaths"] = entries
@@ -47,7 +47,7 @@ def save_config_paths(scene: Scene | None) -> None:
     try:
         with open(config_path, "w") as file:
             json.dump(data, file, indent=2)
-    except Exception as error:
+    except OSError as error:
         log(f"Error saving config: {error}")
 
 
