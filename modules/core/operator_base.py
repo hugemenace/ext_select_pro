@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING, Any, TypedDict, NotRequired
 from bpy.props import BoolProperty, EnumProperty, StringProperty
 
 from ... import HOST
-from ...common.errors import report_error
+from ...common.errors import reports_errors
 from ...common.operators import OperatorResult
 from ..preferences.preferences import select_pro_preferences
 from ..properties.accessors import window_manager_properties
@@ -127,23 +127,19 @@ class SelectProOperatorBase(bpy.types.Operator):
     def modal(self, context: Context, event: Event) -> OperatorResult:
         return {"FINISHED"}
 
+    @reports_errors(HOST)
     def invoke(self, context: Context, event: Event) -> OperatorResult:
-        try:
-            self._on_invoke(context, event)
-            self._restore_pinned_properties(context)
-            result = self.execute(context)
+        self._on_invoke(context, event)
+        self._restore_pinned_properties(context)
+        result = self.execute(context)
 
-            if "CANCELLED" in result:
-                return {"CANCELLED"}
-
-            assert context.window_manager is not None
-            context.window_manager.modal_handler_add(self)
-
-            return {"RUNNING_MODAL"}
-        except Exception as exc:
-            report_error(context, HOST, exc)
-
+        if "CANCELLED" in result:
             return {"CANCELLED"}
+
+        assert context.window_manager is not None
+        context.window_manager.modal_handler_add(self)
+
+        return {"RUNNING_MODAL"}
 
     def _on_invoke(self, context: Context, event: Event) -> None:
         pass

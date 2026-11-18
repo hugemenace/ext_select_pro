@@ -25,8 +25,8 @@ from bpy.types import Object, Context, BezierSplinePoint
 
 from ... import HOST
 from ...common import meshes
-from ...common.errors import report_error
 from ..lib.polling import SELECTION_TOGGLE
+from ...common.errors import reports_errors
 from ...common.operators import OperatorResult
 from ...common.lattices import get_object_lattice
 from ...common.curves import get_object_curve, control_points, is_control_point_selected
@@ -47,36 +47,32 @@ class VIEW3D_OT_select_pro_toggle_selection(bpy.types.Operator):
     def poll(cls, context: Context) -> bool:
         return poll_with_message(cls, context, *SELECTION_TOGGLE)
 
+    @reports_errors(HOST)
     def execute(self, context: Context) -> OperatorResult:
-        try:
-            mode = get_mode(context)
+        mode = get_mode(context)
 
-            if mode == "OBJECT":
-                return self._execute_object(context)
+        if mode == "OBJECT":
+            return self._execute_object(context)
 
-            if mode == "EDIT_MESH":
-                return self._execute_edit_mesh(context)
+        if mode == "EDIT_MESH":
+            return self._execute_edit_mesh(context)
 
-            if mode == "EDIT_ARMATURE":
-                return self._execute_edit_armature(context)
+        if mode == "EDIT_ARMATURE":
+            return self._execute_edit_armature(context)
 
-            if mode == "EDIT_CURVE":
-                return self._execute_edit_curve(context)
+        if mode == "EDIT_CURVE":
+            return self._execute_edit_curve(context)
 
-            if mode == "EDIT_LATTICE":
-                return self._execute_edit_lattice(context)
+        if mode == "EDIT_LATTICE":
+            return self._execute_edit_lattice(context)
 
-            if mode == "EDIT_UV":
-                return self._execute_edit_uv(context)
+        if mode == "EDIT_UV":
+            return self._execute_edit_uv(context)
 
-            if mode == "POSE":
-                return self._execute_pose(context)
+        if mode == "POSE":
+            return self._execute_pose(context)
 
-            return {"CANCELLED"}
-        except Exception as exc:
-            report_error(context, HOST, exc)
-
-            return {"CANCELLED"}
+        return {"CANCELLED"}
 
     def _execute_object(self, context: Context) -> OperatorResult:
         assert context.view_layer is not None

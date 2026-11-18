@@ -27,7 +27,7 @@ from bpy.types import Context, Event
 from bpy.props import BoolProperty, IntProperty, FloatProperty
 
 from ... import HOST
-from ...common.errors import report_error
+from ...common.errors import reports_errors
 from ...common.operators import OperatorResult
 from ...common.units import format_angle, format_length
 from ..preferences.preferences import select_pro_preferences
@@ -105,21 +105,13 @@ def _status_order(property_type: object) -> int:
 class SelectProModalBase(SelectProOperatorBase):
     bl_options = {"BLOCKING", "REGISTER", "UNDO"}
 
+    @reports_errors(HOST, clean_up=lambda operator, context: operator._cleanup(context))
     def modal(self, context: Context, event: Event) -> OperatorResult:
-        try:
-            result = self._on_modal(context, event)
-            if "RUNNING_MODAL" in result:
-                self._update_status_text(context)
+        result = self._on_modal(context, event)
+        if "RUNNING_MODAL" in result:
+            self._update_status_text(context)
 
-            return result
-        except Exception as exc:
-            try:
-                self._cleanup(context)
-            except Exception:
-                pass
-            report_error(context, HOST, exc)
-
-            return {"CANCELLED"}
+        return result
 
     def _cache_preferences(self) -> None:
         preferences = select_pro_preferences()

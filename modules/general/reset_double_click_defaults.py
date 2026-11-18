@@ -23,7 +23,7 @@ from bpy.types import Context
 
 from ... import HOST
 from ..core import operator_base
-from ...common.errors import report_error
+from ...common.errors import reports_errors
 from ...common.operators import OperatorResult
 from ..properties.accessors import window_manager_properties
 from ..core.operator_base import register_operator, unregister_operator
@@ -35,18 +35,14 @@ class WM_OT_select_pro_reset_double_click_defaults(bpy.types.Operator):
     bl_description = "Restore all double-click operator properties to their default values"
     bl_options = {"REGISTER", "UNDO"}
 
+    @reports_errors(HOST)
     def execute(self, context: Context) -> OperatorResult:
-        try:
-            remembered = window_manager_properties(context.window_manager)
+        remembered = window_manager_properties(context.window_manager)
 
-            for initialized_key in operator_base.REMEMBERED_INITIALIZED_KEYS:
-                setattr(remembered, initialized_key, False)
+        for initialized_key in operator_base.REMEMBERED_INITIALIZED_KEYS:
+            setattr(remembered, initialized_key, False)
 
-            return {"FINISHED"}
-        except Exception as exc:
-            report_error(context, HOST, exc)
-
-            return {"CANCELLED"}
+        return {"FINISHED"}
 
 
 def register() -> None:

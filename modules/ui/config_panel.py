@@ -29,6 +29,7 @@ from bpy.types import Panel, UIList, Operator, Context, Event, UILayout
 from ... import HOST
 from ...common.host import log
 from ...common.ui import sidebar_tab
+from ...common.errors import reports_errors
 from ...common.operators import OperatorResult
 from ..lib.polling import CUSTOM_CONFIG_MISSING
 from ...common.polling import poll_with_message
@@ -260,6 +261,7 @@ class WM_OT_select_pro_generate_custom_config(Operator):
     def poll(cls, context: Context) -> bool:
         return poll_with_message(cls, context, *CUSTOM_CONFIG_MISSING)
 
+    @reports_errors(HOST)
     def execute(self, context: Context) -> OperatorResult:
         custom_filepath = get_config_path(CONFIG_CUSTOM_NAME)
 

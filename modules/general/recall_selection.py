@@ -26,7 +26,7 @@ from bpy.props import IntProperty, EnumProperty
 
 from ... import HOST
 from ...common import meshes
-from ...common.errors import report_error
+from ...common.errors import reports_errors
 from ..lib.polling import SAVED_SELECTION_MODE
 from ...common.operators import OperatorResult
 from ...common.lattices import get_object_lattice
@@ -78,55 +78,47 @@ SHIFT — Add to current selection (Union)"""
     def poll(cls, context: Context) -> bool:
         return poll_with_message(cls, context, *SAVED_SELECTION_MODE)
 
+    @reports_errors(HOST)
     def invoke(self, context: Context, event: Event) -> OperatorResult:
-        try:
-            self.boolean_operation = "UNION" if event.shift else "NONE"
+        self.boolean_operation = "UNION" if event.shift else "NONE"
 
-            return self.execute(context)
-        except Exception as exc:
-            report_error(context, HOST, exc)
+        return self.execute(context)
 
-            return {"CANCELLED"}
-
+    @reports_errors(HOST)
     def execute(self, context: Context) -> OperatorResult:
-        try:
-            mode = context.mode
-            collection = saved_selections(context)
+        mode = context.mode
+        collection = saved_selections(context)
 
-            if collection is None:
-                return {"CANCELLED"}
+        if collection is None:
+            return {"CANCELLED"}
 
-            if self.selection_index < 0 or self.selection_index >= len(collection):
-                self.report({"WARNING"}, "Saved selection index is out of range")
-
-                return {"CANCELLED"}
-
-            saved = collection[self.selection_index]
-
-            if mode == "OBJECT":
-                self._recall_object(context, saved)
-            elif mode == "EDIT_MESH":
-                if not self._recall_edit_mesh(context, saved):
-                    collection.remove(self.selection_index)
-
-                    return {"CANCELLED"}
-            elif mode == "EDIT_ARMATURE":
-                self._recall_edit_armature(context, saved)
-            elif mode == "EDIT_CURVE":
-                self._recall_edit_curve(context, saved)
-            elif mode == "EDIT_LATTICE":
-                self._recall_edit_lattice(context, saved)
-            elif mode == "POSE":
-                self._recall_pose(context, saved)
-
-            if self.boolean_operation == "NONE":
-                self._restore_active(context, saved)
-
-            return {"FINISHED"}
-        except Exception as exc:
-            report_error(context, HOST, exc)
+        if self.selection_index < 0 or self.selection_index >= len(collection):
+            self.report({"WARNING"}, "Saved selection index is out of range")
 
             return {"CANCELLED"}
+
+        saved = collection[self.selection_index]
+
+        if mode == "OBJECT":
+            self._recall_object(context, saved)
+        elif mode == "EDIT_MESH":
+            if not self._recall_edit_mesh(context, saved):
+                collection.remove(self.selection_index)
+
+                return {"CANCELLED"}
+        elif mode == "EDIT_ARMATURE":
+            self._recall_edit_armature(context, saved)
+        elif mode == "EDIT_CURVE":
+            self._recall_edit_curve(context, saved)
+        elif mode == "EDIT_LATTICE":
+            self._recall_edit_lattice(context, saved)
+        elif mode == "POSE":
+            self._recall_pose(context, saved)
+
+        if self.boolean_operation == "NONE":
+            self._restore_active(context, saved)
+
+        return {"FINISHED"}
 
     def _restore_active(self, context: Context, saved: SelectProSavedSelection) -> None:
         if not saved.active_item:

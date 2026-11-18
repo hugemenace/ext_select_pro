@@ -26,8 +26,8 @@ from bpy.types import Context, Event
 
 from ... import HOST
 from ...common import meshes
-from ...common.errors import report_error
 from ..lib.polling import SAVED_SELECTIONS
+from ...common.errors import reports_errors
 from ...common.operators import OperatorResult
 from ...common.lattices import get_object_lattice
 from ..properties.saved_selections import saved_selections, selection_attribute_name
@@ -182,58 +182,50 @@ class VIEW3D_OT_select_pro_save_selection(bpy.types.Operator):
     def poll(cls, context: Context) -> bool:
         return poll_with_message(cls, context, *SAVED_SELECTIONS, (_has_selection, _no_selection_message))
 
+    @reports_errors(HOST)
     def invoke(self, context: Context, event: Event) -> OperatorResult:
-        try:
-            self.name = _get_default_name(context)
+        self.name = _get_default_name(context)
 
-            assert context.window_manager is not None
+        assert context.window_manager is not None
 
-            return context.window_manager.invoke_props_dialog(self)
-        except Exception as exc:
-            report_error(context, HOST, exc)
-
-            return {"CANCELLED"}
+        return context.window_manager.invoke_props_dialog(self)
 
     def draw(self, context: Context) -> None:
         assert self.layout is not None
         self.layout.prop(self, "name")
 
+    @reports_errors(HOST)
     def execute(self, context: Context) -> OperatorResult:
-        try:
-            mode = context.mode
-            collection = saved_selections(context)
-            assert collection is not None
+        mode = context.mode
+        collection = saved_selections(context)
+        assert collection is not None
 
-            saved = collection.add()
-            saved.name = self.name.strip() or _get_default_name(context)
-            saved.mode = mode
-            saved.mesh_select_mode = get_mesh_select_mode(context) if mode == "EDIT_MESH" else ""
-            saved.timestamp = int(time.time())
+        saved = collection.add()
+        saved.name = self.name.strip() or _get_default_name(context)
+        saved.mode = mode
+        saved.mesh_select_mode = get_mesh_select_mode(context) if mode == "EDIT_MESH" else ""
+        saved.timestamp = int(time.time())
 
-            if mode == "EDIT_MESH":
-                saved.slot_id = max((other.slot_id for other in collection if other != saved), default=0) + 1
+        if mode == "EDIT_MESH":
+            saved.slot_id = max((other.slot_id for other in collection if other != saved), default=0) + 1
 
-                obj = ctx_active_object(context)
-                bm = meshes.edit_bmesh(obj, update_normals=False, ensure_lookup_tables=False)
-                elements = meshes.select_mode_elements(bm, saved.mesh_select_mode)
-                layer = elements.layers.int.new(selection_attribute_name(saved))
+            obj = ctx_active_object(context)
+            bm = meshes.edit_bmesh(obj, update_normals=False, ensure_lookup_tables=False)
+            elements = meshes.select_mode_elements(bm, saved.mesh_select_mode)
+            layer = elements.layers.int.new(selection_attribute_name(saved))
 
-                for element in elements:
-                    element[layer] = 1 if element.select else 0
+            for element in elements:
+                element[layer] = 1 if element.select else 0
 
-                bmesh.update_edit_mesh(meshes.get_object_mesh(obj), loop_triangles=False)
-            else:
-                saved.active_item = _get_active_item(context)
+            bmesh.update_edit_mesh(meshes.get_object_mesh(obj), loop_triangles=False)
+        else:
+            saved.active_item = _get_active_item(context)
 
-                for value in _collect_items(context):
-                    item = saved.items.add()
-                    item.value = value
+            for value in _collect_items(context):
+                item = saved.items.add()
+                item.value = value
 
-            return {"FINISHED"}
-        except Exception as exc:
-            report_error(context, HOST, exc)
-
-            return {"CANCELLED"}
+        return {"FINISHED"}
 
 
 def register() -> None:
