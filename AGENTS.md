@@ -121,7 +121,7 @@ Then update the poll and registration snapshots, and check that the Blender test
 ### Operators
 
 - **`core.SelectProOperatorBase`** is the base of Select Pro's own operators. Its `invoke` restores the remembered settings on a double-click run, then runs `execute`. It keeps the operator running until the next event, so that the Adjust Last Operation panel stays after a double-click run.
-- **The modal tools** subclass `core.SelectProModalBase`, which sets the header and status bar text, and handles the setting keys, confirm and cancel. `SelectProRadialModalBase` changes a value as the mouse moves towards or away from the selection's centre, and draws a dashed line between them. `SelectProMeshElementPreviewModalBase` draws a preview of vertices, edges or faces in the viewport.
+- **The modal tools** subclass `core.SelectProModalBase`, which sets the header and status bar text, and handles the setting keys, confirm and cancel. `SelectProRadialModalBase` changes a value as the mouse moves towards or away from the selection's centre, and draws a dashed line between them. `SelectProMeshElementPreviewModalBase` draws a preview of edges in the viewport.
 - **Caches.** Nine edit mesh tools keep what they build from a mesh in a `common.caches.ObjectCache`, which is dropped when the object's geometry changes.
 - **Double clicks.** The keymap binds a double click in each mode to `<mode>.select_pro_double_click`, the dispatcher in the mode's group. It reads the mode's double-click preference, and the mesh select mode or UV select mode where they have their own, and runs that operator with `invoked_via_double_click`.
 
