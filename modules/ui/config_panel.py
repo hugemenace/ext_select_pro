@@ -119,6 +119,7 @@ class WM_OT_select_pro_add_config_path(ConfigPathOperatorBase):
     bl_idname = "wm.select_pro_add_config_path"
     bl_label = "Add JSON File"
     bl_description = "Add a JSON file to the list"
+    bl_options = {"INTERNAL"}
 
     filepath: StringProperty(subtype="FILE_PATH")
     filter_glob: StringProperty(default="*.json", options={"HIDDEN"})
@@ -148,6 +149,7 @@ class WM_OT_select_pro_remove_config_path(Operator):
     bl_idname = "wm.select_pro_remove_config_path"
     bl_label = "Remove File Path"
     bl_description = "Remove the selected file path from the list"
+    bl_options = {"INTERNAL"}
 
     def execute(self, context: Context) -> OperatorResult:
         properties = scene_properties(context.scene)
@@ -167,6 +169,7 @@ class WM_OT_select_pro_edit_config_path(ConfigPathOperatorBase):
     bl_idname = "wm.select_pro_edit_config_path"
     bl_label = "Edit JSON File"
     bl_description = "Edit the selected file path"
+    bl_options = {"INTERNAL"}
 
     filepath: StringProperty(subtype="FILE_PATH")
     filter_glob: StringProperty(default="*.json", options={"HIDDEN"})
@@ -204,6 +207,7 @@ class WM_OT_select_pro_move_config_path_up(Operator):
     bl_idname = "wm.select_pro_move_config_path_up"
     bl_label = "Move Up"
     bl_description = "Move the selected item up in the list"
+    bl_options = {"INTERNAL"}
 
     def execute(self, context: Context) -> OperatorResult:
         properties = scene_properties(context.scene)
@@ -221,6 +225,7 @@ class WM_OT_select_pro_move_config_path_down(Operator):
     bl_idname = "wm.select_pro_move_config_path_down"
     bl_label = "Move Down"
     bl_description = "Move the selected item down in the list"
+    bl_options = {"INTERNAL"}
 
     def execute(self, context: Context) -> OperatorResult:
         properties = scene_properties(context.scene)
@@ -238,6 +243,7 @@ class WM_OT_select_pro_open_config_folder(Operator):
     bl_idname = "wm.select_pro_open_config_folder"
     bl_label = "Open Config Folder"
     bl_description = "Open the configuration folder in file explorer"
+    bl_options = {"INTERNAL"}
 
     def execute(self, context: Context) -> OperatorResult:
         config_directory = bpy.utils.user_resource("CONFIG")
@@ -259,6 +265,7 @@ class WM_OT_select_pro_generate_custom_config(Operator):
     bl_idname = "wm.select_pro_generate_custom_config"
     bl_label = "Generate Custom Config"
     bl_description = "Generate a custom config file using the default prediction set"
+    bl_options = {"INTERNAL"}
 
     @classmethod
     def poll(cls, context: Context) -> bool:
@@ -298,6 +305,7 @@ class WM_OT_select_pro_reload_predictions(Operator):
     bl_idname = "wm.select_pro_reload_predictions"
     bl_label = "Reload Predictions"
     bl_description = "Reload all predictions"
+    bl_options = {"INTERNAL"}
 
     def execute(self, context: Context) -> OperatorResult:
         bpy.app.timers.register(_reload_scripts, first_interval=0.0)

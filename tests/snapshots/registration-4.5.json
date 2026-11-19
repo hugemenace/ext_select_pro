@@ -1235,6 +1235,9 @@
       "bl_description": "Add a JSON file to the list",
       "bl_idname": "wm.select_pro_add_config_path",
       "bl_label": "Add JSON File",
+      "bl_options": [
+        "INTERNAL"
+      ],
       "properties": {
         "filepath": {
           "default": "",
@@ -1272,6 +1275,9 @@
       "bl_description": "Edit the selected file path",
       "bl_idname": "wm.select_pro_edit_config_path",
       "bl_label": "Edit JSON File",
+      "bl_options": [
+        "INTERNAL"
+      ],
       "properties": {
         "filepath": {
           "default": "",
@@ -1289,36 +1295,54 @@
       "bl_description": "Generate a custom config file using the default prediction set",
       "bl_idname": "wm.select_pro_generate_custom_config",
       "bl_label": "Generate Custom Config",
+      "bl_options": [
+        "INTERNAL"
+      ],
       "properties": {}
     },
     "WM_OT_select_pro_move_config_path_down": {
       "bl_description": "Move the selected item down in the list",
       "bl_idname": "wm.select_pro_move_config_path_down",
       "bl_label": "Move Down",
+      "bl_options": [
+        "INTERNAL"
+      ],
       "properties": {}
     },
     "WM_OT_select_pro_move_config_path_up": {
       "bl_description": "Move the selected item up in the list",
       "bl_idname": "wm.select_pro_move_config_path_up",
       "bl_label": "Move Up",
+      "bl_options": [
+        "INTERNAL"
+      ],
       "properties": {}
     },
     "WM_OT_select_pro_open_config_folder": {
       "bl_description": "Open the configuration folder in file explorer",
       "bl_idname": "wm.select_pro_open_config_folder",
       "bl_label": "Open Config Folder",
+      "bl_options": [
+        "INTERNAL"
+      ],
       "properties": {}
     },
     "WM_OT_select_pro_reload_predictions": {
       "bl_description": "Reload all predictions",
       "bl_idname": "wm.select_pro_reload_predictions",
       "bl_label": "Reload Predictions",
+      "bl_options": [
+        "INTERNAL"
+      ],
       "properties": {}
     },
     "WM_OT_select_pro_remove_config_path": {
       "bl_description": "Remove the selected file path from the list",
       "bl_idname": "wm.select_pro_remove_config_path",
       "bl_label": "Remove File Path",
+      "bl_options": [
+        "INTERNAL"
+      ],
       "properties": {}
     },
     "WM_OT_select_pro_reset_double_click_defaults": {
