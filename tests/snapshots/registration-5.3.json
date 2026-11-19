@@ -5,9 +5,9 @@
   },
   "classes": {
     "ARMATURE_OT_select_pro_double_click": {
-      "bl_description": "Internal dispatch operator for edit armature mode double click",
+      "bl_description": "Run the tool the preferences choose for a double click in edit armature mode",
       "bl_idname": "armature.select_pro_double_click",
-      "bl_label": "Edit Armature Mode Double Click Dispatch (Internal)",
+      "bl_label": "Double-Click Tool",
       "bl_options": [
         "INTERNAL",
         "MACRO"
@@ -58,9 +58,9 @@
       }
     },
     "CURVE_OT_select_pro_double_click": {
-      "bl_description": "Internal dispatch operator for edit curve mode double click",
+      "bl_description": "Run the tool the preferences choose for a double click in edit curve mode",
       "bl_idname": "curve.select_pro_double_click",
-      "bl_label": "Edit Curve Mode Double Click Dispatch (Internal)",
+      "bl_label": "Double-Click Tool",
       "bl_options": [
         "INTERNAL",
         "MACRO"
@@ -68,9 +68,9 @@
       "properties": {}
     },
     "LATTICE_OT_select_pro_double_click": {
-      "bl_description": "Internal dispatch operator for edit lattice mode double click",
+      "bl_description": "Run the tool the preferences choose for a double click in edit lattice mode",
       "bl_idname": "lattice.select_pro_double_click",
-      "bl_label": "Edit Lattice Mode Double Click Dispatch (Internal)",
+      "bl_label": "Double-Click Tool",
       "bl_options": [
         "INTERNAL",
         "MACRO"
@@ -119,9 +119,9 @@
       }
     },
     "MESH_OT_select_pro_double_click": {
-      "bl_description": "Internal dispatch operator for edit mode double click",
+      "bl_description": "Run the tool the preferences choose for a double click in edit mesh mode",
       "bl_idname": "mesh.select_pro_double_click",
-      "bl_label": "Edit Mode Double Click Dispatch (Internal)",
+      "bl_label": "Double-Click Tool",
       "bl_options": [
         "INTERNAL",
         "MACRO"
@@ -659,9 +659,9 @@
       }
     },
     "OBJECT_OT_select_pro_double_click": {
-      "bl_description": "Internal dispatch operator for object mode double click",
+      "bl_description": "Run the tool the preferences choose for a double click in object mode",
       "bl_idname": "object.select_pro_double_click",
-      "bl_label": "Object Mode Double Click Dispatch (Internal)",
+      "bl_label": "Double-Click Tool",
       "bl_options": [
         "INTERNAL",
         "MACRO"
@@ -925,9 +925,9 @@
       }
     },
     "POSE_OT_select_pro_double_click": {
-      "bl_description": "Internal dispatch operator for pose mode double click",
+      "bl_description": "Run the tool the preferences choose for a double click in pose mode",
       "bl_idname": "pose.select_pro_double_click",
-      "bl_label": "Pose Mode Double Click Dispatch (Internal)",
+      "bl_label": "Double-Click Tool",
       "bl_options": [
         "INTERNAL",
         "MACRO"
@@ -1090,9 +1090,9 @@
       "properties": {}
     },
     "UV_OT_select_pro_double_click": {
-      "bl_description": "Internal dispatch operator for edit UV mode double click",
+      "bl_description": "Run the tool the preferences choose for a double click in the UV Editor",
       "bl_idname": "uv.select_pro_double_click",
-      "bl_label": "Edit UV Mode Double Click Dispatch (Internal)",
+      "bl_label": "Double-Click Tool",
       "bl_options": [
         "INTERNAL",
         "MACRO"

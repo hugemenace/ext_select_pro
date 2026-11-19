@@ -32,9 +32,9 @@ from ...common.polling import poll_with_message, IN_EDIT_MESH_MODE
 
 class MESH_OT_select_pro_double_click(bpy.types.Operator):
     bl_idname = "mesh.select_pro_double_click"
-    bl_label = "Edit Mode Double Click Dispatch (Internal)"
+    bl_label = "Double-Click Tool"
     bl_options = {"INTERNAL", "MACRO"}
-    bl_description = "Internal dispatch operator for edit mode double click"
+    bl_description = "Run the tool the preferences choose for a double click in edit mesh mode"
 
     # If the operator is run without `invoke`, as from a script, there is no event, so Shift counts as released.
     _shift = False

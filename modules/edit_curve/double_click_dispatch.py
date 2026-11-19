@@ -31,9 +31,9 @@ from ...common.polling import poll_with_message, IN_EDIT_CURVE_MODE
 
 class CURVE_OT_select_pro_double_click(bpy.types.Operator):
     bl_idname = "curve.select_pro_double_click"
-    bl_label = "Edit Curve Mode Double Click Dispatch (Internal)"
+    bl_label = "Double-Click Tool"
     bl_options = {"INTERNAL", "MACRO"}
-    bl_description = "Internal dispatch operator for edit curve mode double click"
+    bl_description = "Run the tool the preferences choose for a double click in edit curve mode"
 
     @classmethod
     def poll(cls, context: Context) -> bool:

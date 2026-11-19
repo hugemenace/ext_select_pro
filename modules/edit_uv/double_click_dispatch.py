@@ -31,9 +31,9 @@ from ...common.polling import poll_with_message, get_uv_select_mode, IN_EDIT_UV_
 
 class UV_OT_select_pro_double_click(bpy.types.Operator):
     bl_idname = "uv.select_pro_double_click"
-    bl_label = "Edit UV Mode Double Click Dispatch (Internal)"
+    bl_label = "Double-Click Tool"
     bl_options = {"INTERNAL", "MACRO"}
-    bl_description = "Internal dispatch operator for edit UV mode double click"
+    bl_description = "Run the tool the preferences choose for a double click in the UV Editor"
 
     @classmethod
     def poll(cls, context: Context) -> bool:

@@ -31,9 +31,9 @@ from ...common.polling import ctx_active_object, poll_with_message, IN_OBJECT_MO
 
 class OBJECT_OT_select_pro_double_click(bpy.types.Operator):
     bl_idname = "object.select_pro_double_click"
-    bl_label = "Object Mode Double Click Dispatch (Internal)"
+    bl_label = "Double-Click Tool"
     bl_options = {"INTERNAL", "MACRO"}
-    bl_description = "Internal dispatch operator for object mode double click"
+    bl_description = "Run the tool the preferences choose for a double click in object mode"
 
     @classmethod
     def poll(cls, context: Context) -> bool:
