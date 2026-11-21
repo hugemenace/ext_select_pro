@@ -1,0 +1,2378 @@
+{
+  "armature NOTHING": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "armature NOTHING shift": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "armature SELECT_LINKED": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_linked",
+        [],
+        {},
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "armature SELECT_LINKED shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_linked",
+        [],
+        {},
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "armature SELECT_PARENT_CHILD": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_pro_select_parent_child",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "armature SELECT_PARENT_CHILD shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_pro_select_parent_child",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "armature SELECT_SIMILAR_COLLECTION": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_similar",
+        [],
+        {
+          "type": "BONE_COLLECTION"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "armature SELECT_SIMILAR_COLLECTION shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_similar",
+        [],
+        {
+          "type": "BONE_COLLECTION"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "armature SELECT_SIMILAR_COLOR": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_similar",
+        [],
+        {
+          "type": "COLOR"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "armature SELECT_SIMILAR_COLOR shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_similar",
+        [],
+        {
+          "type": "COLOR"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "armature SELECT_SIMILAR_PREFIX": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_similar",
+        [],
+        {
+          "type": "PREFIX"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "armature SELECT_SIMILAR_PREFIX shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_similar",
+        [],
+        {
+          "type": "PREFIX"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "armature SELECT_SIMILAR_SUFFIX": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_similar",
+        [],
+        {
+          "type": "SUFFIX"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "armature SELECT_SIMILAR_SUFFIX shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_similar",
+        [],
+        {
+          "type": "SUFFIX"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "armature failure": [
+    [
+      "FINISHED"
+    ],
+    [],
+    [
+      "Failed to execute double click operator. Likely due to an incompatible context for the selected operator."
+    ]
+  ],
+  "curve NOTHING": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "curve NOTHING shift": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "curve SELECT_LINKED": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "curve.select_linked",
+        [],
+        {},
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "curve SELECT_LINKED shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "curve.select_linked",
+        [],
+        {},
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "curve SELECT_SIMILAR_DIRECTION": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "curve.select_similar",
+        [],
+        {
+          "type": "DIRECTION"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "curve SELECT_SIMILAR_DIRECTION shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "curve.select_similar",
+        [],
+        {
+          "type": "DIRECTION"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "curve SELECT_SIMILAR_RADIUS": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "curve.select_similar",
+        [],
+        {
+          "type": "RADIUS"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "curve SELECT_SIMILAR_RADIUS shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "curve.select_similar",
+        [],
+        {
+          "type": "RADIUS"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "curve SELECT_SIMILAR_TYPE": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "curve.select_similar",
+        [],
+        {
+          "type": "TYPE"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "curve SELECT_SIMILAR_TYPE shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "curve.select_similar",
+        [],
+        {
+          "type": "TYPE"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "curve SELECT_SIMILAR_WEIGHT": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "curve.select_similar",
+        [],
+        {
+          "type": "WEIGHT"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "curve SELECT_SIMILAR_WEIGHT shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "curve.select_similar",
+        [],
+        {
+          "type": "WEIGHT"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "curve failure": [
+    [
+      "FINISHED"
+    ],
+    [],
+    [
+      "Failed to execute double click operator. Likely due to an incompatible context for the selected operator."
+    ]
+  ],
+  "lattice NOTHING": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "lattice NOTHING shift": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "lattice SELECT_ALONG_AXIS": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "lattice.select_pro_select_along_axis",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "lattice SELECT_ALONG_AXIS shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "lattice.select_pro_select_along_axis",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "lattice failure": [
+    [
+      "FINISHED"
+    ],
+    [],
+    [
+      "Failed to execute double click operator. Likely due to an incompatible context for the selected operator."
+    ]
+  ],
+  "mesh EDGE NOTHING": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "mesh EDGE NOTHING shift": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "mesh EDGE SELECT_BOUNDED_EDGE_PATH": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_contiguous_edge_path",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "boundary_angle": 0.5235987755982988,
+          "ignore_marks": false,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_BOUNDED_EDGE_PATH shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_contiguous_edge_path",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "boundary_angle": 0.5235987755982988,
+          "ignore_marks": false,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_CONNECTED_SIMILAR_EDGES": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_connected_similar_edges",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_CONNECTED_SIMILAR_EDGES shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_connected_similar_edges",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_CONTIGUOUS_EDGE_PATH": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_contiguous_edge_path",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "boundary_angle": 3.141592653589793,
+          "ignore_marks": true,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_CONTIGUOUS_EDGE_PATH shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_contiguous_edge_path",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "boundary_angle": 3.141592653589793,
+          "ignore_marks": true,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_EDGE_BOUNDARY": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_edge_boundary",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_EDGE_BOUNDARY shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_edge_boundary",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_EDGE_LOOP": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.loop_select",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "extend": false
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Loop"
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_EDGE_LOOP shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.loop_select",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "extend": true
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Loop"
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_EDGE_STRIP": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.shortest_path_select",
+        [],
+        {
+          "edge_mode": "SELECT",
+          "use_face_step": true,
+          "use_fill": false
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Shortest Path"
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_EDGE_STRIP shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.shortest_path_select",
+        [],
+        {
+          "edge_mode": "SELECT",
+          "use_face_step": true,
+          "use_fill": false
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Shortest Path"
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_GROW_SHRINK": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_grow_shrink",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "face_step": true,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_GROW_SHRINK shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_grow_shrink",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "face_step": true,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_SIMILAR_ELEMENT": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_similar_element",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "check_connected": 2,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SELECT_SIMILAR_ELEMENT shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_similar_element",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "check_connected": 2,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SMART_EDGE_SELECT": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_smart_select_edges",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE SMART_EDGE_SELECT shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_smart_select_edges",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh EDGE failure": [
+    [
+      "FINISHED"
+    ],
+    [],
+    [
+      "Failed to execute double click operator. Likely due to an incompatible context for the selected operator."
+    ]
+  ],
+  "mesh FACE NOTHING": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "mesh FACE NOTHING shift": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "mesh FACE SELECT_FACE_DIRECTION": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_similar_face_direction",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "angle_tolerance": 0.08726646259971647,
+          "connected_only": true,
+          "invoked_via_double_click": true,
+          "mirror_x": false,
+          "mirror_y": false,
+          "mirror_z": false
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_FACE_DIRECTION shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_similar_face_direction",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "angle_tolerance": 0.08726646259971647,
+          "connected_only": true,
+          "invoked_via_double_click": true,
+          "mirror_x": false,
+          "mirror_y": false,
+          "mirror_z": false
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_FACE_LOOP": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.loop_select",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "extend": false
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Loop"
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_FACE_LOOP shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.loop_select",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "extend": true
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Loop"
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_FACE_SURFACE_BOUNDED": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_face_surface",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true,
+          "use_prediction": false
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_FACE_SURFACE_BOUNDED shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_face_surface",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true,
+          "use_prediction": false
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_FACE_SURFACE_PREDICTIVE": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_face_surface",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true,
+          "use_prediction": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_FACE_SURFACE_PREDICTIVE shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_face_surface",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true,
+          "use_prediction": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_GROW_SHRINK": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_grow_shrink",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "face_step": true,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_GROW_SHRINK shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_grow_shrink",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "face_step": true,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_LINKED_ISLAND": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_similar_face_islands",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true,
+          "only_exact_islands": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_LINKED_ISLAND shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_similar_face_islands",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true,
+          "only_exact_islands": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_SIMILAR_ELEMENT": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_similar_element",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "check_connected": 2,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_SIMILAR_ELEMENT shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_similar_element",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "check_connected": 2,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_SIMILAR_FACE_ISLANDS": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_similar_face_islands",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true,
+          "only_exact_islands": false
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE SELECT_SIMILAR_FACE_ISLANDS shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_similar_face_islands",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true,
+          "only_exact_islands": false
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh FACE failure": [
+    [
+      "FINISHED"
+    ],
+    [],
+    [
+      "Failed to execute double click operator. Likely due to an incompatible context for the selected operator."
+    ]
+  ],
+  "mesh VERTEX NOTHING": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "mesh VERTEX NOTHING shift": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "mesh VERTEX SELECT_GROW_SHRINK": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_grow_shrink",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "face_step": true,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh VERTEX SELECT_GROW_SHRINK shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_grow_shrink",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "face_step": true,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh VERTEX SELECT_SIMILAR_ELEMENT": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_similar_element",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "check_connected": 2,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh VERTEX SELECT_SIMILAR_ELEMENT shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_similar_element",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "check_connected": 2,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh VERTEX SELECT_VERTEX_LOOP": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.loop_select",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "extend": false
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Loop"
+      ]
+    ],
+    []
+  ],
+  "mesh VERTEX SELECT_VERTEX_LOOP shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.loop_select",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "extend": true
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Loop"
+      ]
+    ],
+    []
+  ],
+  "mesh VERTEX SELECT_VERTICES_BY_PROXIMITY": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_vertices_by_proximity",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "connected_only": false,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh VERTEX SELECT_VERTICES_BY_PROXIMITY shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "mesh.select_pro_select_vertices_by_proximity",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "connected_only": false,
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "mesh VERTEX failure": [
+    [
+      "FINISHED"
+    ],
+    [],
+    [
+      "Failed to execute double click operator. Likely due to an incompatible context for the selected operator."
+    ]
+  ],
+  "object NOTHING": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "object NOTHING shift": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "object SELECT_SHARED_DATA": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "object.select_linked",
+        [],
+        {
+          "type": "OBDATA"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "object SELECT_SHARED_DATA shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "object.select_linked",
+        [],
+        {
+          "type": "OBDATA"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "object SELECT_SIMILAR_DIMENSION": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "object.select_pro_select_similar_size",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true,
+          "size_method": "DIMENSIONS"
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "object SELECT_SIMILAR_DIMENSION shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "object.select_pro_select_similar_size",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true,
+          "size_method": "DIMENSIONS"
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "object SELECT_SIMILAR_MATERIAL": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "object.select_linked",
+        [],
+        {
+          "type": "MATERIAL"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "object SELECT_SIMILAR_MATERIAL shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "object.select_linked",
+        [],
+        {
+          "type": "MATERIAL"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "object SELECT_SIMILAR_NAME": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "object.select_pro_select_similar_name",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "object SELECT_SIMILAR_NAME shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "object.select_pro_select_similar_name",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "object SELECT_SIMILAR_TYPE": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "object.select_by_type",
+        [],
+        {
+          "type": "MESH"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select by Type"
+      ]
+    ],
+    []
+  ],
+  "object SELECT_SIMILAR_TYPE shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "object.select_by_type",
+        [],
+        {
+          "type": "MESH"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select by Type"
+      ]
+    ],
+    []
+  ],
+  "object SELECT_SIMILAR_VOLUME": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "object.select_pro_select_similar_size",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true,
+          "size_method": "VOLUME"
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "object SELECT_SIMILAR_VOLUME shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "object.select_pro_select_similar_size",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true,
+          "size_method": "VOLUME"
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "object failure": [
+    [
+      "FINISHED"
+    ],
+    [],
+    [
+      "Failed to execute double click operator. Likely due to an incompatible context for the selected operator."
+    ]
+  ],
+  "pose NOTHING": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "pose NOTHING shift": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "pose SELECT_LINKED": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "pose.select_linked",
+        [],
+        {},
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "pose SELECT_LINKED shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "pose.select_linked",
+        [],
+        {},
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "pose SELECT_PARENT_CHILD": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_pro_select_parent_child",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "pose SELECT_PARENT_CHILD shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "armature.select_pro_select_parent_child",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "pose SELECT_SIMILAR_COLLECTION": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "pose.select_grouped",
+        [],
+        {
+          "type": "COLLECTION"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Grouped"
+      ]
+    ],
+    []
+  ],
+  "pose SELECT_SIMILAR_COLLECTION shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "pose.select_grouped",
+        [],
+        {
+          "type": "COLLECTION"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Grouped"
+      ]
+    ],
+    []
+  ],
+  "pose SELECT_SIMILAR_COLOR": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "pose.select_grouped",
+        [],
+        {
+          "type": "COLOR"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Grouped"
+      ]
+    ],
+    []
+  ],
+  "pose SELECT_SIMILAR_COLOR shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "pose.select_grouped",
+        [],
+        {
+          "type": "COLOR"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Grouped"
+      ]
+    ],
+    []
+  ],
+  "pose failure": [
+    [
+      "FINISHED"
+    ],
+    [],
+    [
+      "Failed to execute double click operator. Likely due to an incompatible context for the selected operator."
+    ]
+  ],
+  "uv EDGE NOTHING": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "uv EDGE NOTHING shift": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "uv EDGE SELECT_LINKED": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_linked",
+        [],
+        {},
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "uv EDGE SELECT_LINKED shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_linked",
+        [],
+        {},
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "uv EDGE SELECT_SIMILAR_LENGTH": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "LENGTH"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv EDGE SELECT_SIMILAR_LENGTH shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "LENGTH"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv EDGE SELECT_SIMILAR_LENGTH_3D": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "LENGTH_3D"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv EDGE SELECT_SIMILAR_LENGTH_3D shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "LENGTH_3D"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv EDGE failure": [
+    [
+      "FINISHED"
+    ],
+    [],
+    [
+      "Failed to execute double click operator. Likely due to an incompatible context for the selected operator."
+    ]
+  ],
+  "uv FACE NOTHING": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "uv FACE NOTHING shift": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "uv FACE SELECT_LINKED": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_linked",
+        [],
+        {},
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "uv FACE SELECT_LINKED shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_linked",
+        [],
+        {},
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "uv FACE SELECT_SIMILAR_AREA": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "AREA"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv FACE SELECT_SIMILAR_AREA shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "AREA"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv FACE SELECT_SIMILAR_AREA_3D": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "AREA_3D"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv FACE SELECT_SIMILAR_AREA_3D shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "AREA_3D"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv FACE SELECT_SIMILAR_MATERIAL": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "MATERIAL"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv FACE SELECT_SIMILAR_MATERIAL shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "MATERIAL"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv FACE SELECT_SIMILAR_OBJECT": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "OBJECT"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv FACE SELECT_SIMILAR_OBJECT shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "OBJECT"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv FACE SELECT_SIMILAR_SIDES": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "SIDES"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv FACE SELECT_SIMILAR_SIDES shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_similar",
+        [],
+        {
+          "type": "SIDES"
+        },
+        []
+      ],
+      [
+        "undo",
+        "Select Similar"
+      ]
+    ],
+    []
+  ],
+  "uv FACE failure": [
+    [
+      "FINISHED"
+    ],
+    [],
+    [
+      "Failed to execute double click operator. Likely due to an incompatible context for the selected operator."
+    ]
+  ],
+  "uv ISLAND NOTHING": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "uv ISLAND NOTHING shift": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "uv ISLAND SELECT_SIMILAR_ISLAND_SHAPE": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_pro_select_similar_island_shape",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "uv ISLAND SELECT_SIMILAR_ISLAND_SHAPE shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_pro_select_similar_island_shape",
+        [
+          "INVOKE_DEFAULT"
+        ],
+        {
+          "invoked_via_double_click": true
+        },
+        []
+      ]
+    ],
+    []
+  ],
+  "uv ISLAND failure": [
+    [
+      "FINISHED"
+    ],
+    [],
+    [
+      "Failed to execute double click operator. Likely due to an incompatible context for the selected operator."
+    ]
+  ],
+  "uv VERTEX NOTHING": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "uv VERTEX NOTHING shift": [
+    [
+      "PASS_THROUGH"
+    ],
+    [],
+    []
+  ],
+  "uv VERTEX SELECT_LINKED": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_linked",
+        [],
+        {},
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "uv VERTEX SELECT_LINKED shift": [
+    [
+      "FINISHED"
+    ],
+    [
+      [
+        "uv.select_linked",
+        [],
+        {},
+        []
+      ],
+      [
+        "undo",
+        "Select Linked"
+      ]
+    ],
+    []
+  ],
+  "uv VERTEX failure": [
+    [
+      "FINISHED"
+    ],
+    [],
+    [
+      "Failed to execute double click operator. Likely due to an incompatible context for the selected operator."
+    ]
+  ]
+}
