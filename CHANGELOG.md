@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.2.0 — 2026-11-21
+
+### Features
+
+- Reorganise the preferences into labelled sections, with the double-click tools in their own tab
+- Tell the user to restart Blender if the native module did not load
+- Show the double-click operators as Double-Click Tool in Blender's keymap editor
+
+### Bug Fixes
+
+- Only show the system console button on Windows
+- Fix mirrored object predictions
+- Handle disabled predictions in the pie menu
+- Select the full edge boundary when run without a 3D view, and cancel without an active edge
+- Show the real error when a double click fails unexpectedly
+- Hide the config panel's operators from Blender's search
+
 ## 2.1.1 — 2026-11-05
 
 Maintenance release.
