@@ -34,10 +34,7 @@ scenes.clear_scene()
 scene = select_pro_scenes
 tool_settings = scenes.CONTEXT.tool_settings
 preferences = scenes.preferences()
-GROUPS = {
-    "object": "object", "mesh": "edit_mesh", "uv": "edit_uv", "curve": "edit_curve", "lattice": "edit_lattice",
-    "armature": "edit_armature", "pose": "pose",
-}
+DISPATCH = scenes.addon("modules.core.double_click_base")
 choices = {}
 
 class Recorder:
@@ -66,7 +63,6 @@ class Recorder:
         return {"FINISHED"}
 
 def execute(instance, recorder, editor):
-    DISPATCH = scenes.addon(f"modules.{GROUPS[instance.bl_idname.split('.')[0]]}.double_click_dispatch")
     reports = []
     instance.report = lambda kinds, text: reports.append(text)
     run_operator = DISPATCH.run_operator
