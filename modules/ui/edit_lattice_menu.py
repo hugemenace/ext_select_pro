@@ -38,6 +38,8 @@ MENU_ITEMS: list[MenuItem] = [
     ("operator", MORE_OPERATORS["DEFAULT"]),
     ("operator", LESS_OPERATORS["DEFAULT"]),
     ("separator", None),
+    ("menu", {"name": "SELECT_PRO_MT_edit_lattice_along_axis", "text": None, "icon": "ORIENTATION_LOCAL"}),
+    ("separator", None),
     ("operator", UNGROUPED_OPERATORS["DEFAULT"]),
 ]
 

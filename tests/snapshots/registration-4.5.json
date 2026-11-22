@@ -1049,6 +1049,11 @@
       "bl_label": "More/Less",
       "properties": {}
     },
+    "SELECT_PRO_MT_edit_lattice_along_axis": {
+      "bl_idname": "SELECT_PRO_MT_edit_lattice_along_axis",
+      "bl_label": "Along Axis",
+      "properties": {}
+    },
     "SELECT_PRO_MT_manage_selections": {
       "bl_idname": "SELECT_PRO_MT_manage_selections",
       "bl_label": "Manage Selections",
