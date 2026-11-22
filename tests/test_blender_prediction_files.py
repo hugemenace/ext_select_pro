@@ -111,10 +111,13 @@ scenes.record("loaded", {
     }
 
 
-def test_a_new_entry_without_prediction_text_uses_its_text_in_the_pie_slots(blender: Session, tmp_path: Path) -> None:
+# A custom file only changes the fields it gives, so the score change keeps the entry's settings. A new entry
+# takes the built-in entries' defaults for the fields it leaves out, and its `text` as its `prediction_text`.
+def test_a_custom_file_keeps_the_fields_it_leaves_out(blender: Session, tmp_path: Path) -> None:
     custom = {
         "__VERSION__": CONFIG_VERSION,
         "OBJECT": {"CUSTOM": {"MINE": {"operator": "object.select_pattern", "text": "Mine", "score": 10}}},
+        "EDIT_MESH": {"TRAIT": {"TRIANGLES": {"score": 300}}},
     }
     files = {
         PREFERENCES_FILE: json.dumps(
@@ -123,13 +126,35 @@ def test_a_new_entry_without_prediction_text_uses_its_text_in_the_pie_slots(blen
         "custom.json": json.dumps(custom),
     }
     script = """
+table = scenes.addon("modules.config.operator_table")
+triangles = table.OPERATORS["EDIT_MESH"]["TRAIT"]["TRIANGLES"]
+base = table.BASE_OPERATORS["EDIT_MESH"]["TRAIT"]["TRIANGLES"]
 items = scenes.addon("modules.preferences.preferences").PIE_SLOT_ITEMS["object"]
-scenes.record("item", [list(item) for item in items if item[0] == "CUSTOM__MINE"])
+scenes.record("loaded", {
+    "triangles": [triangles["score"], triangles == {**base, "score": 300}],
+    "mine": table.OPERATORS["OBJECT"]["CUSTOM"]["MINE"],
+    "pie item": [list(item) for item in items if item[0] == "CUSTOM__MINE"],
+})
 """
     outcome = run(blender, script, tmp_path, files)
 
     assert outcome.errors == []
-    assert outcome.results["item"] == [["CUSTOM__MINE", "Mine", "object.select_pattern"]]
+    assert outcome.results["loaded"] == {
+        "triangles": [300, True],
+        "mine": {
+            "operator": "object.select_pattern",
+            "text": "Mine",
+            "icon": "NONE",
+            "score": 10,
+            "params": {},
+            "prediction_text": "Mine",
+            "match_tokens": [],
+            "invoke": False,
+            "prediction_invoke": False,
+            "pie_menu_option": True,
+        },
+        "pie item": [["CUSTOM__MINE", "Mine", "object.select_pattern"]],
+    }
 
 
 VERIFY_CASES: dict[str, Any] = {
