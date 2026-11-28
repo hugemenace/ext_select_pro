@@ -1,6 +1,6 @@
 # Select Pro
 
-Every selection tool in one menu, with smart predictions, for Blender. Select Pro works in seven modes: object, edit mesh, edit curve, edit armature, edit lattice, the UV Editor, and pose. In each one it adds:
+Unified selection system with context-aware predictions, for Blender. Select Pro works in seven modes: object, edit mesh, edit curve, edit armature, edit lattice, the UV Editor, and pose. In each one it adds:
 
 - **a menu on A**, or a pie menu if the preference is on, which lists Blender's selection operators and Select Pro's own, and predicts which of them fit the current selection;
 - **its own selection tools**, most of them for meshes, such as contiguous edge paths, similar quad loops, face surfaces and element patterns;

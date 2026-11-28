@@ -1,6 +1,6 @@
 # Select Pro
 
-Every selection tool in one menu, with smart predictions
+Unified selection system with context-aware predictions
 
 ## Requirements
 

@@ -3,7 +3,7 @@ schema_version = "1.0.0"
 id = "select_pro"
 version = "2.2.0"
 name = "Select Pro"
-tagline = "Every selection tool in one menu, with smart predictions"
+tagline = "Unified selection system with context-aware predictions"
 maintainer = "Huge Menace <hello@hugemenace.co>"
 type = "add-on"
 

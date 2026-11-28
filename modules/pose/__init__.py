@@ -12,6 +12,6 @@
 #  ▝▏    ▜█▖
 #        ▝█▏
 #
-# Select Pro: Every selection tool in one menu, with smart predictions
+# Select Pro: Unified selection system with context-aware predictions
 # Copyright (C) 2026 Tristan S. & Ian J. (Huge Menace)
 # ~~~
