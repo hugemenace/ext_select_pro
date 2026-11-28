@@ -161,32 +161,32 @@ class NativeEditCurvePredictor(predictor_base.NativePredictorBase):
                 else np.array([], dtype=dtype)
             )
 
-        analyser = native.EditCurveAnalyser()
-        analyser.set_spline_types(spline_types)
-        analyser.set_bezier(
+        analyzer = native.EditCurveAnalyzer()
+        analyzer.set_spline_types(spline_types)
+        analyzer.set_bezier(
             _concat(bezier_control_point_selection_parts,     np.uint8),
             _concat(bezier_left_handle_selection_parts,     np.uint8),
             _concat(bezier_right_handle_selection_parts,     np.uint8),
             _concat(bezier_handle_code_parts, np.int32),
         )
-        analyser.set_nurb_poly(_concat(nurbs_poly_selection_parts, np.uint8))
-        analyser.set_point_properties(
+        analyzer.set_nurb_poly(_concat(nurbs_poly_selection_parts, np.uint8))
+        analyzer.set_point_properties(
             _concat(all_radii_parts,   np.float32),
             _concat(all_weights_parts, np.float32),
             _concat(all_tilts_parts,   np.float32),
         )
-        analyser.set_spline_points(point_counts, [spline.use_cyclic_u for spline in curve.splines])
-        analyser.set_point_geometry(
+        analyzer.set_spline_points(point_counts, [spline.use_cyclic_u for spline in curve.splines])
+        analyzer.set_point_geometry(
             _concat(position_parts, np.float32),
             _concat(left_handle_parts, np.float32),
             _concat(right_handle_parts, np.float32),
         )
-        analyser.set_point_states(
+        analyzer.set_point_states(
             _concat(hidden_parts, np.uint8),
             _concat(reference_selection_parts, np.uint8),
             _concat(selection_parts, np.uint8),
         )
-        analyser.set_object_matrix([row[:] for row in ctx_object(context).matrix_world.to_3x3()])
-        tokens = analyser.analyse()
+        analyzer.set_object_matrix([row[:] for row in ctx_object(context).matrix_world.to_3x3()])
+        tokens = analyzer.analyze()
 
         self._store_tokens(tokens)

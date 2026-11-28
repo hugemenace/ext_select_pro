@@ -97,7 +97,7 @@ SHIFT — Run on all selected components instead of just the active element's co
                 "name": "Check Connected",
                 "description": (
                     "How many steps outward to check for similarity "
-                    "(0 = off, 1 = immediate neighbours, 2+ = expanding rings)"
+                    "(0 = off, 1 = immediate neighbors, 2+ = expanding rings)"
                 ),
                 "default": 2,
                 "min": 0,

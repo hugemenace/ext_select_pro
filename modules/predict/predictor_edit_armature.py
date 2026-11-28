@@ -63,8 +63,8 @@ class NativeEditArmaturePredictor(predictor_base.NativePredictorBase):
 
             bone_collection_keys.append(",".join(sorted(collection.name for collection in bone.collections)))
 
-        analyser = native.EditArmatureAnalyser()
-        analyser.set_bones(
+        analyzer = native.EditArmatureAnalyzer()
+        analyzer.set_bones(
             bone_names,
             np.array(bone_select, dtype=np.uint8),
             np.array(bone_lengths, dtype=np.float32),
@@ -74,6 +74,6 @@ class NativeEditArmaturePredictor(predictor_base.NativePredictorBase):
             bone_shape_ids,
             bone_collection_keys,
         )
-        tokens = analyser.analyse()
+        tokens = analyzer.analyze()
 
         self._store_tokens(tokens)

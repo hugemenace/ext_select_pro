@@ -68,7 +68,7 @@ def _parameters(function: Any) -> list[str]:
     return [name for name in inspect.signature(function).parameters if name != "self"]
 
 
-# The analysers' stubs are imported from `common`, which checks their members against its own build of them.
+# The analyzers' stubs are imported from `common`, which checks their members against its own build of them.
 def test_the_stubs_declare_every_export_and_nothing_else() -> None:
     exported = {name for name in dir(native) if not name.startswith("_")}
 

@@ -72,8 +72,8 @@ class NativeEditUvPredictor(predictor_base.NativePredictorBase):
             (is_uv_face_selected(face, uv_layer, sync) for face in faces), dtype=np.uint8, count=len(faces)
         )
 
-        analyser = native.EditUvAnalyser()
-        analyser.set_loops(
+        analyzer = native.EditUvAnalyzer()
+        analyzer.set_loops(
             vert_indices,
             edge_indices,
             uvs.reshape((loop_count, 2)),
@@ -82,14 +82,14 @@ class NativeEditUvPredictor(predictor_base.NativePredictorBase):
             edge_select,
             pins,
         )
-        analyser.set_faces(face_select, loop_offsets)
+        analyzer.set_faces(face_select, loop_offsets)
         uv_select_mode = get_uv_select_mode(context)
         assert uv_select_mode is not None
         mode_flags = {
-            "VERTEX": analyser.MODE_VERTEX, "EDGE": analyser.MODE_EDGE, "FACE": analyser.MODE_FACE,
-            "ISLAND": analyser.MODE_ISLAND,
+            "VERTEX": analyzer.MODE_VERTEX, "EDGE": analyzer.MODE_EDGE, "FACE": analyzer.MODE_FACE,
+            "ISLAND": analyzer.MODE_ISLAND,
         }
-        analyser.set_mode(mode_flags[uv_select_mode] | (analyser.MODE_SYNC if sync else 0))
-        tokens = analyser.analyse()
+        analyzer.set_mode(mode_flags[uv_select_mode] | (analyzer.MODE_SYNC if sync else 0))
+        tokens = analyzer.analyze()
 
         self._store_tokens(tokens)

@@ -56,7 +56,7 @@ def draw_mode(layout: UILayout, preferences: AddonPreferences, mode: pie_config.
             column.prop(preferences, slot, text=f"{direction.name} {direction.arrow}")
 
 
-# The slots have no effect while the pie menu is off, so they are greyed out.
+# The slots have no effect while the pie menu is off, so they are grayed out.
 def draw_pie_menu(layout: UILayout, preferences: AddonPreferences) -> None:
     ui.draw_settings(layout, preferences, PIE_MENU_LABEL, PIE_MENU_ICON, pie_config.SETTINGS)
 

@@ -349,7 +349,7 @@ mod tests {
         );
     }
 
-    // The area and perimeter ranges are the largest ratio allowed between a face and its neighbour.
+    // The area and perimeter ranges are the largest ratio allowed between a face and its neighbor.
     #[test]
     fn the_predictive_fill_stops_at_a_face_of_a_different_size() {
         let positions = vec![
@@ -413,7 +413,7 @@ mod tests {
     }
 
     #[test]
-    fn a_gap_at_a_sharp_angle_to_its_neighbours_is_not_filled() {
+    fn a_gap_at_a_sharp_angle_to_its_neighbors_is_not_filled() {
         let cube = TestMesh::cube();
         let surface = surface(&cube, vec![0; 12], none_hidden(6));
         let sides = vec![2, 3, 4, 5];

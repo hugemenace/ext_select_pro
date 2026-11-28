@@ -138,7 +138,7 @@ impl VertexSimilarElement {
             })
             .collect();
 
-        // The angle at the edge to each neighbouring vertex, by the neighbour, so
+        // The angle at the edge to each neighboring vertex, by the neighbor, so
         // that backtracking can compare the angles at the edges inside a patch.
         let vert_pair_dihedrals: Vec<Vec<(usize, f64)>> = (0..vert_count)
             .map(|vert| {
@@ -181,7 +181,7 @@ impl VertexSimilarElement {
         let vert_directions: Vec<Option<[f64; 3]>> =
             vert_normals.iter().map(|&normal| vector_normalize(normal)).collect();
 
-        // A neighbouring vertex adds both its edges' dihedral angles and its corner angles to a deep signature.
+        // A neighboring vertex adds both its edges' dihedral angles and its corner angles to a deep signature.
         let ring_values: Vec<Vec<f64>> = (0..vert_count)
             .map(|vert| {
                 let mut values = vert_edge_dihedrals.get(vert).cloned().unwrap_or_default();

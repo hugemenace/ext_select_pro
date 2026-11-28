@@ -82,7 +82,7 @@ for name in "AB":
 rig.pose.bones["C"].color.palette = "THEME02"
 bpy.ops.object.mode_set(mode="POSE")
 scene.select_pose_bones(rig, ["A"])
-predict("a pose bone sharing its shape, colour and collection")
+predict("a pose bone sharing its shape, color and collection")
 bpy.ops.object.mode_set(mode="OBJECT")
 
 for bone in rig.pose.bones:
@@ -92,7 +92,7 @@ rig.pose.bones["B"].color.palette = "THEME03"
 rig.pose.bones["C"].color.palette = "THEME02"
 bpy.ops.object.mode_set(mode="POSE")
 scene.select_pose_bones(rig, ["A"])
-predict("a pose bone with the bone colour of an overridden one")
+predict("a pose bone with the bone color of an overridden one")
 bpy.ops.object.mode_set(mode="OBJECT")
 
 scenes.record("predictions", predictions)
@@ -120,8 +120,8 @@ def test_predictions_follow_the_scene(blender: Session, tmp_path: Path) -> None:
     assert {
         "BONES::SELECTION_HAS_SHARED_SHAPES", "BONES::SELECTION_HAS_SHARED_COLORS",
         "BONES::SELECTION_HAS_SHARED_BONE_COLLECTIONS",
-    } <= tokens("a pose bone sharing its shape, colour and collection")
-    assert "BONES::SELECTION_HAS_SHARED_COLORS" in tokens("a pose bone with the bone colour of an overridden one")
+    } <= tokens("a pose bone sharing its shape, color and collection")
+    assert "BONES::SELECTION_HAS_SHARED_COLORS" in tokens("a pose bone with the bone color of an overridden one")
 
 
 # The varied directions token is given if Blender's Select Similar Direction, run on the selection,

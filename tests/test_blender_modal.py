@@ -23,7 +23,7 @@ from tooling.lib.blender_session import Session, run
 
 # Each radial tool is invoked one step distance to the right of its selection, then the mouse moves two and a half
 # steps further out. Confirming must leave the selection that running the operator with the tool's final settings
-# gives, and cancelling must leave the selection it started with. The dashed line is drawn until the tool finishes.
+# gives, and canceling must leave the selection it started with. The dashed line is drawn until the tool finishes.
 SCRIPT = """
 from mathutils import Vector
 
@@ -34,7 +34,7 @@ cases = {}
 
 
 # The radial tools measure from the middle of the selection's bounds, so the test starts from the same point.
-def centre(points):
+def center(points):
     axes = list(zip(*points))
 
     return (Vector([min(axis) for axis in axes]) + Vector([max(axis) for axis in axes])) / 2
@@ -64,21 +64,21 @@ def case(name, idname, select, selection, points, run_operator):
     with scenes.view_3d():
         select()
         start = selection()
-        confirmed = drive(cls, centre(points()), "LEFTMOUSE")
+        confirmed = drive(cls, center(points()), "LEFTMOUSE")
         selected = selection()
         select()
         expected = run_operator(settings(confirmed.operator, idname))
         select()
-        cancelled = drive(cls, centre(points()), "ESC")
+        canceled = drive(cls, center(points()), "ESC")
 
     drawn = [[handler for handler in step if isinstance(handler, list)] for step in confirmed.drawn]
-    failed = [handler for step in confirmed.drawn + cancelled.drawn for handler in step if isinstance(handler, str)]
+    failed = [handler for step in confirmed.drawn + canceled.drawn for handler in step if isinstance(handler, str)]
     dashed = [any(call[0] == "gpu.shader.create_from_info" for handler in step for call in handler) for step in drawn]
     cases[name] = {
-        "results": [confirmed.results, cancelled.results],
-        "reports": confirmed.reports + cancelled.reports,
+        "results": [confirmed.results, canceled.results],
+        "reports": confirmed.reports + canceled.reports,
         "draw errors": failed,
-        "handlers left": [confirmed.handlers_left, cancelled.handlers_left],
+        "handlers left": [confirmed.handlers_left, canceled.handlers_left],
         "dashed line": dashed,
         "changed": selected != start,
         "matches the operator": selected == expected,

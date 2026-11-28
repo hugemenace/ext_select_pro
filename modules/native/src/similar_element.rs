@@ -22,7 +22,7 @@ use std::borrow::Cow;
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 
-// Neighbours one step away are compared directly, and deep signatures cover the rings from this depth on.
+// Neighbors one step away are compared directly, and deep signatures cover the rings from this depth on.
 pub const FIRST_DEEP_DEPTH: usize = 2;
 const MAX_PRECOMPUTED_DEPTH: usize = 5;
 const PER_CANDIDATE_OPERATIONS_LIMIT: usize = 5000;
@@ -59,14 +59,14 @@ pub fn directions_match(seed: Option<[f64; 3]>, candidate: Option<[f64; 3]>, uns
     angle / std::f64::consts::PI <= tolerance
 }
 
-// The elements of a mesh as the similar element finders compare them: which elements neighbour each other,
+// The elements of a mesh as the similar element finders compare them: which elements neighbor each other,
 // their directions, and the values each one adds to a signature of the rings of elements around another.
 pub struct ElementGraph {
     adjacency: Vec<HashSet<usize>>,
     hidden: Vec<bool>,
     directions: Vec<Option<[f64; 3]>>,
     ring_values: Vec<Vec<f64>>,
-    // The angle between each element and each of its neighbours, keyed by the neighbour,
+    // The angle between each element and each of its neighbors, keyed by the neighbor,
     // so that backtracking can compare the angles between elements inside a patch.
     pair_angles: Vec<Vec<(usize, f64)>>,
     deep_signatures: Vec<Vec<Vec<f64>>>,
@@ -294,7 +294,7 @@ impl ElementGraph {
         visited.len() == indices.len()
     }
 
-    // The patch's elements in breadth-first order, and for each one, the earlier positions it neighbours.
+    // The patch's elements in breadth-first order, and for each one, the earlier positions it neighbors.
     fn patch_order(&self, seed_indices: &[usize], patch_set: &HashSet<usize>) -> (Vec<usize>, Vec<Vec<usize>>) {
         let mut order: Vec<usize> = Vec::new();
         let mut positions: HashMap<usize, usize> = HashMap::new();
@@ -460,8 +460,8 @@ impl PatchSearch<'_> {
         }
     }
 
-    // The angle between the candidate and each element it neighbours in the mapping must match the angle
-    // between the seed and the patch's element in the same place. A pair without a known angle is not compared.
+    // The angle between the candidate and each element it neighbors in the mapping must match the angle between
+    // the seed and the patch's element in the same place. A pair without a known angle is not compared.
     fn angles_match(&self, seed: usize, candidate: usize, position: usize, state: &PatchState) -> bool {
         let pair_angles = &self.graph.pair_angles;
         if seed >= pair_angles.len() || candidate >= pair_angles.len() {

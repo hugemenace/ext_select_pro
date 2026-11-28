@@ -100,7 +100,7 @@ scenes.record("disagreements", disagreements)
 """
 
 
-# A poll message is what users read when a button is greyed out, so each one is pinned for every operator in every
+# A poll message is what users read when a button is grayed out, so each one is pinned for every operator in every
 # state. A change to a poll that changes any message, or whether any poll passes, appears in the snapshot's diff.
 def test_every_poll_message_matches_the_snapshot(blender: Session, tmp_path: Path) -> None:
     results = run(blender, SCRIPT, tmp_path).results

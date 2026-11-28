@@ -26,7 +26,7 @@ version = "0.30"
 [dependencies.rayon]
 version = "1"
 
-# The analysers that the predictions share with other extensions.
+# The analyzers that the predictions share with other extensions.
 [dependencies.common]
 package = "extension-common"
 path = "../../common/crate"

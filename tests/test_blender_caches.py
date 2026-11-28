@@ -70,7 +70,7 @@ scenes.record("cases", cases)
 """
 
 
-def test_each_operator_analyses_the_mesh_again_after_it_changes(blender: Session, tmp_path: Path) -> None:
+def test_each_operator_analyzes_the_mesh_again_after_it_changes(blender: Session, tmp_path: Path) -> None:
     outcome = run(blender, SCRIPT, tmp_path)
     loops_through_the_middle = {(10, 11), (11, 12), (12, 13), (13, 14), (2, 7), (7, 12), (12, 17), (17, 22)}
     rows = [[row * 5 + column, row * 5 + column + 1] for row in (1, 2, 3) for column in range(4)]

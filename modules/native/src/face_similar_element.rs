@@ -73,9 +73,9 @@ impl FaceSimilarElement {
             })
             .collect();
 
-        // The signed angle at each edge of a face, by the neighbouring face. The edge's direction follows
-        // the face's winding, so the sign tells a convex fold from a concave one. The angle is divided by
-        // a full turn, to between -0.5 and 0.5, so that it is on the same scale as the tolerance.
+        // The signed angle at each edge of a face, by the neighboring face. The edge's direction follows
+        // the face's winding, so the sign tells a convex fold from a concave one. The angle is divided
+        // by a full turn, to between -0.5 and 0.5, so that it is on the same scale as the tolerance.
         let face_pair_dihedrals: Vec<Vec<(usize, f64)>> = (0..face_count)
             .map(|face| {
                 if face >= face_edges.len() || face >= face_normals.len() {
@@ -278,7 +278,7 @@ mod tests {
     }
 
     #[test]
-    fn checking_connected_faces_compares_the_folds_to_their_neighbours() {
+    fn checking_connected_faces_compares_the_folds_to_their_neighbors() {
         let mesh = TestMesh::cube().joined(TestMesh::cube().scaled(2.0).translated([10.0, 0.0, 0.0]));
         let with_flat = TestMesh::cube().joined(TestMesh::grid(1, 1).translated([10.0, 0.0, 0.0]));
 

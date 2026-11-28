@@ -94,7 +94,7 @@ def _glide(shift_x: float, mirror_y: float) -> Transform:
     return glide
 
 
-def _neighbours(mesh: Mesh, kind: str) -> defaultdict[int, set[int]]:
+def _neighbors(mesh: Mesh, kind: str) -> defaultdict[int, set[int]]:
     shared: defaultdict[int | tuple[int, int], list[int]] = defaultdict(list)
     if kind == "vertex":
         for a, b in mesh.edge_verts:
@@ -108,12 +108,12 @@ def _neighbours(mesh: Mesh, kind: str) -> defaultdict[int, set[int]]:
             for index, vert in enumerate(verts):
                 shared[mesh.edge(vert, verts[(index + 1) % len(verts)])].append(face)
 
-    neighbours: defaultdict[int, set[int]] = defaultdict(set)
+    neighbors: defaultdict[int, set[int]] = defaultdict(set)
     for elements in shared.values():
         for element in elements:
-            neighbours[element].update(other for other in elements if other != element)
+            neighbors[element].update(other for other in elements if other != element)
 
-    return neighbours
+    return neighbors
 
 
 def _pattern(mesh: Mesh, kind: str) -> native.ElementPattern:
@@ -124,10 +124,10 @@ def _element_count(mesh: Mesh, kind: str) -> int:
     return {"vertex": len(mesh.vert_positions), "edge": len(mesh.edge_verts), "face": len(mesh.face_verts)}[kind]
 
 
-def _random_block(generator: random.Random, neighbours: dict[int, set[int]], count: int, size: int) -> list[int]:
+def _random_block(generator: random.Random, neighbors: dict[int, set[int]], count: int, size: int) -> list[int]:
     block = [generator.randrange(count)]
     while len(block) < size:
-        frontier = sorted({other for element in block for other in neighbours[element]} - set(block))
+        frontier = sorted({other for element in block for other in neighbors[element]} - set(block))
         if not frontier:
             break
         block.append(generator.choice(frontier))
@@ -169,13 +169,13 @@ def _failures(
     may_stop: bool = False,
 ) -> list[list[int]]:
     generator = random.Random(seed)
-    neighbours = _neighbours(mesh, kind)
+    neighbors = _neighbors(mesh, kind)
     pattern = _pattern(on or mesh, kind)
     count = _element_count(mesh, kind)
 
     failures: list[list[int]] = []
     for _ in range(trials):
-        block = _random_block(generator, neighbours, count, generator.choice(sizes))
+        block = _random_block(generator, neighbors, count, generator.choice(sizes))
         chain = [block]
         while len(chain) < blocks:
             images = [mapping.get(element) for element in chain[-1]]
@@ -190,7 +190,7 @@ def _failures(
             other in later
             for earlier, later in pairwise(chain)
             for element in earlier
-            for other in neighbours[element]
+            for other in neighbors[element]
         ):
             continue
         if skip and skip(chain):
@@ -314,18 +314,18 @@ def test_mirrored_steps(shift_x: int, mirror_y: float, kind: str, draw: str) -> 
     mapping = _symmetry(grid, glide)[kind]
     twice = _symmetry(grid, lambda point: glide(glide(point)))[kind]
 
-    def centre(block: list[int], axis: int) -> float:
-        return _centre(grid, kind, block, axis)
+    def center(block: list[int], axis: int) -> float:
+        return _center(grid, kind, block, axis)
 
     def translated(chain: list[list[int]]) -> bool:
-        shift = [centre(chain[1], axis) - centre(chain[0], axis) for axis in (0, 1)]
+        shift = [center(chain[1], axis) - center(chain[0], axis) for axis in (0, 1)]
         translation = _symmetry(grid, _translation(*shift))[kind]
 
         return {translation.get(element) for element in chain[0]} == set(chain[1])
 
     def readings(chain: list[list[int]]) -> list[Reading]:
         alternatives = [(chain[0] + chain[1], twice)]
-        middle = [centre(chain[0], axis) for axis in (0, 1)]
+        middle = [center(chain[0], axis) for axis in (0, 1)]
 
         def turn(point: Sequence[float]) -> Point:
             return 2 * middle[0] - point[0], 2 * middle[1] - point[1], point[2]
@@ -355,7 +355,7 @@ def _verts(mesh: Mesh, kind: str, element: int) -> list[int]:
     return mesh.face_verts[element]
 
 
-def _centre(mesh: Mesh, kind: str, block: list[int], axis: int) -> float:
+def _center(mesh: Mesh, kind: str, block: list[int], axis: int) -> float:
     points = [mesh.vert_positions[vert] for element in block for vert in _verts(mesh, kind, element)]
 
     return sum(point[axis] for point in points) / len(points)

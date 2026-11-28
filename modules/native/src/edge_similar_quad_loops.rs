@@ -244,7 +244,7 @@ impl EdgeSimilarQuadLoops {
 
 // A description of a loop's outline that does not change with scale, rotation, mirroring or the start point. The
 // path is resampled at evenly spaced points along its length and flattened onto its best-fit plane, by Newell's
-// method. Each point's distance from the centre is then divided by the mean distance, and the distances are
+// method. Each point's distance from the center is then divided by the mean distance, and the distances are
 // sorted. A circle gives a flat profile of ones, and a stretched or pinched outline spreads it out.
 fn shape_profile(points: &[[f64; 3]], closed: bool) -> Vec<f64> {
     let samples = resample_path(points, closed);
@@ -462,7 +462,7 @@ mod tests {
         );
     }
 
-    // The shape profile is each point's distance from the loop's centre, so a squashed ring differs from a round one.
+    // The shape profile is each point's distance from the loop's center, so a squashed ring differs from a round one.
     #[test]
     fn a_ring_of_a_different_shape_matches_only_at_a_high_shape_tolerance() {
         let mut tube = TestMesh::tube(16, 4);
@@ -532,7 +532,7 @@ mod tests {
         assert_eq!(sample_profile(&[2.0], 3, 5), 2.0);
     }
 
-    // A circle has every point at the mean distance from its centre.
+    // A circle has every point at the mean distance from its center.
     #[test]
     fn a_circle_has_a_flat_shape_profile() {
         let points: Vec<[f64; 3]> = (0..32)

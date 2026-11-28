@@ -220,7 +220,7 @@ impl EdgeSimilarElement {
             })
             .collect();
 
-        // A neighbouring edge adds both its dihedral angle and the angles to its own neighbours to a deep signature.
+        // A neighboring edge adds both its dihedral angle and the angles to its own neighbors to a deep signature.
         let ring_values: Vec<Vec<f64>> = (0..edge_count)
             .map(|edge| {
                 let mut values: Vec<f64> = edge_dihedral.get(edge).copied().into_iter().collect();

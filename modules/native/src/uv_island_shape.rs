@@ -27,7 +27,7 @@ const MIN_LENGTH: f64 = 1e-10;
 // Outlines whose direct and mirrored errors differ by less than this are treated as symmetric.
 const SYMMETRY_EPSILON: f64 = 1e-5;
 
-// The corners of an island's outer boundary, walked anticlockwise. Lengths are divided by the
+// The corners of an island's outer boundary, walked counterclockwise. Lengths are divided by the
 // perimeter and turns by a full turn, so that both are on the same 0 to 1 scale as the tolerance.
 struct Outline {
     lengths: Vec<f64>,

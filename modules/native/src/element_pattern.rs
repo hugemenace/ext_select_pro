@@ -90,11 +90,11 @@ enum Kind {
 }
 
 // A link leaving a node. `angle` is its direction in the node's tangent plane, and `rank` is its place counting
-// anticlockwise round the node. `gap` is the space to the next link anticlockwise. Round a vertex, it is the
-// side count of the face that fills the space, or 0 if no face does. Round a face, every gap is a corner, and
-// `gap` is 0. `neighbour` is `NONE` if the link cannot be walked, such as on a border or to a hidden element.
+// counterclockwise round the node. `gap` is the space to the next link counterclockwise. Round a vertex, it is
+// the side count of the face that fills the space, or 0 if no face does. Round a face, every gap is a corner,
+// and `gap` is 0. `neighbor` is `NONE` if the link cannot be walked, such as on a border or to a hidden element.
 struct Slot {
-    neighbour: usize,
+    neighbor: usize,
     link: usize,
     angle: f64,
     log_length: f64,
@@ -102,14 +102,15 @@ struct Slot {
     gap: usize,
 }
 
-// A link found by counting links round a node of `count` links, from the link the walk arrived along. Each arc counts
-// one way round, the shorter way first. An arc holds its number of steps, which is positive anticlockwise, and what the
-// steps cross. A count holds however skewed a node is, such as a quad with a sharp corner. But it only holds on a node
-// where the arc crosses the same gaps and links, which tells apart nodes shaped differently on that side. Vertices on
-// opposite borders of a grid differ this way, and so do vertices on a cylinder's two rims, where the count would cross
-// a cap instead of a quad. An arc that crosses only faces also holds on a node with another number of links, if its
-// links are spaced within a factor of 1.5 of `spacing`. So a walk goes straight on past a border vertex and an interior
-// vertex alike, on the side away from the border, but does not count a pole's links as if they were a vertex's three.
+// A link found by counting links round a node of `count` links, from the link the walk arrived along. Each
+// arc counts one way round, the shorter way first. An arc holds its number of steps, which is positive
+// counterclockwise, and what the steps cross. A count holds however skewed a node is, such as a quad with a
+// sharp corner. But it only holds on a node where the arc crosses the same gaps and links, which tells
+// apart nodes shaped differently on that side. Vertices on opposite borders of a grid differ this way, and
+// so do vertices on a cylinder's two rims, where the count would cross a cap instead of a quad. An arc that
+// crosses only faces also holds on a node with another number of links, if its links are spaced within a
+// factor of 1.5 of `spacing`. So a walk goes straight on past a border vertex and an interior vertex alike,
+// on the side away from the border, but does not count a pole's links as if they were a vertex's three.
 #[derive(Clone)]
 struct Count {
     count: usize,
@@ -208,13 +209,13 @@ impl ElementPattern {
                     .iter()
                     .map(|&edge| {
                         let other = other_vert(edge_verts[edge], vert);
-                        let neighbour = if edge_hidden[edge] || vert_hidden[vert] || vert_hidden[other] {
+                        let neighbor = if edge_hidden[edge] || vert_hidden[vert] || vert_hidden[other] {
                             NONE
                         } else {
                             other
                         };
                         (
-                            neighbour,
+                            neighbor,
                             edge,
                             vector_subtract(vert_positions[other], vert_positions[vert]),
                         )
@@ -275,11 +276,11 @@ impl ElementPattern {
                             _ => NONE,
                         };
                         let walkable = other != NONE && !face_hidden[face] && !face_hidden[other];
-                        let neighbour = if walkable { other } else { NONE };
+                        let neighbor = if walkable { other } else { NONE };
                         // A link points across its edge, not at the edge's midpoint, so that two faces see their
                         // shared edge in opposite directions. A heading then crosses the edge without bending,
-                        // even between the thin wedges of a fan, whose centres and shared edge midpoints are far
-                        // out of line. An edge seen almost end on from the centre, such as in a degenerate face,
+                        // even between the thin wedges of a fan, whose centers and shared edge midpoints are far
+                        // out of line. An edge seen almost end on from the center, such as in a degenerate face,
                         // has almost nothing across it, so the offset to its midpoint is used instead.
                         let [vert0, vert1] = edge_verts[edge];
                         let offset = vector_subtract(midpoint, center);
@@ -288,7 +289,7 @@ impl ElementPattern {
                             .map(|across| vector_scale(across, vector_dot(offset, across)))
                             .filter(|across| vector_length(*across) > MIN_ACROSS_SHARE * vector_length(offset))
                             .unwrap_or(offset);
-                        (neighbour, edge, direction)
+                        (neighbor, edge, direction)
                     })
                     .collect();
 
@@ -352,7 +353,7 @@ impl ElementPattern {
                 let (start, end) = (state[0].0, state[1].0);
                 self.slots[start]
                     .iter()
-                    .find(|slot| slot.neighbour == end)
+                    .find(|slot| slot.neighbor == end)
                     .map(|slot| slot.link)
             }
             _ => Some(state[0].0),
@@ -394,9 +395,9 @@ impl ElementPattern {
         Some(best.1)
     }
 
-    // The mean angle between neighbouring links of `node` across the gaps that
-    // faces fill, or across every gap if no face fills one. So a node on an open
-    // border is spaced as if the mesh continued, and a grid's corner is spaced 90°.
+    // The mean angle between neighboring links of `node` across the gaps that faces
+    // fill, or across every gap if no face fills one. So a node on an open border
+    // is spaced as if the mesh continued, and a grid's corner is spaced 90°.
     fn _spacing(&self, node: usize) -> f64 {
         let slots = &self.slots[node];
         let gaps: Vec<f64> = slots
@@ -473,11 +474,11 @@ impl ElementPattern {
 
         for passed in 0..steps.abs() {
             let rank = start + direction * passed;
-            // A gap belongs to the link it leaves anticlockwise.
+            // A gap belongs to the link it leaves counterclockwise.
             let gap = if direction > 0 { rank } else { rank - 1 };
             gaps.push(self.slots[node][self._ranked(node, gap)?].gap);
             if passed + 1 < steps.abs() {
-                walkable.push(self.slots[node][self._ranked(node, rank + direction)?].neighbour != NONE);
+                walkable.push(self.slots[node][self._ranked(node, rank + direction)?].neighbor != NONE);
             }
         }
 
@@ -537,14 +538,14 @@ impl ElementPattern {
                 continue;
             }
             for slot in &self.slots[node] {
-                if slot.neighbour == NONE || parents.contains_key(&slot.neighbour) {
+                if slot.neighbor == NONE || parents.contains_key(&slot.neighbor) {
                     continue;
                 }
-                parents.insert(slot.neighbour, (node, slot.link));
-                if targets.contains(&slot.neighbour) {
+                parents.insert(slot.neighbor, (node, slot.link));
+                if targets.contains(&slot.neighbor) {
                     reached += 1;
                 }
-                queue.push_back(slot.neighbour);
+                queue.push_back(slot.neighbor);
             }
         }
 
@@ -717,12 +718,12 @@ impl ElementPattern {
         let mut arrive = (0.0, NONE);
 
         for step in 0..=program.turns.len() {
-            let Slot { neighbour, link, .. } = self.slots[node][slot];
-            if neighbour == NONE {
+            let Slot { neighbor, link, .. } = self.slots[node][slot];
+            if neighbor == NONE {
                 walks.off_mesh = true;
                 return None;
             }
-            node = neighbour;
+            node = neighbor;
             let from = self.slots[node].iter().position(|slot| slot.link == link)?;
             arrive = (self.slots[node][from].angle, link);
             if let Some(turn) = program.turns.get(step) {
@@ -862,7 +863,7 @@ impl ElementPattern {
         let target = frame(order[order.len() - 1], end)? + offset;
         let slot = &self.slots[end][self._nearest(end, target, self._spacing(start))?];
 
-        (slot.neighbour != NONE && !order.contains(&slot.link)).then_some(slot.link)
+        (slot.neighbor != NONE && !order.contains(&slot.link)).then_some(slot.link)
     }
 
     // Aligned frames follow a pattern that repeats round a curve, but they can also turn a frame to match a node
@@ -1365,8 +1366,8 @@ fn tangent_slots(normal: [f64; 3], entries: &[(usize, usize, [f64; 3])], corners
 
     let mut slots: Vec<Slot> = entries
         .iter()
-        .map(|&(neighbour, link, direction)| Slot {
-            neighbour,
+        .map(|&(neighbor, link, direction)| Slot {
+            neighbor,
             link,
             angle: vector_dot(direction, y).atan2(vector_dot(direction, x)),
             log_length: vector_length(direction).max(MIN_LINK_LENGTH).ln(),
@@ -1380,8 +1381,8 @@ fn tangent_slots(normal: [f64; 3], entries: &[(usize, usize, [f64; 3])], corners
         slots[index].rank = rank;
     }
 
-    // A face wound anticlockwise round `normal` fills the gap from the link it leaves the vertex along to the link
-    // it arrives along. This tells apart the two gaps of a vertex with only two links, such as a grid's corner.
+    // A face wound counterclockwise round `normal` fills the gap from the link it leaves the vertex along to the
+    // link it arrives along. This tells apart the two gaps of a vertex with only two links, such as a grid's corner.
     for (position, &index) in order.iter().enumerate() {
         let joined = [slots[index].link, slots[order[(position + 1) % order.len()]].link];
         slots[index].gap = corners
@@ -1394,7 +1395,7 @@ fn tangent_slots(normal: [f64; 3], entries: &[(usize, usize, [f64; 3])], corners
 }
 
 // A vertex with no faces gets a normal from its edges, turned to agree with
-// its neighbours' normals, so that turns along a wire keep the same sign.
+// its neighbors' normals, so that turns along a wire keep the same sign.
 fn vertex_normals(
     vert_positions: &[[f64; 3]],
     vert_normals: &[[f64; 3]],

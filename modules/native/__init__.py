@@ -285,17 +285,17 @@ if TYPE_CHECKING:
         def compute(self, selected: Sequence[int], order: Sequence[int]) -> list[tuple[int, int]]: ...
 
     # Each name is imported as itself, so the type checker treats it as this module's own.
-    from ...common.predict_analysers import ObjectAnalyser as ObjectAnalyser
-    from ...common.predict_analysers import EditUvAnalyser as EditUvAnalyser
-    from ...common.predict_analysers import EditMeshAnalyser as EditMeshAnalyser
-    from ...common.predict_analysers import EditCurveAnalyser as EditCurveAnalyser
-    from ...common.predict_analysers import EditLatticeAnalyser as EditLatticeAnalyser
-    from ...common.predict_analysers import PoseArmatureAnalyser as PoseArmatureAnalyser
-    from ...common.predict_analysers import EditArmatureAnalyser as EditArmatureAnalyser
-    from ...common.predict_analysers import MeshShapeAnalyser as MeshShapeAnalyser
-    from ...common.predict_analysers import MeshIntersectionAnalyser as MeshIntersectionAnalyser
-    from ...common.predict_analysers import levenshtein_distance as levenshtein_distance
-    from ...common.predict_analysers import strip_common_affixes as strip_common_affixes
+    from ...common.predict_analyzers import ObjectAnalyzer as ObjectAnalyzer
+    from ...common.predict_analyzers import EditUvAnalyzer as EditUvAnalyzer
+    from ...common.predict_analyzers import EditMeshAnalyzer as EditMeshAnalyzer
+    from ...common.predict_analyzers import EditCurveAnalyzer as EditCurveAnalyzer
+    from ...common.predict_analyzers import EditLatticeAnalyzer as EditLatticeAnalyzer
+    from ...common.predict_analyzers import PoseArmatureAnalyzer as PoseArmatureAnalyzer
+    from ...common.predict_analyzers import EditArmatureAnalyzer as EditArmatureAnalyzer
+    from ...common.predict_analyzers import MeshShapeAnalyzer as MeshShapeAnalyzer
+    from ...common.predict_analyzers import MeshIntersectionAnalyzer as MeshIntersectionAnalyzer
+    from ...common.predict_analyzers import levenshtein_distance as levenshtein_distance
+    from ...common.predict_analyzers import strip_common_affixes as strip_common_affixes
 
 ORDER = -90
 

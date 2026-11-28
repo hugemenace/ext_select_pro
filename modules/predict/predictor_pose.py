@@ -52,7 +52,7 @@ class NativePosePredictor(predictor_base.NativePredictorBase):
             bone_names.append(bone.name)
             bone_select.append(1 if is_pose_bone_selected(bone) else 0)
             bone_lengths.append(bone.bone.length)
-            # A pose bone's colour overrides its bone's colour, unless the pose bone's palette is `DEFAULT`.
+            # A pose bone's color overrides its bone's color, unless the pose bone's palette is `DEFAULT`.
             color = bone.color if bone.color is not None and bone.color.palette != "DEFAULT" else bone.bone.color
             bone_colors.append(color.palette if color is not None else "")
             bone_shape_ids.append(bone.custom_shape.name if bone.custom_shape is not None else "")
@@ -83,8 +83,8 @@ class NativePosePredictor(predictor_base.NativePredictorBase):
             active_scale_y = float(scale[1])
             active_scale_z = float(scale[2])
 
-        analyser = native.PoseArmatureAnalyser()
-        analyser.set_bones(
+        analyzer = native.PoseArmatureAnalyzer()
+        analyzer.set_bones(
             bone_names,
             np.array(bone_select, dtype=np.uint8),
             np.array(bone_lengths, dtype=np.float32),
@@ -94,11 +94,11 @@ class NativePosePredictor(predictor_base.NativePredictorBase):
             bone_shape_ids,
             bone_collection_keys,
         )
-        analyser.set_active_pose(
+        analyzer.set_active_pose(
             active_rotation_mode,
             active_rotation_w, active_rotation_x, active_rotation_y, active_rotation_z,
             active_scale_x, active_scale_y, active_scale_z,
         )
-        tokens = analyser.analyse()
+        tokens = analyzer.analyze()
 
         self._store_tokens(tokens)

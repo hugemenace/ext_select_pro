@@ -30,7 +30,7 @@ from .modal_base import SelectProModalBase
 
 # Previewed edges are drawn this many pixels wider than the theme's edge width.
 EDGE_WIDTH_PADDING = 2
-# Secondary edges are drawn with this share of the edge colour's alpha.
+# Secondary edges are drawn with this share of the edge color's alpha.
 SECONDARY_EDGE_ALPHA = 0.25
 
 

@@ -55,7 +55,7 @@ def _literals(folder: str) -> set[str]:
     }
 
 
-# The tokens themselves, and the analysers that produce them, are in `common`, which checks that the two agree.
+# The tokens themselves, and the analyzers that produce them, are in `common`, which checks that the two agree.
 def test_every_token_the_modules_name_is_defined() -> None:
     assert _literals("modules") - set(RENAMED_TOKENS) <= set(DEFINED)
 

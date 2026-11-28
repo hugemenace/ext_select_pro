@@ -33,9 +33,9 @@ class NativeEditLatticePredictor(predictor_base.NativePredictorBase):
         points = lattice.points
 
         select = np.array([1 if point.select else 0 for point in points], dtype=np.uint8)
-        analyser = native.EditLatticeAnalyser()
-        analyser.set_points(select)
-        analyser.set_dimensions(lattice.points_u, lattice.points_v, lattice.points_w)
-        tokens = analyser.analyse()
+        analyzer = native.EditLatticeAnalyzer()
+        analyzer.set_points(select)
+        analyzer.set_dimensions(lattice.points_u, lattice.points_v, lattice.points_w)
+        tokens = analyzer.analyze()
 
         self._store_tokens(tokens)
