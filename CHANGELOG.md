@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.3.0 — 2026-11-28
+
+### Features
+
+- Use US spelling throughout the interface
+
+### Bug Fixes
+
+- Correct the double-click tooltips that repeated a word
+- Add element pattern and select along axis to the relevant static mode menus
+- Keep the fields a custom prediction file leaves out, and give new entries their defaults
+
 ## 2.2.0 — 2026-11-21
 
 ### Features
